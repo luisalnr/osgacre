@@ -14,7 +14,7 @@ import {
   type PesoDotacao,
 } from "@/lib/agregacoes";
 import { corDoEixo } from "@/lib/cores";
-import { moeda, percentual } from "@/lib/formato";
+import { useIdioma } from "@/lib/i18n/contexto";
 import {
   emApuracao,
   nomeEixo,
@@ -48,6 +48,8 @@ export function TabelaDotacoes({
   const [ordem, setOrdem] = useState<Ordem>("aprop");
   const [visiveis, setVisiveis] = useState(PAGINA);
   const [abertas, setAbertas] = useState<Set<string>>(new Set());
+  const { t } = useIdioma();
+  const tb = t.tabela;
 
   // Todo o recorte está em exercício de execução aberta: as colunas de liquidado
   // e execução ficam anotadas em vez de numeradas, e as ordenações por elas saem
@@ -89,7 +91,7 @@ export function TabelaDotacoes({
   if (!dotacoes.length) {
     return (
       <Card className="p-10 text-center text-sm text-texto-3">
-        Nenhuma dotação corresponde aos filtros selecionados.
+        {tb.nenhuma}
       </Card>
     );
   }
@@ -98,29 +100,26 @@ export function TabelaDotacoes({
     <Card className="overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-borda px-5 py-4">
         <div>
-          <h3 className="text-sm font-semibold text-texto">Dotações detalhadas</h3>
+          <h3 className="text-sm font-semibold text-texto">{tb.titulo}</h3>
           <p className="mt-0.5 text-xs text-texto-3">
-            {dotacoes.length} dotações · clique para ver as entregas apropriadas
-            {apurando
-              ? " · liquidado e execução ocultos enquanto o exercício não fecha"
-              : ""}
+            {tb.resumo(dotacoes.length, apurando)}
           </p>
         </div>
         <label className="flex items-center gap-2 text-xs text-texto-3">
-          Ordenar por
+          {tb.ordenarPor}
           <select
             value={ordemEfetiva}
             onChange={(e) => setOrdem(e.target.value as Ordem)}
             className="h-8 rounded-lg border border-borda-forte bg-superficie px-2 text-xs text-texto"
           >
-            <option value="aprop">Maior valor planejado</option>
+            <option value="aprop">{tb.ordens.aprop}</option>
             {apurando ? null : (
               <>
-                <option value="liq">Maior liquidação</option>
-                <option value="execucao">Maior execução</option>
+                <option value="liq">{tb.ordens.liq}</option>
+                <option value="execucao">{tb.ordens.execucao}</option>
               </>
             )}
-            <option value="orgao">Órgão (A-Z)</option>
+            <option value="orgao">{tb.ordens.orgao}</option>
           </select>
         </label>
       </div>
@@ -131,33 +130,33 @@ export function TabelaDotacoes({
             <tr className="border-b border-borda text-xs uppercase tracking-wide text-texto-3">
               <th scope="col" className="w-8 py-3 pl-5" />
               <th scope="col" className="py-3 pr-4 font-medium">
-                Órgão
+                {tb.colunas.orgao}
               </th>
               <th scope="col" className="py-3 pr-4 font-medium">
-                Aplicação programada
+                {tb.colunas.aplicacao}
               </th>
               <th scope="col" className="py-3 pr-4 font-medium">
-                Eixo
+                {tb.colunas.eixo}
               </th>
               <th scope="col" className="py-3 pr-4 text-right font-medium">
-                Valor planejado OSG
+                {tb.colunas.valorPlanejado}
               </th>
               {/* As colunas ficam na tabela mesmo vazias: retirá-las mudaria a
                   largura de tudo e faria a tabela de 2026 parecer outra tabela.
                   O rótulo assinala a ausência em vez de escondê-la. */}
               <th scope="col" className="py-3 pr-4 text-right font-medium">
-                Liquidado
+                {tb.colunas.liquidado}
                 {apurando ? (
                   <span className="block font-normal normal-case tracking-normal text-texto-3">
-                    em apuração
+                    {tb.emApuracao}
                   </span>
                 ) : null}
               </th>
               <th scope="col" className="py-3 pr-5 text-right font-medium">
-                Execução
+                {tb.colunas.execucao}
                 {apurando ? (
                   <span className="block font-normal normal-case tracking-normal text-texto-3">
-                    em apuração
+                    {tb.emApuracao}
                   </span>
                 ) : null}
               </th>
@@ -184,8 +183,10 @@ export function TabelaDotacoes({
             variante="secundario"
             onClick={() => setVisiveis((v) => v + PAGINA)}
           >
-            Mostrar mais {Math.min(PAGINA, dotacoes.length - visiveis)} de{" "}
-            {dotacoes.length - visiveis} restantes
+            {t.comum.mostrarMais(
+              Math.min(PAGINA, dotacoes.length - visiveis),
+              dotacoes.length - visiveis
+            )}
           </Botao>
         </div>
       ) : null}
@@ -207,6 +208,9 @@ function LinhaDotacao({
   /** Exercício com execução ainda aberta: liquidado e execução não são exibidos. */
   apurando: boolean;
 }) {
+  const { idioma, t, fmt } = useIdioma();
+  const tb = t.tabela;
+  const { moeda, percentual } = fmt;
   const execucao = d.apropOsg ? (d.liqOsg / d.apropOsg) * 100 : null;
   const peso = pesoNaDotacao(d, qdd);
   const Chevron = aberta ? ChevronDown : ChevronRight;
@@ -224,7 +228,7 @@ function LinhaDotacao({
           <button
             type="button"
             aria-expanded={aberta}
-            aria-label={aberta ? "Recolher entregas" : "Ver entregas"}
+            aria-label={aberta ? tb.recolherEntregas : tb.verEntregas}
             className="text-texto-3"
             onClick={(e) => {
               e.stopPropagation();
@@ -254,7 +258,7 @@ function LinhaDotacao({
             {d.aplicacaoProgramada}
           </p>
           <p className="tabular mt-0.5 text-xs text-texto-3">
-            {d.projetoAtividade} · {nomeFuncao(d.funcaoCodigo)}
+            {d.projetoAtividade} · {nomeFuncao(d.funcaoCodigo, idioma)}
           </p>
         </td>
         <td className="py-3 pr-4">
@@ -267,7 +271,7 @@ function LinhaDotacao({
                 style={{ background: corDoEixo(eixo) }}
                 aria-hidden
               />
-              <span className="text-xs text-texto-2">{nomeEixo(eixo)}</span>
+              <span className="text-xs text-texto-2">{nomeEixo(eixo, idioma)}</span>
             </span>
           ))}
           {/* flex-wrap: "Categoria N" por extenso é mais largo que "Cat. N", e
@@ -275,7 +279,7 @@ function LinhaDotacao({
           <div className="mt-1 flex flex-wrap gap-1">
             {d.categorias.map((c) => (
               <Etiqueta key={c} tom="lilas">
-                Categoria {c}
+                {t.comum.categoria(c)}
               </Etiqueta>
             ))}
           </div>
@@ -306,22 +310,22 @@ function LinhaDotacao({
                   projeto/atividade. Aqui ela ganha rótulo e nome oficial, junto
                   das outras classificações da dotação. */}
               <span>
-                <span className="font-medium text-texto-2">Função: </span>
-                {nomeFuncao(d.funcaoCodigo)}
+                <span className="font-medium text-texto-2">{tb.funcao}</span>
+                {nomeFuncao(d.funcaoCodigo, idioma)}
               </span>
               <span>
-                <span className="font-medium text-texto-2">Programa: </span>
+                <span className="font-medium text-texto-2">{tb.programa}</span>
                 {nomePrograma(d.programaCodigo)}
               </span>
               <span>
-                <span className="font-medium text-texto-2">Órgão: </span>
+                <span className="font-medium text-texto-2">{tb.orgao}</span>
                 {d.orgaoCodigo} {d.orgaoNome}
               </span>
               <span>
-                <span className="font-medium text-texto-2">Unidade: </span>
+                <span className="font-medium text-texto-2">{tb.unidade}</span>
                 {d.unidadeCodigo
                   ? `${d.unidadeCodigo} ${d.unidadeNome}`
-                  : "não identificada no QDD"}
+                  : tb.unidadeNaoIdentificada}
               </span>
             </div>
 
@@ -340,7 +344,7 @@ function LinhaDotacao({
                       <p className="text-pretty text-xs leading-relaxed text-texto-2">
                         {e.entrega || (
                           <span className="italic text-texto-3">
-                            Entrega não descrita na planilha
+                            {tb.entregaNaoDescrita}
                           </span>
                         )}
                       </p>
@@ -353,9 +357,9 @@ function LinhaDotacao({
                       ) : null}
                       {e.municipio || e.publicoBeneficiado ? (
                         <p className="mt-1 flex flex-wrap gap-x-4 text-xs text-texto-3">
-                          {e.municipio ? <span>Município: {e.municipio}</span> : null}
+                          {e.municipio ? <span>{tb.municipio(e.municipio)}</span> : null}
                           {e.publicoBeneficiado ? (
-                            <span>Público: {e.publicoBeneficiado}</span>
+                            <span>{tb.publico(e.publicoBeneficiado)}</span>
                           ) : null}
                         </p>
                       ) : null}
@@ -369,14 +373,14 @@ function LinhaDotacao({
                       {e.planejadoEntrega === null && d.entregas.length > 1 ? (
                         <span
                           className="block text-texto-3"
-                          title="O relatório informa o valor no nível da dotação; aqui ele foi dividido igualmente entre as entregas."
+                          title={tb.rateadoExplicacao}
                         >
-                          rateado
+                          {tb.rateado}
                         </span>
                       ) : null}
                       {apurando ? null : (
                         <span className="block text-texto-3">
-                          liquidado {moeda(e.liqOsg)}
+                          {tb.liquidadoValor(moeda(e.liqOsg))}
                         </span>
                       )}
                     </p>
@@ -385,8 +389,7 @@ function LinhaDotacao({
               </ul>
             ) : (
               <p className="rounded-lg bg-superficie px-3 py-2 text-xs italic text-texto-3">
-                Esta dotação foi apropriada sem descrição de entregas na planilha
-                de origem.
+                {tb.semEntregas}
               </p>
             )}
           </td>
@@ -422,6 +425,8 @@ function FontesDeRecurso({
   dotacao: Dotacao;
   qdd: IndiceQdd | null;
 }) {
+  const { idioma, t, fmt } = useIdioma();
+  const tf = t.tabela.fontes;
   const fontes = fontesDaDotacao(d, qdd);
   if (!fontes.length) return null;
 
@@ -430,19 +435,15 @@ function FontesDeRecurso({
   return (
     <div className="mb-3 rounded-lg border border-borda bg-superficie px-3 py-2.5">
       <p className="text-xs font-medium text-texto-2">
-        Fontes de recurso da dotação
-        <span className="ml-1.5 font-normal text-texto-3">
-          ({fontes.length === 1 ? "fonte única" : `${fontes.length} fontes`}) — valores
-          da dotação inteira, do QDD; o OSG não é repartido por fonte.
-        </span>
+        {tf.titulo}
+        <span className="ml-1.5 font-normal text-texto-3">{tf.nota(fontes.length)}</span>
       </p>
 
       {deOutroOrgao ? (
         <p className="mt-1 flex items-start gap-1.5 text-xs leading-relaxed text-alerta">
           <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span className="text-pretty">
-            Esta ação orçamentária não tem registro próprio no QDD deste órgão. As
-            fontes abaixo são as do órgão que executa a mesma ação.
+            {tf.deOutroOrgao}
           </span>
         </p>
       ) : null}
@@ -455,18 +456,18 @@ function FontesDeRecurso({
           >
             <span className="min-w-0 flex-1 text-xs leading-relaxed text-texto-2">
               {f.fonte ? (
-                nomeFonte(f.fonte)
+                nomeFonte(f.fonte, idioma)
               ) : (
-                <span className="italic text-texto-3">Fonte não informada no QDD</span>
+                <span className="italic text-texto-3">{tf.naoInformada}</span>
               )}
             </span>
             <span className="tabular shrink-0 text-xs text-texto-3">
-              inicial{" "}
-              <span className="text-texto">{moeda(f.inicial)}</span>
+              {tf.inicial}{" "}
+              <span className="text-texto">{fmt.moeda(f.inicial)}</span>
               <span className="mx-1.5">→</span>
-              atualizada <span className="text-texto">{moeda(f.atualizada)}</span>
+              {tf.atualizada} <span className="text-texto">{fmt.moeda(f.atualizada)}</span>
               <span className="mx-1.5">·</span>
-              liquidado <span className="text-texto">{moeda(f.liquidado)}</span>
+              {tf.liquidado} <span className="text-texto">{fmt.moeda(f.liquidado)}</span>
             </span>
           </li>
         ))}
@@ -492,22 +493,25 @@ function ParticipacaoNaDotacao({
   dotacao: Dotacao;
   peso: PesoDotacao;
 }) {
+  const { idioma, t, fmt } = useIdioma();
+  const tp = t.tabela.participacao;
+  const { moeda, percentual } = fmt;
   const { base } = peso;
   const doQdd = veioDoQdd(base.origem);
-  const anotacao = anotacaoDotacao(base, moeda);
+  const anotacao = anotacaoDotacao(base, moeda, idioma);
 
   return (
     <div className="mb-3 rounded-lg border border-borda bg-superficie px-3 py-2.5">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">
         <span className="font-medium text-texto-2">
-          Participação do OSG na dotação:
+          {tp.rotulo}
         </span>
 
         {peso.percentual !== null ? (
           <span className="tabular font-semibold text-texto">
             {percentual(peso.percentual)}
             <span className="ml-1 font-normal text-texto-3">
-              da {rotuloBase(base)}
+              {tp.daBase(rotuloBase(base, idioma))}
             </span>
           </span>
         ) : (
@@ -528,7 +532,7 @@ function ParticipacaoNaDotacao({
               {base.situacao !== "indisponivel" ? (
                 <span className="tabular text-texto-3">
                   {" "}
-                  Planejado: {moeda(d.apropOsg)}.
+                  {tp.planejado(moeda(d.apropOsg))}
                 </span>
               ) : null}
             </span>
@@ -538,9 +542,9 @@ function ParticipacaoNaDotacao({
 
       {base.inicial !== null || base.atualizada !== null ? (
         <p className="tabular mt-1.5 text-xs text-texto-3">
-          Dotação inicial {moeda(base.inicial ?? 0)}
+          {tp.dotacaoInicial} {moeda(base.inicial ?? 0)}
           <span className="mx-1.5">→</span>
-          atualizada {moeda(base.atualizada ?? 0)}
+          {tp.atualizada} {moeda(base.atualizada ?? 0)}
           {/* No exercício em apuração o liquidado do QDD é um acumulado
               parcial, e a apropriação do OSG sobre ele mais ainda. Some com os
               dois; a dotação inicial e a atualizada continuam, que são números
@@ -548,13 +552,13 @@ function ParticipacaoNaDotacao({
           {base.liquidadoProjeto !== null && !emApuracao(d.ano) ? (
             <>
               <span className="mx-1.5">·</span>
-              liquidado da dotação {moeda(base.liquidadoProjeto)}
+              {tp.liquidadoDaDotacao} {moeda(base.liquidadoProjeto)}
               <span className="mx-1.5">·</span>
-              do OSG {moeda(d.liqOsg)}
+              {tp.doOsg} {moeda(d.liqOsg)}
             </>
           ) : null}
           <span className="ml-1.5 text-texto-3/70">
-            ({doQdd ? "QDD" : "planilha do OSG"})
+            ({doQdd ? tp.origemQdd : tp.origemPlanilha})
           </span>
         </p>
       ) : null}
@@ -567,11 +571,9 @@ function ParticipacaoNaDotacao({
       */}
       {d.planejadoOrigem === "dotacao-atualizada" ? (
         <p className="mt-1.5 text-pretty text-xs leading-relaxed text-texto-3">
-          Emenda parlamentar: entra na lei orçamentária com dotação inicial zerada
-          e só recebe valor depois da alocação do plano de trabalho. O planejado
-          acima é a <strong className="font-medium text-texto-2">dotação
-          atualizada</strong> do QDD, não o valor informado pelo relatório do
-          exercício — que para as emendas é sempre zero.
+          {tp.emenda.antes}
+          <strong className="font-medium text-texto-2">{tp.emenda.destaque}</strong>
+          {tp.emenda.depois}
         </p>
       ) : null}
     </div>

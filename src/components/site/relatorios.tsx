@@ -1,15 +1,18 @@
 import Image from "next/image";
 import { Download, FileText } from "lucide-react";
 import { RELATORIOS } from "@/lib/conteudo";
+import { obterTraducao } from "@/lib/i18n/servidor";
 import { Card, Secao, TituloSecao } from "@/components/ui/primitivos";
 
-export function Relatorios() {
+export async function Relatorios() {
+  const { t } = await obterTraducao();
+  const rel = t.relatorios;
   return (
     <Secao id="relatorios" className="bg-superficie-2/60">
       <TituloSecao
-        sobretitulo="Publicações"
-        titulo="Relatórios e manuais"
-        descricao="Documentos publicados pela SEPLAN sobre o Orçamento Sensível ao Gênero do Estado do Acre."
+        sobretitulo={rel.sobretitulo}
+        titulo={rel.titulo}
+        descricao={rel.descricao}
       />
 
       {/* Teto próprio, mais estreito que a faixa de conteúdo. A capa é A4, então
@@ -19,7 +22,9 @@ export function Relatorios() {
           cartaz de estante e não pôster. `gap-6` porque 16px entre duas artes
           grandes fica apertado. */}
       <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
-        {RELATORIOS.map((r) => (
+        {RELATORIOS.map((r) => {
+          const { titulo, descricao } = rel.itens[r.chave];
+          return (
           /* O cartão inteiro é o link. Capa e botão levam ao mesmo PDF, e dois
              links idênticos por cartão só rendem parada de tabulação repetida e
              leitura duplicada. O `Abrir PDF` fica como afordância visual. */
@@ -42,7 +47,7 @@ export function Relatorios() {
                 {r.capa ? (
                   <Image
                     src={r.capa}
-                    alt={`Capa do ${r.titulo}`}
+                    alt={rel.capaAlt(titulo)}
                     fill
                     sizes="(min-width: 768px) 33vw, 100vw"
                     className="object-cover"
@@ -61,26 +66,26 @@ export function Relatorios() {
                     com muito mais clareza do que o rótulo repetido em três
                     cartões quase idênticos. `tipo` segue no dado para quem
                     precise filtrar. */}
-                <h3 className="text-base font-semibold text-texto">{r.titulo}</h3>
+                <h3 className="text-base font-semibold text-texto">{titulo}</h3>
                 {/* O `flex-1` é o que prende o "Abrir PDF" no pé do cartão
                     quando as descrições têm alturas diferentes. */}
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-texto-2">
-                  {r.descricao}
+                  {descricao}
                 </p>
 
                 <span className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg border border-borda-forte px-4 py-2.5 text-sm font-medium text-texto transition-colors group-hover:bg-superficie-2">
                   <Download className="size-4" aria-hidden />
-                  Abrir PDF
+                  {rel.abrirPdf}
                 </span>
               </div>
             </Card>
           </a>
-        ))}
+          );
+        })}
       </div>
 
       <p className="mx-auto mt-6 max-w-5xl text-sm text-texto-3">
-        O relatório com os registros do OSG planejados para 2026 será publicado
-        aqui assim que os dados forem validados.
+        {rel.notaFutura}
       </p>
     </Secao>
   );

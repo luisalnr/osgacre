@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { obterTraducao } from "@/lib/i18n/servidor";
 import { LARGURA_CONTEUDO } from "@/components/ui/primitivos";
 import { cn } from "@/lib/utils";
 import { RolarAoTopo } from "./rolar-topo";
@@ -16,11 +17,12 @@ import { RolarAoTopo } from "./rolar-topo";
  * barra de filtros e a grade dos cartões — para que a chegada dos dados só
  * preencha o que já está no lugar, sem nada pular.
  */
-export default function CarregandoPainel() {
+export default async function CarregandoPainel() {
+  const { t } = await obterTraducao();
   return (
     <div className="aparecer min-h-dvh bg-fundo" role="status" aria-live="polite">
       <RolarAoTopo />
-      <span className="sr-only">Carregando o painel…</span>
+      <span className="sr-only">{t.painel.carregando}</span>
 
       <header className="border-b border-borda bg-verde-escuro">
         <div className="flex items-center gap-4 px-5 py-5 sm:px-8">
@@ -36,7 +38,7 @@ export default function CarregandoPainel() {
           </span>
           <span className="hidden h-8 w-px bg-white/25 sm:block" />
           <p className="min-w-0 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-            Painel do Orçamento Sensível ao Gênero
+            {t.painel.titulo}
           </p>
         </div>
       </header>

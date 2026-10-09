@@ -10,9 +10,10 @@ import {
   veioDoQdd,
   type IndiceQdd,
 } from "./agregacoes";
-import { EQUIPE_DEPPO, METODOLOGIA_PARTES, NOTA_EM_APURACAO } from "./conteudo";
+import { EQUIPE_DEPPO } from "./conteudo";
 import { siglaCurta } from "./orgaos";
-import { moeda, percentual } from "./formato";
+import { criarFormato } from "./formato";
+import { dicionarioDe, type Dicionario, type Idioma } from "./i18n";
 import {
   descricaoFonte,
   descricaoFuncao,
@@ -106,7 +107,12 @@ function encurtarPara(
   return `${corte.trimEnd()}…`;
 }
 
-function descreverFiltros(f: Filtros, registros: Registro[]): string[] {
+function descreverFiltros(
+  f: Filtros,
+  registros: Registro[],
+  idioma: Idioma
+): string[] {
+  const rotulos = dicionarioDe(idioma).exportacao.filtros;
   const nomesOrgao = new Map<string, string>();
   const nomesUnidade = new Map<string, string>();
   for (const r of registros) {
@@ -120,28 +126,32 @@ function descreverFiltros(f: Filtros, registros: Registro[]): string[] {
       );
   }
   const linhas: string[] = [];
-  linhas.push(`Exercício: ${f.ano ?? "todos"}`);
+  linhas.push(`${rotulos.exercicio}: ${f.ano ?? rotulos.todos}`);
   linhas.push(
-    `Eixos: ${f.eixos.length ? f.eixos.map(nomeEixo).join(", ") : "todos"}`
+    `${rotulos.eixos}: ${
+      f.eixos.length ? f.eixos.map((e) => nomeEixo(e, idioma)).join(", ") : rotulos.todos
+    }`
   );
   linhas.push(
-    `Categorias: ${f.categorias.length ? f.categorias.join(", ") : "todas"}`
+    `${rotulos.categorias}: ${
+      f.categorias.length ? f.categorias.join(", ") : rotulos.todas
+    }`
   );
   linhas.push(
-    `Órgãos: ${
+    `${rotulos.orgaos}: ${
       f.orgaos.length
         ? f.orgaos.map((o) => nomesOrgao.get(o) ?? o).join(" · ")
-        : "todos"
+        : rotulos.todos
     }`
   );
   linhas.push(
-    `Unidades orçamentárias: ${
+    `${rotulos.unidades}: ${
       f.unidades.length
         ? f.unidades.map((u) => nomesUnidade.get(u) ?? u).join(" · ")
-        : "todas"
+        : rotulos.todas
     }`
   );
-  if (f.busca.trim()) linhas.push(`Busca: "${f.busca.trim()}"`);
+  if (f.busca.trim()) linhas.push(`${rotulos.busca}: "${f.busca.trim()}"`);
   return linhas;
 }
 
@@ -204,11 +214,17 @@ export async function exportarXlsx(
   registros: Registro[],
   filtros: Filtros,
   totais: Totais,
-  qdd: IndiceQdd | null
+  qdd: IndiceQdd | null,
+  idioma: Idioma = "pt"
 ) {
+  const t = dicionarioDe(idioma);
+  const x = t.exportacao;
+  const col = x.colunas;
+  const val = x.valores;
+  const { moeda } = criarFormato(idioma);
   const ExcelJS = (await import("exceljs")).default;
   const wb = new ExcelJS.Workbook();
-  wb.creator = "SEPLAN/AC — Orçamento Sensível ao Gênero";
+  wb.creator = x.autor;
   wb.created = new Date();
 
   const dotacoes = agruparEmDotacoes(registros);
@@ -229,13 +245,13 @@ export async function exportarXlsx(
     // 10, e não 9: o ExcelJS trata 9 como largura padrão e simplesmente não a
     // escreve no arquivo, e aí o Excel aplica os 8,43 dele. Vale para as três
     // colunas estreitas desta planilha.
-    { header: "Exercício", key: "ano", width: 10 },
-    { header: "Órgão (cód.)", key: "orgaoCodigo", width: 8 },
-    { header: "Órgão", key: "orgaoNome", width: 34 },
-    { header: "Unidade (cód.)", key: "unidadeCodigo", width: 10 },
-    { header: "Unidade", key: "unidadeNome", width: 34 },
-    { header: "Projeto/Atividade", key: "projeto", width: 12 },
-    { header: "Aplicação programada", key: "aplicacao", width: 44 },
+    { header: col.ano, key: "ano", width: 10 },
+    { header: col.orgaoCodigo, key: "orgaoCodigo", width: 8 },
+    { header: col.orgaoNome, key: "orgaoNome", width: 34 },
+    { header: col.unidadeCodigo, key: "unidadeCodigo", width: 10 },
+    { header: col.unidadeNome, key: "unidadeNome", width: 34 },
+    { header: col.projeto, key: "projeto", width: 12 },
+    { header: col.aplicacao, key: "aplicacao", width: 44 },
   ];
 
   /** Os mesmos campos, para qualquer linha que traga órgão, unidade e projeto. */
@@ -283,31 +299,31 @@ export async function exportarXlsx(
     do recorte casam com a mesma ação do QDD — a nota metodológica avisa que não
     devem ser somadas.
   */
-  const abaDotacoes = wb.addWorksheet("Dotações");
+  const abaDotacoes = wb.addWorksheet(x.abas.dotacoes);
   abaDotacoes.columns = [
     ...COLUNAS_IDENTIFICACAO,
-    { header: "Função (cód.)", key: "funcaoCodigo", width: 8 },
-    { header: "Função", key: "funcaoNome", width: 26 },
-    { header: "Programa (cód.)", key: "programaCodigo", width: 10 },
-    { header: "Programa", key: "programaNome", width: 30 },
-    { header: "Subfunção", key: "subfuncao", width: 28 },
-    { header: "Eixo do OSG (Lei nº 4.168/2023)", key: "eixo", width: 20 },
-    { header: "Eixo do PPA", key: "eixoPpa", width: 26 },
-    { header: "Categoria", key: "categoria", width: 10 },
-    { header: "Ponderador", key: "ponderador", width: 11 },
-    { header: "Origem do planejado", key: "planejadoOrigem", width: 19 },
-    { header: "Fontes de recurso", key: "fontes", width: 20 },
-    { header: "Valor planejado OSG", key: "aprop", width: 17, style: { numFmt: MOEDA_XLSX } },
-    { header: "Liquidado OSG", key: "liq", width: 16, style: { numFmt: MOEDA_XLSX } },
-    { header: "Execução (%)", key: "execucao", width: 11, style: { numFmt: PCT_XLSX } },
-    { header: "Dotação inicial", key: "dotInicial", width: 16, style: { numFmt: MOEDA_XLSX } },
-    { header: "Dotação atualizada", key: "dotAtualizada", width: 17, style: { numFmt: MOEDA_XLSX } },
-    { header: "Liquidado da dotação", key: "dotLiquidado", width: 17, style: { numFmt: MOEDA_XLSX } },
-    { header: "Participação do OSG na dotação (%)", key: "peso", width: 13, style: { numFmt: PCT_XLSX } },
-    { header: "Base do percentual", key: "baseRotulo", width: 18 },
-    { header: "Fonte da dotação", key: "dotFonte", width: 15 },
-    { header: "Anotação", key: "anotacao", width: 44 },
-    { header: "Situação da execução", key: "situacao", width: 20 },
+    { header: col.funcaoCodigo, key: "funcaoCodigo", width: 8 },
+    { header: col.funcaoNome, key: "funcaoNome", width: 26 },
+    { header: col.programaCodigo, key: "programaCodigo", width: 10 },
+    { header: col.programaNome, key: "programaNome", width: 30 },
+    { header: col.subfuncao, key: "subfuncao", width: 28 },
+    { header: col.eixo, key: "eixo", width: 20 },
+    { header: col.eixoPpa, key: "eixoPpa", width: 26 },
+    { header: col.categoria, key: "categoria", width: 10 },
+    { header: col.ponderador, key: "ponderador", width: 11 },
+    { header: col.planejadoOrigem, key: "planejadoOrigem", width: 19 },
+    { header: col.fontes, key: "fontes", width: 20 },
+    { header: col.aprop, key: "aprop", width: 17, style: { numFmt: MOEDA_XLSX } },
+    { header: col.liq, key: "liq", width: 16, style: { numFmt: MOEDA_XLSX } },
+    { header: col.execucao, key: "execucao", width: 11, style: { numFmt: PCT_XLSX } },
+    { header: col.dotInicial, key: "dotInicial", width: 16, style: { numFmt: MOEDA_XLSX } },
+    { header: col.dotAtualizada, key: "dotAtualizada", width: 17, style: { numFmt: MOEDA_XLSX } },
+    { header: col.dotLiquidado, key: "dotLiquidado", width: 17, style: { numFmt: MOEDA_XLSX } },
+    { header: col.peso, key: "peso", width: 13, style: { numFmt: PCT_XLSX } },
+    { header: col.baseRotulo, key: "baseRotulo", width: 18 },
+    { header: col.dotFonte, key: "dotFonte", width: 15 },
+    { header: col.anotacao, key: "anotacao", width: 44 },
+    { header: col.situacao, key: "situacao", width: 20 },
   ];
 
   for (const d of dotacoes) {
@@ -324,16 +340,19 @@ export async function exportarXlsx(
     abaDotacoes.addRow({
       ...identificacao(d),
       funcaoCodigo: d.funcaoCodigo || null,
-      funcaoNome: descricaoFuncao(d.funcaoCodigo) || null,
+      funcaoNome: descricaoFuncao(d.funcaoCodigo, idioma) || null,
       programaCodigo: d.programaCodigo || null,
       programaNome: descricaoPrograma(d.programaCodigo) || null,
       subfuncao: subfuncoes.length
-        ? subfuncoes.map(descricaoSubfuncao).filter(Boolean).join(" · ")
+        ? subfuncoes
+            .map((s) => descricaoSubfuncao(s, idioma))
+            .filter(Boolean)
+            .join(" · ")
         : null,
       // Lista, como a coluna Categoria: a dotação pode reunir entregas de mais
       // de um eixo. O eixo de cada entrega está, sozinho, na aba "Entregas".
-      eixo: d.eixos.map(nomeEixo).join(", "),
-      eixoPpa: eixoPpa(d.programaCodigo) || null,
+      eixo: d.eixos.map((e) => nomeEixo(e, idioma)).join(", "),
+      eixoPpa: eixoPpa(d.programaCodigo, idioma) || null,
       categoria: d.categorias.join(", "),
       // Nulo na categoria 2, onde não há fator: a apropriação é discriminada
       // caso a caso pelo órgão executor.
@@ -342,8 +361,8 @@ export async function exportarXlsx(
       // reporta como zero e a importação recupera do QDD.
       planejadoOrigem:
         d.planejadoOrigem === "dotacao-atualizada"
-          ? "dotação atualizada (emenda)"
-          : "relatório",
+          ? val.origemEmenda
+          : val.origemRelatorio,
       // Códigos, não nomes: é por esta coluna que se filtra dentro do Excel, e
       // o nome de cada fonte está por extenso na aba "Fontes de recurso".
       fontes: fontes.length ? fontes.join(", ") : null,
@@ -360,14 +379,14 @@ export async function exportarXlsx(
       peso: peso.percentual === null ? null : peso.percentual / 100,
       // Célula vazia, e não "—": num arquivo de dados o travessão é um valor de
       // texto como outro qualquer, que suja o filtro e a contagem da coluna.
-      baseRotulo: rotuloBase(base) || null,
+      baseRotulo: rotuloBase(base, idioma) || null,
       dotFonte: veioDoQdd(base.origem)
-        ? "QDD"
+        ? val.fonteQdd
         : base.origem === "planilha"
-          ? "planilha do OSG"
-          : "não informada",
-      anotacao: anotacaoDotacao(base, moeda) || null,
-      situacao: emApuracao(d.ano) ? "Execução em apuração" : "Exercício encerrado",
+          ? val.fontePlanilha
+          : val.fonteNaoInformada,
+      anotacao: anotacaoDotacao(base, moeda, idioma) || null,
+      situacao: emApuracao(d.ano) ? val.situacaoApuracao : val.situacaoEncerrado,
     });
   }
 
@@ -380,32 +399,32 @@ export async function exportarXlsx(
     (ver o bloco de estilo no fim), a linha fica de altura única e o texto
     completo continua na célula, visível na barra de fórmulas.
   */
-  const abaEntregas = wb.addWorksheet("Entregas");
+  const abaEntregas = wb.addWorksheet(x.abas.entregas);
   abaEntregas.columns = [
     ...COLUNAS_IDENTIFICACAO,
-    { header: "Eixo do OSG (Lei nº 4.168/2023)", key: "eixo", width: 20 },
-    { header: "Categoria", key: "categoria", width: 10 },
-    { header: "Entrega apropriada", key: "entrega", width: 60 },
-    { header: "Descrição da entrega", key: "descricao", width: 60 },
-    { header: "Valor planejado OSG", key: "aprop", width: 17, style: { numFmt: MOEDA_XLSX } },
+    { header: col.eixo, key: "eixo", width: 20 },
+    { header: col.categoria, key: "categoria", width: 10 },
+    { header: col.entrega, key: "entrega", width: 60 },
+    { header: col.descricao, key: "descricao", width: 60 },
+    { header: col.aprop, key: "aprop", width: 17, style: { numFmt: MOEDA_XLSX } },
     // Diz se o valor ao lado é número da fonte ou divisão feita na importação.
     // Sem esta coluna, os dois sairiam indistinguíveis na mesma célula.
-    { header: "Origem do valor", key: "origemValor", width: 16 },
-    { header: "Liquidado OSG", key: "liq", width: 16, style: { numFmt: MOEDA_XLSX } },
-    { header: "Município", key: "municipio", width: 18 },
-    { header: "Público beneficiado", key: "publico", width: 30 },
+    { header: col.origemValor, key: "origemValor", width: 16 },
+    { header: col.liq, key: "liq", width: 16, style: { numFmt: MOEDA_XLSX } },
+    { header: col.municipio, key: "municipio", width: 18 },
+    { header: col.publico, key: "publico", width: 30 },
   ];
 
   for (const r of registros) {
     abaEntregas.addRow({
       ...identificacao(r),
-      eixo: nomeEixo(r.eixo),
+      eixo: nomeEixo(r.eixo, idioma),
       categoria: r.categoria,
       entrega: r.entrega || null,
       descricao: r.entregaDescricao || null,
       aprop: r.apropOsg,
       origemValor:
-        r.planejadoEntrega !== null ? "discriminado" : "rateio da dotação",
+        r.planejadoEntrega !== null ? val.discriminado : val.rateio,
       liq: emApuracao(r.ano) ? null : r.liqOsg,
       municipio: r.municipio || null,
       publico: r.publicoBeneficiado || null,
@@ -449,16 +468,16 @@ export async function exportarXlsx(
     dinheiro duas vezes. O autofiltro fica, porque filtrar é legítimo; totalizar
     é que não.
   */
-  const abaFontes = wb.addWorksheet("Fontes de recurso");
+  const abaFontes = wb.addWorksheet(x.abas.fontes);
   abaFontes.columns = [
     ...COLUNAS_IDENTIFICACAO,
-    { header: "Fonte (cód.)", key: "fonteCodigo", width: 11 },
-    { header: "Fonte de recurso", key: "fonteNome", width: 40 },
-    { header: "Dotação inicial (fonte)", key: "inicial", width: 17, style: { numFmt: MOEDA_XLSX } },
-    { header: "Dotação atualizada (fonte)", key: "atualizada", width: 18, style: { numFmt: MOEDA_XLSX } },
-    { header: "Liquidado (fonte)", key: "liquidado", width: 16, style: { numFmt: MOEDA_XLSX } },
-    { header: "Participação na dotação (%)", key: "participacao", width: 13, style: { numFmt: PCT_XLSX } },
-    { header: "Casamento com o QDD", key: "origem", width: 18 },
+    { header: col.fonteCodigo, key: "fonteCodigo", width: 11 },
+    { header: col.fonteNome, key: "fonteNome", width: 40 },
+    { header: col.inicialFonte, key: "inicial", width: 17, style: { numFmt: MOEDA_XLSX } },
+    { header: col.atualizadaFonte, key: "atualizada", width: 18, style: { numFmt: MOEDA_XLSX } },
+    { header: col.liquidadoFonte, key: "liquidado", width: 16, style: { numFmt: MOEDA_XLSX } },
+    { header: col.participacaoFonte, key: "participacao", width: 13, style: { numFmt: PCT_XLSX } },
+    { header: col.casamentoQdd, key: "origem", width: 18 },
   ];
 
   for (const d of dotacoes) {
@@ -471,13 +490,13 @@ export async function exportarXlsx(
         ...identificacao(d),
         fonteCodigo: f.fonte || null,
         fonteNome: f.fonte
-          ? descricaoFonte(f.fonte) || null
-          : "não informada no QDD",
+          ? descricaoFonte(f.fonte, idioma) || null
+          : val.fonteNaoInformadaQdd,
         inicial: f.inicial,
         atualizada: f.atualizada,
         liquidado: f.liquidado,
         participacao: totalAtualizada ? f.atualizada / totalAtualizada : null,
-        origem: rotuloOrigemQdd(origem),
+        origem: rotuloOrigemQdd(origem, idioma),
       });
     }
   }
@@ -485,13 +504,14 @@ export async function exportarXlsx(
   /*
     Aba de procedência: de onde veio, com que recorte, quanto dá, como se
     calcula e quem assina. É o que separa uma planilha citável de uma planilha
-    solta — e sai do mesmo `METODOLOGIA_PARTES` e `EQUIPE_DEPPO` que o PDF usa,
-    para que os dois arquivos não digam coisas diferentes.
+    solta — e sai da mesma `metodologia` do dicionário e do mesmo `EQUIPE_DEPPO`
+    que o PDF usa, para que os dois arquivos não digam coisas diferentes.
   */
-  const abaResumo = wb.addWorksheet("Recorte");
+  const res = x.resumo;
+  const abaResumo = wb.addWorksheet(x.abas.recorte);
   abaResumo.columns = [
-    { header: "Item", key: "item", width: 42 },
-    { header: "Valor", key: "valor", width: 92 },
+    { header: col.item, key: "item", width: 42 },
+    { header: col.valor, key: "valor", width: 92 },
   ];
   abaResumo.getColumn("valor").alignment = { wrapText: true, vertical: "top" };
 
@@ -506,84 +526,54 @@ export async function exportarXlsx(
     return linha;
   };
 
-  resumo("Fonte", "DEPPO/SEPLAN — Orçamento Sensível ao Gênero");
-  resumo("Gerado em", new Date().toLocaleString("pt-BR"));
+  resumo(res.fonte, res.fonteValor);
+  resumo(res.geradoEm, criarFormato(idioma).dataHora(new Date()));
 
   abaResumo.addRow({});
-  subtitulo("Parâmetros do recorte");
-  for (const linha of descreverFiltros(filtros, registros)) {
+  subtitulo(res.parametros);
+  for (const linha of descreverFiltros(filtros, registros, idioma)) {
     const [item, ...resto] = linha.split(": ");
     resumo(item, resto.join(": "));
   }
 
   abaResumo.addRow({});
-  subtitulo("Totais do recorte");
+  subtitulo(res.totais);
   // Números, não texto formatado: são os valores que alguém vai conferir contra
   // o painel e reaproveitar em outra planilha.
-  resumo("Valor planejado OSG", totais.aprop, MOEDA_XLSX);
+  resumo(res.valorPlanejado, totais.aprop, MOEDA_XLSX);
   resumo(
-    "Liquidado OSG",
+    res.liquidado,
     totais.liq,
     totais.liq === null ? undefined : MOEDA_XLSX
   );
   resumo(
-    "Execução",
+    res.execucao,
     totais.execucao !== null ? totais.execucao / 100 : null,
     PCT_XLSX
   );
-  if (totais.emApuracao)
-    resumo("Situação da execução", NOTA_EM_APURACAO.titulo);
-  resumo("Dotações", totais.dotacoes);
-  resumo("Entregas apropriadas", totais.entregas);
-  resumo("Órgãos executores", totais.orgaos);
-  resumo("Unidades orçamentárias", totais.unidades);
+  if (totais.emApuracao) resumo(res.situacao, t.notaEmApuracao.titulo);
+  resumo(res.dotacoes, totais.dotacoes);
+  resumo(res.entregas, totais.entregas);
+  resumo(res.orgaos, totais.orgaos);
+  resumo(res.unidades, totais.unidades);
 
   abaResumo.addRow({});
-  subtitulo("Nota metodológica");
-  for (const parte of METODOLOGIA_PARTES) resumo(parte.titulo, parte.texto);
-  // Ressalva que só existe no arquivo: no painel cada dotação aparece sozinha
-  // na linha aberta, então a soma da coluna nunca se apresenta ao leitor. Aqui
-  // a coluna está ali, somável, e a armadilha precisa vir escrita.
-  resumo(
-    "Sobre as fontes de recurso",
-    "Fonte de recurso descreve a ação orçamentária inteira, não a parcela apropriada ao OSG — a planilha de origem não reparte o valor do OSG por fonte, e nada aqui estima essa repartição. Uma dotação costuma ter várias fontes. Os valores por fonte estão na aba \"Fontes de recurso\" e são do QDD."
-  );
-  resumo(
-    "Sobre os dois eixos",
-    "A coluna \"Eixo do OSG\" traz os seis eixos do art. 4º da Lei estadual nº 4.168/2023, que organizam o Orçamento Sensível ao Gênero e são os eixos usados no painel. A coluna \"Eixo do PPA\" traz o eixo temático do Plano Plurianual a que o programa pertence. São classificações diferentes, com o mesmo nome."
-  );
-  resumo(
-    "Sobre as colunas de dotação",
-    "Dotação inicial, atualizada e liquidado da dotação descrevem a ação orçamentária inteira, não a parcela do OSG. Quando duas dotações do recorte pertencem à mesma ação, o valor se repete nas duas linhas — por isso essas colunas não entram na linha de total e não devem ser somadas."
-  );
-  // As duas ressalvas abaixo só existem por causa da fonte de 2026 em diante.
-  // Ficam no arquivo sempre: quem abre um recorte de 2024 precisa saber por que
-  // a coluna "Origem do valor" diz "discriminado" em todas as linhas.
-  resumo(
-    "Sobre a coluna \"Origem do valor\"",
-    "A partir de 2026 o relatório de origem informa o valor planejado no nível da dotação, e só discrimina por entrega nas dotações de categoria 2. Nas demais, o valor de cada entrega é a divisão do valor da dotação pelo número de entregas — marcado como \"rateio da dotação\". A soma das entregas devolve o valor da dotação ao centavo em qualquer dos dois casos."
-  );
-  resumo(
-    "Sobre a coluna \"Origem do planejado\"",
-    "Diz de onde veio o valor planejado da dotação. \"Relatório\" é o caso normal — o número foi apurado pelo Comitê. \"Dotação atualizada (emenda)\" marca as emendas parlamentares: elas entram na lei orçamentária com dotação inicial zerada e só recebem valor depois da alocação do plano de trabalho, então o relatório do exercício as reporta como zero e o valor é recuperado da dotação atualizada do QDD. Como o QDD muda ao longo do exercício, esse valor acompanha a data da última importação."
-  );
-  resumo(
-    "Sobre o ponderador",
-    "É o fator de apropriação da categoria: 1 na categoria 1 e 0,5 na categoria 3. Fica vazio na categoria 2, onde não há fator — ali o próprio órgão executor discrimina quanto da dotação foi apropriado. O valor planejado já chega ponderado da origem; o ponderador está na planilha para conferência, não para ser aplicado de novo."
-  );
-  if (totais.emApuracao)
-    resumo(NOTA_EM_APURACAO.titulo, NOTA_EM_APURACAO.texto);
+  subtitulo(res.notaMetodologica);
+  for (const parte of t.metodologia) resumo(parte.titulo, parte.texto);
+  // Ressalvas que só existem no arquivo (fontes, os dois eixos, as colunas de
+  // dotação, as duas colunas de origem e o ponderador): no painel cada dotação
+  // aparece sozinha na linha aberta, então a soma da coluna nunca se apresenta
+  // ao leitor. Aqui a coluna está ali, somável, e a armadilha precisa vir
+  // escrita. As de origem existem por causa da fonte de 2026 em diante, mas
+  // ficam sempre: quem abre um recorte de 2024 precisa saber por que a coluna
+  // "Origem do valor" diz "discriminado" em todas as linhas.
+  for (const nota of x.notasArquivo) resumo(nota.titulo, nota.texto);
+  if (totais.emApuracao) resumo(t.notaEmApuracao.titulo, t.notaEmApuracao.texto);
 
   abaResumo.addRow({});
-  subtitulo("Equipe");
-  resumo(
-    "Coordenação",
-    EQUIPE_DEPPO.coordenacao.map((p) => `${p.nome} (${p.cargo})`).join(", ")
-  );
-  resumo(
-    "Equipe técnica",
-    EQUIPE_DEPPO.tecnica.map((p) => `${p.nome} (${p.cargo})`).join(", ")
-  );
+  subtitulo(res.equipe);
+  resumo(res.coordenacao, creditos(EQUIPE_DEPPO.coordenacao, t));
+  resumo(res.equipeTecnica, creditos(EQUIPE_DEPPO.tecnica, t));
 
   /*
     Quebra de linha SÓ no cabeçalho.
@@ -617,7 +607,7 @@ export async function exportarXlsx(
     new Blob([buffer], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     }),
-    `osg-acre-${filtros.ano ?? "todos"}-${carimbo()}.xlsx`
+    x.nomeArquivo(filtros.ano, carimbo(), "xlsx")
   );
 }
 
@@ -631,8 +621,13 @@ export async function exportarXlsx(
 export async function exportarPdf(
   registros: Registro[],
   filtros: Filtros,
-  totais: Totais
+  totais: Totais,
+  idioma: Idioma = "pt"
 ) {
+  const t = dicionarioDe(idioma);
+  const x = t.exportacao;
+  const tp = x.pdf;
+  const { moeda, percentual, data } = criarFormato(idioma);
   const { jsPDF } = await import("jspdf");
   const autoTable = (await import("jspdf-autotable")).default;
   const marca = await carregarMarca();
@@ -647,8 +642,8 @@ export async function exportarPdf(
   const altura = doc.internal.pageSize.getHeight();
   const util = largura - margem * 2;
 
-  const exercicio = filtros.ano !== null ? String(filtros.ano) : "todos";
-  const geradoEm = new Date().toLocaleDateString("pt-BR");
+  const exercicio = filtros.ano !== null ? String(filtros.ano) : x.filtros.todos;
+  const geradoEm = data(new Date());
 
   /*
     A marca da SEPLAN fica encostada na margem direita e ocupa 156pt dos 523pt
@@ -699,15 +694,10 @@ export async function exportarPdf(
       421pt e passava por cima da marca; aqui ela soma 329pt e ainda sobra folga.
       O título fica com o nome do relatório, que é o que precisa do corpo 13.
     */
-    textoNaFaixa("Orçamento Sensível ao Gênero", 28, 13, true);
+    textoNaFaixa(tp.titulo, 28, 13, true);
+    textoNaFaixa(tp.departamento, 43, 8.5, false);
     textoNaFaixa(
-      "Departamento de Estudos e Planejamento Orçamentário - DEPPO/SEPLAN",
-      43,
-      8.5,
-      false
-    );
-    textoNaFaixa(
-      `Detalhamento por órgão e unidade    Exercício: ${exercicio}    Exportado em: ${geradoEm}    Página ${doc.getNumberOfPages()}`,
+      tp.metadados(exercicio, geradoEm, doc.getNumberOfPages()),
       58,
       8,
       false
@@ -731,9 +721,7 @@ export async function exportarPdf(
     doc.setTextColor(150);
     doc.setFontSize(7);
     doc.text(
-      paraPdf(
-        "Secretaria de Estado de Planejamento - SEPLAN | Governo do Estado do Acre"
-      ),
+      paraPdf(tp.rodape),
       largura / 2,
       altura - 20,
       { align: "center" }
@@ -771,8 +759,8 @@ export async function exportarPdf(
   autoTable(doc, {
     startY: TOPO_UTIL,
     margin: { left: margem, right: margem, top: TOPO_UTIL },
-    head: [[paraPdf("Parâmetros do relatório")]],
-    body: descreverFiltros(filtros, registros).map((l) => [paraPdf(l)]),
+    head: [[paraPdf(tp.parametros)]],
+    body: descreverFiltros(filtros, registros, idioma).map((l) => [paraPdf(l)]),
     theme: "grid",
     styles: { fontSize: 8, cellPadding: 4 },
     headStyles: { fillColor: VERDE_ESCURO, textColor: 255, fontStyle: "bold" },
@@ -801,7 +789,7 @@ export async function exportarPdf(
       orgao: `${lista[0].orgaoCodigo} ${lista[0].orgaoNome}`,
       unidade: lista[0].unidadeCodigo
         ? `${lista[0].unidadeCodigo} ${lista[0].unidadeNome}`
-        : "Unidade orçamentária não identificada no QDD",
+        : tp.unidadeNaoIdentificada,
       curto: siglaCurta(lista[0].unidadeNome || lista[0].orgaoNome),
       aprop: lista.reduce((s, d) => s + d.apropOsg, 0),
       liq: lista.reduce((s, d) => s + d.liqOsg, 0),
@@ -825,22 +813,12 @@ export async function exportarPdf(
     autoTable(doc, {
       startY: y,
       margin: { left: margem, right: margem, top: TOPO_UTIL },
-      head: [
-        [
-          "Aplicação Programada",
-          "Proj./Ativ.",
-          "Eixo",
-          "Cat.",
-          "Planejado OSG",
-          "Liquidado OSG",
-          "Exec.",
-        ].map(paraPdf),
-      ],
+      head: [tp.colunas.map(paraPdf)],
       body: b.lista.map((d) =>
         [
           emCaixaAlta(d.aplicacaoProgramada),
           d.projetoAtividade,
-          d.eixos.map(nomeEixo).join(", "),
+          d.eixos.map((e) => nomeEixo(e, idioma)).join(", "),
           d.categorias.join(", "),
           moeda(d.apropOsg),
           emApuracao(d.ano) ? "-" : moeda(d.liqOsg),
@@ -892,9 +870,7 @@ export async function exportarPdf(
       cabeçalho do bloco, logo acima.
     */
     const numeros = paraPdf(
-      ` - Planejado OSG: ${moeda(b.aprop)}    Liquidado: ${
-        apurando ? "-" : moeda(b.liq)
-      }    Execução: ${exec}`
+      tp.subtotal(moeda(b.aprop), apurando ? "-" : moeda(b.liq), exec)
     );
     const rotulo = encurtarPara(
       doc,
@@ -914,22 +890,20 @@ export async function exportarPdf(
   doc.setTextColor(255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.text(paraPdf("TOTAL GERAL"), largura / 2, y + 18, { align: "center" });
+  doc.text(paraPdf(tp.totalGeral), largura / 2, y + 18, { align: "center" });
   doc.setFont("helvetica", "normal");
   doc.setFontSize(7.5);
   doc.text(
-    paraPdf(
-      `(${totais.orgaos} órgãos, ${totais.unidades} unidades orçamentárias)`
-    ),
+    paraPdf(tp.totalContagem(totais.orgaos, totais.unidades)),
     largura / 2,
     y + 29,
     { align: "center" }
   );
 
   const colunas: [string, string][] = [
-    ["Planejado OSG", moeda(totais.aprop)],
-    ["Liquidado", totais.liq !== null ? moeda(totais.liq) : "em apuração"],
-    ["Execução", totais.execucao !== null ? percentual(totais.execucao) : "-"],
+    [tp.planejadoOsg, moeda(totais.aprop)],
+    [tp.liquidado, totais.liq !== null ? moeda(totais.liq) : tp.emApuracao],
+    [tp.execucao, totais.execucao !== null ? percentual(totais.execucao) : "-"],
   ];
   colunas.forEach(([rotulo, valor], i) => {
     const x = margem + util * ((i + 0.5) / 3);
@@ -947,9 +921,7 @@ export async function exportarPdf(
   doc.setTextColor(90);
   doc.setFontSize(7.5);
   doc.text(
-    paraPdf(
-      `${totais.dotacoes} dotações · ${totais.entregas} entregas apropriadas`
-    ),
+    paraPdf(tp.contagem(totais.dotacoes, totais.entregas)),
     largura / 2,
     y + 12,
     { align: "center" }
@@ -961,7 +933,7 @@ export async function exportarPdf(
   doc.setTextColor(...VERDE_ESCURO);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(9);
-  doc.text(paraPdf("Nota metodológica"), margem, y + 10);
+  doc.text(paraPdf(tp.notaMetodologica), margem, y + 10);
   doc.setFont("helvetica", "normal");
   y += 20;
   doc.setTextColor(70);
@@ -969,9 +941,7 @@ export async function exportarPdf(
   // A ressalva do exercício aberto entra PRIMEIRO, e não no fim da lista: ela
   // explica por que as colunas de liquidado do documento estão vazias, e quem
   // for procurar a explicação vai procurá-la antes de ler o resto.
-  const partes = apurando
-    ? [NOTA_EM_APURACAO, ...METODOLOGIA_PARTES]
-    : METODOLOGIA_PARTES;
+  const partes = apurando ? [t.notaEmApuracao, ...t.metodologia] : t.metodologia;
   for (const parte of partes) {
     const linhas = doc.splitTextToSize(
       paraPdf(`${parte.titulo}: ${parte.texto}`),
@@ -983,14 +953,13 @@ export async function exportarPdf(
   }
 
   // ---- Assinatura da equipe ------------------------------------------------
-  const tecnica = EQUIPE_DEPPO.tecnica
-    .map((p) => `${p.nome} (${p.cargo})`)
-    .join(", ");
-  const coordenacao = EQUIPE_DEPPO.coordenacao
-    .map((p) => `${p.nome} (${p.cargo})`)
-    .join(", ");
   const credito = doc.splitTextToSize(
-    paraPdf(`Coordenação: ${coordenacao} | Equipe técnica: ${tecnica}`),
+    paraPdf(
+      tp.credito(
+        creditos(EQUIPE_DEPPO.coordenacao, t),
+        creditos(EQUIPE_DEPPO.tecnica, t)
+      )
+    ),
     util
   ) as string[];
 
@@ -1001,7 +970,12 @@ export async function exportarPdf(
   doc.setFontSize(7);
   doc.text(credito, largura / 2, y + 12, { align: "center" });
 
-  doc.save(`osg-acre-${filtros.ano ?? "todos"}-${carimbo()}.pdf`);
+  doc.save(x.nomeArquivo(filtros.ano, carimbo(), "pdf"));
+}
+
+/** "Nome (Cargo), Nome (Cargo)" — o cargo no idioma do arquivo, o nome como é. */
+function creditos(pessoas: typeof EQUIPE_DEPPO.tecnica, t: Dicionario): string {
+  return pessoas.map((p) => `${p.nome} (${t.rodape.cargos[p.cargo]})`).join(", ");
 }
 
 function baixar(blob: Blob, nome: string) {

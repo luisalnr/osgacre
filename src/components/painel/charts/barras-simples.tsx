@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import type { Fatia } from "@/lib/agregacoes";
 import { COR_UNICA } from "@/lib/cores";
-import { moeda, moedaCurta, percentual } from "@/lib/formato";
+import { useIdioma } from "@/lib/i18n/contexto";
 import { ChartCard } from "../chart-card";
 
 /**
@@ -38,11 +38,12 @@ export const BarrasSimples = memo(function BarrasSimples({
   alturaMinima?: string;
   larguraRotulo?: number;
 }) {
+  const { t, fmt } = useIdioma();
   if (!fatias.length) {
     return (
       <ChartCard titulo={titulo} subtitulo={subtitulo} alturaMinima={alturaMinima}>
         <p className="flex h-full items-center justify-center text-sm text-texto-3">
-          Sem dados no recorte atual.
+          {t.graficos.semDados}
         </p>
       </ChartCard>
     );
@@ -57,7 +58,7 @@ export const BarrasSimples = memo(function BarrasSimples({
           margin={{ top: 4, right: 96, bottom: 4, left: 4 }}
         >
           <CartesianGrid horizontal={false} strokeDasharray="2 4" />
-          <XAxis type="number" tickFormatter={moedaCurta} tickLine={false} fontSize={11} />
+          <XAxis type="number" tickFormatter={fmt.moedaCurta} tickLine={false} fontSize={11} />
           <YAxis
             type="category"
             dataKey="rotulo"
@@ -73,7 +74,7 @@ export const BarrasSimples = memo(function BarrasSimples({
               seção ou de filtro. O valor final já está no rótulo da barra. */}
           <Bar
             dataKey="aprop"
-            name="Planejado"
+            name={t.comum.planejado}
             fill={COR_UNICA}
             radius={[0, 4, 4, 0]}
             barSize={13}
@@ -82,7 +83,7 @@ export const BarrasSimples = memo(function BarrasSimples({
             <LabelList
               dataKey="aprop"
               position="right"
-              formatter={(v) => (Number(v) ? moedaCurta(Number(v)) : "")}
+              formatter={(v) => (Number(v) ? fmt.moedaCurta(Number(v)) : "")}
               className="tabular"
               fill="var(--texto-2)"
               fontSize={11}
@@ -101,20 +102,25 @@ function TooltipFatia({
   active?: boolean;
   payload?: { payload?: Fatia }[];
 }) {
+  const { t, fmt } = useIdioma();
   const d = payload?.[0]?.payload;
   if (!active || !d) return null;
   return (
     <div className="max-w-xs rounded-lg border border-borda bg-superficie p-3 shadow-card-alta">
       <p className="text-xs font-semibold text-texto">{d.rotulo}</p>
-      <p className="tabular mt-1.5 text-xs text-texto-2">Planejado: {moeda(d.aprop)}</p>
+      <p className="tabular mt-1.5 text-xs text-texto-2">
+        {t.comum.planejado}: {fmt.moeda(d.aprop)}
+      </p>
       {d.liq !== null ? (
-        <p className="tabular text-xs text-texto-2">Liquidado: {moeda(d.liq)}</p>
+        <p className="tabular text-xs text-texto-2">
+          {t.comum.liquidado}: {fmt.moeda(d.liq)}
+        </p>
       ) : (
-        <p className="text-xs text-texto-3">Liquidado: exercício em apuração</p>
+        <p className="text-xs text-texto-3">{t.graficos.liquidadoEmApuracao}</p>
       )}
       {d.execucao !== null ? (
         <p className="mt-1 text-xs text-texto-3">
-          Execução: {percentual(d.execucao)}
+          {t.comum.execucao}: {fmt.percentual(d.execucao)}
         </p>
       ) : null}
     </div>

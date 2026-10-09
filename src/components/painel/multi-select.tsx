@@ -2,6 +2,7 @@
 
 import { Popover } from "radix-ui";
 import { Check, ChevronDown } from "lucide-react";
+import { useIdioma } from "@/lib/i18n/contexto";
 import { cn } from "@/lib/utils";
 
 export type OpcaoMulti = { valor: string; rotulo: string };
@@ -23,12 +24,14 @@ export function MultiSelect({
   aoMudar: (valores: string[]) => void;
   className?: string;
 }) {
+  const { t } = useIdioma();
+  const m = t.multiSelect;
   const resumo =
     selecionados.length === 0
-      ? "Todos"
+      ? m.todos
       : selecionados.length === 1
-        ? (opcoes.find((o) => o.valor === selecionados[0])?.rotulo ?? "1 selecionado")
-        : `${selecionados.length} selecionados`;
+        ? (opcoes.find((o) => o.valor === selecionados[0])?.rotulo ?? m.umSelecionado)
+        : m.selecionados(selecionados.length);
 
   const alternar = (valor: string) => {
     aoMudar(
@@ -65,14 +68,14 @@ export function MultiSelect({
                 onClick={() => aoMudar(opcoes.map((o) => o.valor))}
                 className="text-xs font-medium text-lilas hover:underline"
               >
-                Selecionar tudo
+                {m.selecionarTudo}
               </button>
               <button
                 type="button"
                 onClick={() => aoMudar([])}
                 className="text-xs font-medium text-texto-3 hover:text-texto"
               >
-                Limpar
+                {m.limpar}
               </button>
             </div>
             <ul className="py-1">

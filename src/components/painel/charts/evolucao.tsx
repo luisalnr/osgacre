@@ -15,7 +15,8 @@ import {
 } from "recharts";
 import { porAno } from "@/lib/agregacoes";
 import { COR_APROPRIADO, COR_LIQUIDADO } from "@/lib/cores";
-import { moedaCurta, percentual, sinal, variacao } from "@/lib/formato";
+import { sinal, variacao } from "@/lib/formato";
+import { useIdioma } from "@/lib/i18n/contexto";
 import type { Registro } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ChartCard, Legenda, TooltipMoeda } from "../chart-card";
@@ -30,6 +31,8 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
 }: {
   registros: Registro[];
 }) {
+  const { t, fmt } = useIdioma();
+  const g = t.graficos.evolucao;
   const dados = useMemo(
     () =>
       porAno(registros).map((f) => ({
@@ -48,21 +51,15 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
 
   return (
     <ChartCard
-      titulo="Evolução entre exercícios"
-      subtitulo={
-        "Ignora o filtro de exercício e mantém os demais. Cada ano tem sua própria " +
-        "lei orçamentária, por isso os valores não se somam." +
-        (apurando.length
-          ? ` Sem liquidado em ${apurando.join(" e ")}: a execução ainda não foi encerrada.`
-          : "")
-      }
+      titulo={g.titulo}
+      subtitulo={g.subtitulo + (apurando.length ? g.semLiquidado(apurando) : "")}
       alturaMinima="min-h-[280px]"
       legenda={
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Legenda
             itens={[
-              { cor: COR_APROPRIADO, rotulo: "Planejado" },
-              { cor: COR_LIQUIDADO, rotulo: "Liquidado" },
+              { cor: COR_APROPRIADO, rotulo: t.comum.planejado },
+              { cor: COR_LIQUIDADO, rotulo: t.comum.liquidado },
             ]}
           />
           {dados.length > 1 ? (
@@ -70,11 +67,11 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
               type="button"
               role="switch"
               aria-checked={mostrarVariacao}
-              aria-label="Mostrar variação percentual anual no gráfico"
+              aria-label={g.variacaoAria}
               onClick={() => setMostrarVariacao((valor) => !valor)}
               className="inline-flex items-center gap-2 text-xs font-medium text-texto-2 transition-colors hover:text-texto"
             >
-              Variação anual
+              {t.graficos.variacaoAnual}
               <span
                 className={cn(
                   "flex h-5 w-10 shrink-0 rounded-full p-0.5 transition-colors",
@@ -102,13 +99,13 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
         >
           <CartesianGrid vertical={false} strokeDasharray="2 4" />
           <XAxis dataKey="ano" tickLine={false} axisLine={false} fontSize={12} />
-          <YAxis tickFormatter={moedaCurta} tickLine={false} axisLine={false} fontSize={11} width={86} />
+          <YAxis tickFormatter={fmt.moedaCurta} tickLine={false} axisLine={false} fontSize={11} width={86} />
           <Tooltip cursor={{ fill: "var(--superficie-2)" }} content={<TooltipMoeda />} />
           {/* Sem animação, como as linhas de variação logo abaixo: as barras
               ficavam 1,5 s crescendo a cada troca de filtro ou de seção. */}
           <Bar
             dataKey="aprop"
-            name="Planejado"
+            name={t.comum.planejado}
             fill={COR_APROPRIADO}
             radius={[4, 4, 0, 0]}
             barSize={40}
@@ -116,7 +113,7 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
           />
           <Bar
             dataKey="liq"
-            name="Liquidado"
+            name={t.comum.liquidado}
             fill={COR_LIQUIDADO}
             radius={[4, 4, 0, 0]}
             barSize={40}
@@ -126,7 +123,7 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
             <>
               <Line
                 dataKey="aprop"
-                name="Planejado"
+                name={t.comum.planejado}
                 stroke={COR_APROPRIADO}
                 dot={false}
                 activeDot={false}
@@ -140,7 +137,7 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
                     dados={dados}
                     chave="aprop"
                     cor={COR_APROPRIADO}
-                    rotulo="Planejado"
+                    rotulo={t.comum.planejado}
                     deslocamentoX={-(TAMANHO_BARRA + ESPACO_ENTRE_BARRAS) / 2}
                     ajusteRotulo={-10}
                   />
@@ -148,7 +145,7 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
               />
               <Line
                 dataKey="liq"
-                name="Liquidado"
+                name={t.comum.liquidado}
                 stroke={COR_LIQUIDADO}
                 dot={false}
                 activeDot={false}
@@ -162,7 +159,7 @@ export const GraficoEvolucao = memo(function GraficoEvolucao({
                     dados={dados}
                     chave="liq"
                     cor={COR_LIQUIDADO}
-                    rotulo="Liquidado"
+                    rotulo={t.comum.liquidado}
                     deslocamentoX={(TAMANHO_BARRA + ESPACO_ENTRE_BARRAS) / 2}
                     ajusteRotulo={14}
                   />
@@ -201,6 +198,8 @@ function FormaLinhaVariacao({
   deslocamentoX: number;
   ajusteRotulo: number;
 }) {
+  const { t, fmt } = useIdioma();
+  const g = t.graficos.evolucao;
   if (!points || points.length < 2) return null;
 
   return (
@@ -231,14 +230,14 @@ function FormaLinhaVariacao({
         const percentualAnual = variacao(valorAtual, valorAnterior);
         const texto =
           percentualAnual === null
-            ? "sem base"
-            : `${sinal(percentualAnual)}${percentual(percentualAnual)}`;
+            ? g.semBase
+            : `${sinal(percentualAnual)}${fmt.percentual(percentualAnual)}`;
         const meioX = (x1 + x2) / 2;
         const meioY = (pontoAnterior.y + pontoAtual.y) / 2 + ajusteRotulo;
 
         return (
           <g key={`${chave}-${atual.ano}`}>
-            <title>{`${rotulo}: ${texto} em ${atual.ano} em relação a ${anterior.ano}`}</title>
+            <title>{g.tituloTrecho(rotulo, texto, atual.ano, anterior.ano)}</title>
             <line
               x1={x1}
               y1={pontoAnterior.y}

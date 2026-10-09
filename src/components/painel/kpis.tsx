@@ -2,15 +2,8 @@
 
 import type { LucideIcon } from "lucide-react";
 import { Building2, Coins, Landmark, Receipt, TrendingUp } from "lucide-react";
-import {
-  inteiro,
-  moeda,
-  moedaCurta,
-  percentual,
-  pontosPercentuais,
-  sinal,
-  variacao,
-} from "@/lib/formato";
+import { sinal, variacao } from "@/lib/formato";
+import { useIdioma } from "@/lib/i18n/contexto";
 import type { Totais } from "@/lib/types";
 import { Card } from "@/components/ui/primitivos";
 
@@ -28,6 +21,9 @@ export function Kpis({
   anterior: Totais | null;
   anoAnterior: number | null;
 }) {
+  const { t, fmt } = useIdioma();
+  const k = t.kpis;
+  const { inteiro, moeda, moedaCurta, percentual, pontosPercentuais } = fmt;
   const varAprop = anterior ? variacao(totais.aprop, anterior.aprop) : null;
   const varLiq =
     anterior && totais.liq !== null && anterior.liq !== null
@@ -42,13 +38,13 @@ export function Kpis({
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
       <Kpi
         icone={Coins}
-        rotulo="Valor planejado OSG"
+        rotulo={k.valorPlanejado}
         valor={moedaCurta(totais.aprop)}
         titulo={moeda(totais.aprop)}
         nota={
           varAprop !== null && anoAnterior
-            ? `${sinal(varAprop)}${percentual(varAprop)} sobre ${anoAnterior}`
-            : "Planejado no exercício"
+            ? k.sobreAno(`${sinal(varAprop)}${percentual(varAprop)}`, anoAnterior)
+            : k.planejadoNoExercicio
         }
       />
       {/*
@@ -60,40 +56,40 @@ export function Kpis({
       */}
       <Kpi
         icone={Receipt}
-        rotulo="Liquidado OSG"
+        rotulo={k.liquidadoOsg}
         valor={totais.liq !== null ? moedaCurta(totais.liq) : "—"}
         titulo={totais.liq !== null ? moeda(totais.liq) : undefined}
         nota={
           totais.emApuracao
-            ? "Exercício em apuração"
+            ? k.emApuracao
             : varLiq !== null && anoAnterior
-              ? `${sinal(varLiq)}${percentual(varLiq)} sobre ${anoAnterior}`
-              : "Executado no exercício"
+              ? k.sobreAno(`${sinal(varLiq)}${percentual(varLiq)}`, anoAnterior)
+              : k.executadoNoExercicio
         }
       />
       <Kpi
         icone={TrendingUp}
-        rotulo="Execução"
+        rotulo={t.comum.execucao}
         valor={totais.execucao !== null ? percentual(totais.execucao) : "—"}
         nota={
           totais.emApuracao
-            ? "Exercício em apuração"
+            ? k.emApuracao
             : varExec !== null && anoAnterior
-              ? `${pontosPercentuais(varExec)} sobre ${anoAnterior}`
-              : "Liquidado sobre o planejado"
+              ? k.sobreAno(pontosPercentuais(varExec), anoAnterior)
+              : k.liquidadoSobrePlanejado
         }
       />
       <Kpi
         icone={Landmark}
-        rotulo="Dotações"
+        rotulo={t.comum.dotacoes}
         valor={inteiro(totais.dotacoes)}
-        nota={`${inteiro(totais.entregas)} entregas apropriadas`}
+        nota={k.entregasApropriadas(inteiro(totais.entregas))}
       />
       <Kpi
         icone={Building2}
-        rotulo="Órgãos executores"
+        rotulo={k.orgaosExecutores}
         valor={inteiro(totais.orgaos)}
-        nota={`${inteiro(totais.unidades)} unidades orçamentárias`}
+        nota={k.unidadesOrcamentarias(inteiro(totais.unidades))}
       />
     </div>
   );

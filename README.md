@@ -368,7 +368,18 @@ scripts/
   Importar antes dele não quebra nada, mas os registros ficam com os nomes como o relatório
   os escreve, e o painel fica sem percentual e sem fontes de recurso até o QDD chegar.
   Depois, acrescente o exercício a `EXERCICIOS_EM_APURACAO` enquanto a execução não fechar,
-  o PDF em `public/relatorios/` e o cartão em `RELATORIOS` (`src/lib/conteudo.ts`).
+  o PDF em `public/relatorios/` e o cartão em `RELATORIOS` (`src/lib/conteudo.ts`), com
+  título e descrição em `relatorios.itens` de `src/lib/i18n/pt.ts` **e** de `en.ts`.
+- **Idiomas (PT-BR / EN-UK)**: o site e o painel alternam entre português e inglês pelo
+  seletor do cabeçalho, que grava o cookie `osg-idioma`. Todo texto visível mora no
+  dicionário — `src/lib/i18n/pt.ts` é a fonte da verdade e `en.ts` tem o tipo dele, então
+  uma chave nova em `pt.ts` sem tradução quebra o `tsc`. As classificações fixas têm
+  tradução própria: funções, subfunções, fontes e eixos do PPA em `i18n/tabelas-en.ts`,
+  objetivos e indicadores ODS em `i18n/ods-en.ts` (código que faltar ali cai no texto em
+  português). Ficam em português, nos dois idiomas, os dados do banco que são nome próprio
+  ou texto livre — órgãos, unidades, aplicação programada, entregas, programas do PPA e
+  ementas — e os PDFs publicados em `public/relatorios/`. O XLSX e o PDF exportados saem
+  no idioma da tela. O `/admin` é só em português.
 - **Capa de um relatório novo**: o cartão de `#relatorios` mostra a primeira página do
   PDF, não um ícone. Rode `python scripts/capas-relatorios.py` (precisa de
   `python -m pip install pymupdf`) — ele rasteriza a página 1 de cada PDF de

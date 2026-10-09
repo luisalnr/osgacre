@@ -1,10 +1,12 @@
 import Image from "next/image";
 import { Check, ExternalLink, X } from "lucide-react";
-import { SOBRE } from "@/lib/conteudo";
-import { CATEGORIAS } from "@/lib/referencias";
+import { obterTraducao } from "@/lib/i18n/servidor";
+import { categoriasEm } from "@/lib/referencias";
 import { Secao, TituloSecao } from "@/components/ui/primitivos";
 
-export function Sobre() {
+export async function Sobre() {
+  const { idioma, t } = await obterTraducao();
+  const s = t.sobre;
   return (
     <Secao id="sobre">
       <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
@@ -16,18 +18,18 @@ export function Sobre() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-sm underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lilas"
-                aria-label="Abrir a Lei nº 4.168/2023 no Portal da Legislação do Estado do Acre"
+                aria-label={s.leiAria}
               >
-                Lei nº 4.168/2023
+                {s.leiRotulo}
                 <ExternalLink className="size-3" aria-hidden />
               </a>
             }
-            titulo={SOBRE.titulo}
+            titulo={s.titulo}
           />
           {/* Teto próprio: a coluna da grade acompanha a faixa alargada, e sem
               isto os parágrafos passariam de 130 caracteres por linha. */}
           <div className="max-w-2xl space-y-4 text-base leading-relaxed text-texto-2">
-            {SOBRE.paragrafos.map((p) => (
+            {s.paragrafos.map((p) => (
               <p key={p.slice(0, 24)} className="text-pretty">
                 {p}
               </p>
@@ -35,8 +37,7 @@ export function Sobre() {
           </div>
 
           <ul className="mt-8 space-y-3">
-            {SOBRE.naoE.map((item, i) => {
-              const negativo = item.startsWith("Não");
+            {s.naoE.map(({ texto, negativo }, i) => {
               const Icone = negativo ? X : Check;
               return (
                 <li key={i} className="flex items-start gap-3">
@@ -49,7 +50,7 @@ export function Sobre() {
                   >
                     <Icone className="size-3" aria-hidden />
                   </span>
-                  <span className="text-sm leading-relaxed text-texto-2">{item}</span>
+                  <span className="text-sm leading-relaxed text-texto-2">{texto}</span>
                 </li>
               );
             })}
@@ -66,7 +67,7 @@ export function Sobre() {
         <div className="relative mx-auto w-full max-w-[26rem] lg:self-center">
           <Image
             src="/ilustracoes/mulheres_caminhando_sem_fundo.png"
-            alt="Ilustração de cinco mulheres de perfis diversos caminhando juntas, uma delas com o punho erguido"
+            alt={s.ilustracaoAlt}
             width={1254}
             height={1254}
             className="h-auto w-full object-contain"
@@ -76,24 +77,24 @@ export function Sobre() {
 
       <div className="mt-16">
         <h3 className="text-xl font-semibold tracking-tight text-texto">
-          Como uma dotação entra no OSG
+          {s.comoApuraTitulo}
         </h3>
         <p className="mt-3 max-w-3xl text-pretty text-sm leading-relaxed text-texto-2">
-          {SOBRE.comoApura}
+          {s.comoApura}
         </p>
 
         {/* Mesma lista editorial dos eixos: filete no topo em vez de cartão, o
             número como rótulo em vez de selo, e a regra de apropriação — o que
             de fato distingue uma categoria da outra — como dado, não como pílula. */}
         <ol className="mt-8 grid border-b border-borda md:grid-cols-3 md:gap-x-10">
-          {CATEGORIAS.map((c) => (
+          {categoriasEm(idioma).map((c) => (
             <li key={c.numero} className="border-t border-borda py-7">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lilas">
-                Categoria {c.numero}
+                {t.comum.categoria(c.numero)}
               </p>
               <h4 className="mt-2 text-base font-semibold text-texto">{c.titulo}</h4>
               <p className="mt-1 text-sm text-texto-3">
-                Apropriação:{" "}
+                {s.apropriacao}{" "}
                 <span className="tabular font-semibold text-texto">{c.apropriacao}</span>
               </p>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-texto-2">

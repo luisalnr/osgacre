@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ExternalLink, Search } from "lucide-react";
-import { ORDEM_TIPOS, ROTULO_TIPO } from "@/lib/parser-leis";
+import { useIdioma } from "@/lib/i18n/contexto";
+import { ORDEM_TIPOS } from "@/lib/parser-leis";
 import { chave } from "@/lib/referencias";
 import type { Lei, TipoLei } from "@/lib/types";
 import {
@@ -30,12 +31,13 @@ const INICIAL = 12;
  * ficam fora de propósito — aqui a seção mostra a citação, não o montante.
  */
 export function BaseLegal({ leis }: { leis: Lei[] }) {
+  const { t } = useIdioma();
   return (
     <Secao id="base-legal">
       <TituloSecao
-        sobretitulo="Instrumentos legais"
-        titulo="A base legal do OSG no Acre"
-        descricao="Leis, decretos e instrumentos de planejamento que citam mulheres, gênero ou o próprio Orçamento Sensível ao Gênero. Clique no número para abrir o texto integral no repositório de legislação do Estado."
+        sobretitulo={t.baseLegal.sobretitulo}
+        titulo={t.baseLegal.titulo}
+        descricao={t.baseLegal.descricao}
       />
       <ListaInstrumentos leis={leis} />
     </Secao>
@@ -53,6 +55,8 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
   const [tipo, setTipo] = useState<TipoLei>("lei_ordinaria");
   const [busca, setBusca] = useState("");
   const [visiveis, setVisiveis] = useState(INICIAL);
+  const { t } = useIdioma();
+  const b = t.baseLegal;
 
   /**
    * Trocar de aba ou buscar recomeça a janela. Sem isto, quem abriu as 79 leis
@@ -112,7 +116,7 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
                   : "border-borda bg-superficie text-texto-2 hover:bg-superficie-2"
               )}
             >
-              {ROTULO_TIPO[t]}
+              {b.tipos[t]}
               <span
                 className={cn(
                   "tabular rounded px-1.5 text-xs",
@@ -134,16 +138,16 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
         <Entrada
           value={busca}
           onChange={(e) => trocarBusca(e.target.value)}
-          placeholder="Buscar por número, ementa ou órgão"
-          aria-label="Buscar instrumento legal"
+          placeholder={b.buscarPlaceholder}
+          aria-label={b.buscarAria}
           className="pl-9"
         />
       </div>
 
       <p className="mb-4 text-sm text-texto-3">
         {busca
-          ? `${filtrados.length} de ${total} registros`
-          : `${total} registros em ${ROTULO_TIPO[tipo].toLowerCase()}`}
+          ? b.contagemBusca(filtrados.length, total)
+          : b.contagemTipo(total, b.tipos[tipo])}
       </p>
 
       {/* Terceira coluna na faixa larga: mantém a ementa em linha curta em vez
@@ -168,7 +172,7 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
                     >
                       {l.numero}
                       <ExternalLink className="size-3.5 shrink-0" aria-hidden />
-                      <span className="sr-only">(abre em nova aba)</span>
+                      <span className="sr-only">{t.comum.abreNovaAba}</span>
                     </a>
                   ) : (
                     <span className="text-sm font-semibold text-texto">{l.numero}</span>
@@ -193,7 +197,7 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
               </p>
               {l.orgao ? (
                 <p className="mt-2 text-xs text-texto-3">
-                  <span className="font-medium">Órgão: </span>
+                  <span className="font-medium">{b.orgao}</span>
                   {l.orgao}
                 </p>
               ) : null}
@@ -206,7 +210,7 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
               {l.metas ? (
                 <details className="group mt-2">
                   <summary className="cursor-pointer list-none text-xs font-medium text-texto-3 hover:text-texto-2">
-                    Metas e prioridades
+                    {b.metas}
                     <span className="ml-1 inline-block transition-transform group-open:rotate-90">
                       ›
                     </span>
@@ -227,7 +231,7 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
             variante="secundario"
             onClick={() => setVisiveis((v) => v + PAGINA)}
           >
-            Mostrar mais {Math.min(PAGINA, restantes)} de {restantes} restantes
+            {t.comum.mostrarMais(Math.min(PAGINA, restantes), restantes)}
           </Botao>
           {/* Atalho para quem prefere o Ctrl+F do navegador à busca da seção. */}
           <button
@@ -235,14 +239,14 @@ export function ListaInstrumentos({ leis }: { leis: Lei[] }) {
             onClick={() => setVisiveis(filtrados.length)}
             className="text-sm text-texto-3 underline underline-offset-4 hover:text-lilas"
           >
-            Mostrar todos os {filtrados.length}
+            {b.mostrarTodos(filtrados.length)}
           </button>
         </div>
       ) : null}
 
       {!filtrados.length ? (
         <p className="rounded-card border border-dashed border-borda-forte p-8 text-center text-sm text-texto-3">
-          Nenhum instrumento encontrado para esta busca.
+          {b.nenhum}
         </p>
       ) : null}
     </>

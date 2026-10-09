@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Card } from "@/components/ui/primitivos";
-import { moeda, percentual } from "@/lib/formato";
+import { useIdioma } from "@/lib/i18n/contexto";
 import { cn } from "@/lib/utils";
 
 /**
@@ -83,6 +83,7 @@ export function TooltipMoeda({
   payload?: ItemTooltip[];
   label?: string | number;
 }) {
+  const { t, fmt } = useIdioma();
   if (!active || !payload?.length) return null;
 
   const aprop = Number(payload.find((p) => p.dataKey === "aprop")?.value ?? 0);
@@ -106,14 +107,14 @@ export function TooltipMoeda({
               {p.name}
             </span>
             <span className="tabular font-medium text-texto">
-              {moeda(Number(p.value ?? 0))}
+              {fmt.moeda(Number(p.value ?? 0))}
             </span>
           </li>
         ))}
       </ul>
       {mostrarExecucao ? (
         <p className="mt-2 border-t border-borda pt-2 text-xs text-texto-3">
-          Execução: {percentual((liq / aprop) * 100)}
+          {t.comum.execucao}: {fmt.percentual((liq / aprop) * 100)}
         </p>
       ) : null}
     </div>

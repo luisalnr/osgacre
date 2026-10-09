@@ -1,6 +1,6 @@
 import { corDoEixo } from "@/lib/cores";
-import { moedaCurta, percentual } from "@/lib/formato";
-import { EIXOS } from "@/lib/referencias";
+import { obterTraducao } from "@/lib/i18n/servidor";
+import { eixosEm } from "@/lib/referencias";
 import { Secao, TituloSecao } from "@/components/ui/primitivos";
 
 /** `liq` é `null` no exercício de execução ainda aberta. */
@@ -11,30 +11,28 @@ export type ValorEixo = { aprop: number; liq: number | null; participacao: numbe
  * no exercício mais recente. A ordem é a da norma — não por valor — para que a
  * numeração romana continue fazendo sentido e a cor de cada eixo fique estável.
  */
-export function Eixos({
+export async function Eixos({
   exercicio,
   valores,
 }: {
   exercicio: number | null;
   valores: Record<string, ValorEixo>;
 }) {
+  const { idioma, t, fmt } = await obterTraducao();
+  const e = t.secaoEixos;
   return (
     <Secao id="eixos" className="bg-superficie-2/60">
       <TituloSecao
-        sobretitulo="Art. 4º da Lei nº 4.168/2023"
-        titulo="Eixos temáticos"
-        descricao={
-          exercicio
-            ? `Distribuição do valor planejado do OSG pelos seis eixos definidos na lei, no exercício de ${exercicio}.`
-            : "Os seis eixos definidos pela lei para organizar o Orçamento Sensível ao Gênero."
-        }
+        sobretitulo={e.sobretitulo}
+        titulo={e.titulo}
+        descricao={exercicio ? e.descricaoComAno(exercicio) : e.descricaoSemAno}
       />
 
       {/* Lista editorial, sem a moldura e os efeitos de uma grade de cartões.
           A pequena linha colorida mantém a identificação visual de cada eixo
           sem transformar a numeração legal em um badge decorativo. */}
       <div className="grid border-b border-borda sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-        {EIXOS.map((eixo) => {
+        {eixosEm(idioma).map((eixo) => {
           const v = valores[eixo.slug];
           const cor = corDoEixo(eixo.slug);
           return (
@@ -54,7 +52,7 @@ export function Eixos({
                     className="text-xs font-semibold uppercase tracking-[0.14em]"
                     style={{ color: cor }}
                   >
-                    Eixo {eixo.romano}
+                    {t.comum.eixo(eixo.romano)}
                   </p>
                   <h3 className="mt-2 text-base font-semibold text-texto">
                     {eixo.nome}
@@ -64,10 +62,10 @@ export function Eixos({
                 {v ? (
                   <div className="shrink-0 text-right">
                     <p className="tabular text-base font-semibold text-texto">
-                      {moedaCurta(v.aprop)}
+                      {fmt.moedaCurta(v.aprop)}
                     </p>
                     <p className="mt-1 text-xs text-texto-3">
-                      {percentual(v.participacao)} do total
+                      {e.doTotal(fmt.percentual(v.participacao))}
                     </p>
                   </div>
                 ) : null}
@@ -81,7 +79,7 @@ export function Eixos({
                 <span
                   className="mr-1 font-medium uppercase tracking-wide text-texto-2"
                 >
-                  Funções
+                  {e.funcoes}
                 </span>
                 {eixo.funcoes.join("; ")}.
               </p>

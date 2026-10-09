@@ -6,6 +6,7 @@ import {
   LINKS_INSTITUCIONAIS,
   OUTROS_ORCAMENTOS,
 } from "@/lib/conteudo";
+import { obterTraducao } from "@/lib/i18n/servidor";
 import { LARGURA_CONTEUDO } from "@/components/ui/primitivos";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +41,8 @@ function ListaEquipe({
   );
 }
 
-export function ChamadaPainel() {
+export async function ChamadaPainel() {
+  const { t } = await obterTraducao();
   return (
     <section className="relative overflow-hidden bg-verde-escuro">
       <div
@@ -59,18 +61,17 @@ export function ChamadaPainel() {
       >
         <div className="max-w-2xl">
           <h2 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Explore os dados do OSG
+            {t.rodape.chamadaTitulo}
           </h2>
           <p className="mt-4 text-pretty leading-relaxed text-white/80">
-            Filtre por exercício, eixo, categoria e órgão executor; veja as
-            entregas de cada dotação e exporte o recorte em XLSX ou PDF.
+            {t.rodape.chamadaTexto}
           </p>
         </div>
         <Link
           href="/painel"
           className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-amarelo px-6 py-3.5 text-sm font-semibold text-verde-escuro transition-opacity hover:opacity-90 lg:self-auto"
         >
-          Acessar painel interativo
+          {t.rodape.acessarPainel}
           <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
@@ -78,7 +79,11 @@ export function ChamadaPainel() {
   );
 }
 
-export function Rodape() {
+export async function Rodape() {
+  const { t } = await obterTraducao();
+  const r = t.rodape;
+  const comCargo = (pessoas: typeof EQUIPE_DEPPO.tecnica) =>
+    pessoas.map((p) => ({ nome: p.nome, cargo: r.cargos[p.cargo] }));
   return (
     <footer id="rodape" className="border-t border-borda bg-superficie">
       <div className={cn(LARGURA_CONTEUDO, "py-10 xl:py-12")}>
@@ -88,31 +93,29 @@ export function Rodape() {
           <div className="lg:col-span-2 xl:col-span-4">
             <Image
               src="/logos/seplan-horizontal-verde.png"
-              alt="SEPLAN — Secretaria de Estado de Planejamento do Acre"
+              alt={t.comum.logoAlt}
               width={420}
               height={120}
               className="h-11 w-auto dark:hidden"
             />
             <Image
               src="/logos/seplan-horizontal-branco.png"
-              alt="SEPLAN — Secretaria de Estado de Planejamento do Acre"
+              alt={t.comum.logoAlt}
               width={420}
               height={120}
               className="hidden h-11 w-auto dark:block"
             />
             <p className="mt-5 max-w-md text-pretty text-sm leading-relaxed text-texto-2">
-              Apuração conduzida pelo Comitê de Apuração do Orçamento Sensível ao
-              Gênero (COSG) e sistematizada pelo Departamento de Estudos e
-              Planejamento Orçamentário da SEPLAN.
+              {r.apuracao}
             </p>
           </div>
 
           <nav
-            aria-label="Links institucionais"
+            aria-label={r.linksAria}
             className="xl:col-span-5"
           >
             <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-texto-3">
-              Institucional
+              {r.institucional}
             </h3>
             <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
               {LINKS_INSTITUCIONAIS.map((l) => (
@@ -123,7 +126,7 @@ export function Rodape() {
                     rel="noreferrer noopener"
                     className="inline-flex items-center gap-1.5 text-sm text-texto-2 hover:text-lilas"
                   >
-                    {l.rotulo}
+                    {r.links[l.chave]}
                     <ExternalLink className="size-3" aria-hidden />
                   </a>
                 </li>
@@ -132,11 +135,11 @@ export function Rodape() {
           </nav>
 
           <nav
-            aria-label="Outros orçamentos temáticos"
+            aria-label={r.outrosOrcamentos}
             className="xl:col-span-3"
           >
             <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-texto-3">
-              Outros orçamentos temáticos
+              {r.outrosOrcamentos}
             </h3>
             <ul className="space-y-2.5">
               {OUTROS_ORCAMENTOS.map((o) => (
@@ -148,7 +151,7 @@ export function Rodape() {
                     className="inline-flex items-center gap-1.5 text-sm text-texto-2 hover:text-lilas"
                   >
                     <span className="font-medium text-texto">{o.sigla}</span>
-                    {o.rotulo}
+                    {r.orcamentos[o.chave]}
                     <ExternalLink className="size-3" aria-hidden />
                   </a>
                 </li>
@@ -167,20 +170,20 @@ export function Rodape() {
                 id="equipe-deppo"
                 className="text-xs font-semibold uppercase tracking-[0.14em] text-texto-3"
               >
-                {EQUIPE_DEPPO.sigla}
+                {r.equipeSigla}
               </h3>
               <p className="mt-2 max-w-xs text-xs leading-relaxed text-texto-3">
-                {EQUIPE_DEPPO.orgao}
+                {r.equipeOrgao}
               </p>
             </div>
             <ListaEquipe
-              titulo="Coordenação"
-              pessoas={EQUIPE_DEPPO.coordenacao}
+              titulo={r.coordenacao}
+              pessoas={comCargo(EQUIPE_DEPPO.coordenacao)}
               className="xl:col-span-2"
             />
             <ListaEquipe
-              titulo="Equipe técnica"
-              pessoas={EQUIPE_DEPPO.tecnica}
+              titulo={r.equipeTecnica}
+              pessoas={comCargo(EQUIPE_DEPPO.tecnica)}
               className="xl:col-span-7"
               listaClassName="grid gap-x-8 gap-y-3 space-y-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             />
@@ -196,13 +199,9 @@ export function Rodape() {
           )}
         >
           <div className="space-y-1.5">
-            <p>
-              Governo do Estado do Acre · Secretaria de Estado de Planejamento
-              — SEPLAN
-            </p>
+            <p>{r.governo}</p>
             <address className="not-italic leading-relaxed">
-              Av. Getúlio Vargas, 232 – Centro – Rio Branco – Acre – CEP:
-              69900-060 – Palácio das Secretarias – Fone{" "}
+              {r.endereco}{" "}
               <a
                 href="tel:+556832152514"
                 className="whitespace-nowrap hover:text-texto-2"
@@ -212,7 +211,7 @@ export function Rodape() {
             </address>
           </div>
           <Link href="/admin" className="hover:text-texto-2">
-            Área restrita
+            {r.areaRestrita}
           </Link>
         </div>
       </div>

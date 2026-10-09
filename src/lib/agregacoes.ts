@@ -1,4 +1,5 @@
 import { chaveUnidade, siglaCurta } from "./orgaos";
+import { dicionarioDe, type Idioma } from "./i18n";
 import { EIXOS, chave, emApuracao, nomeEixo, nomeFuncao, subfuncaoDe } from "./referencias";
 import type { Dotacao, DotacaoQdd, Filtros, Registro, Totais } from "./types";
 
@@ -396,38 +397,43 @@ export const veioDoQdd = (origem: OrigemBase): boolean =>
 /**
  * Como a dotação do QDD foi encontrada, para a coluna "origem" da exportação.
  */
-export function rotuloOrigemQdd(origem: OrigemBase): string {
+export function rotuloOrigemQdd(origem: OrigemBase, idioma: Idioma = "pt"): string {
+  const rotulos = dicionarioDe(idioma).referencias.origemQdd;
   switch (origem) {
     case "qdd-unidade":
-      return "por unidade e ação";
     case "qdd-orgao":
-      return "por órgão e ação";
     case "qdd-projeto":
-      return "por ação (outro órgão)";
+      return rotulos[origem];
     default:
       return "";
   }
 }
 
-export function rotuloBase(base: BaseDotacao): string {
+export function rotuloBase(base: BaseDotacao, idioma: Idioma = "pt"): string {
   if (base.situacao !== "normal") return "";
-  return base.ehEmenda ? "dotação atualizada (emenda)" : "dotação inicial";
+  const rotulos = dicionarioDe(idioma).referencias.base;
+  return base.ehEmenda ? rotulos.emenda : rotulos.inicial;
 }
 
 /**
  * Texto da anotação que substitui o percentual. Fica aqui, e não na tela, para
  * que o painel e a exportação digam exatamente a mesma coisa.
  */
-export function anotacaoDotacao(base: BaseDotacao, moeda: (v: number) => string): string {
+export function anotacaoDotacao(
+  base: BaseDotacao,
+  moeda: (v: number) => string,
+  idioma: Idioma = "pt"
+): string {
+  const textos = dicionarioDe(idioma).referencias.anotacao;
   switch (base.situacao) {
     case "suplementada":
-      return `Planejado acima da dotação inicial da LOA — a dotação foi suplementada para ${moeda(base.atualizada ?? 0)} durante o exercício.`;
+      return textos.suplementada(moeda(base.atualizada ?? 0));
     case "a-conferir":
-      return "Planejado acima da dotação inicial e também da atualizada — o registro precisa de conferência.";
+      return textos.aConferir;
     case "sem-dotacao-inicial":
-      return `A LOA não destinou dotação inicial a esta ação — o recurso entrou durante o exercício, chegando a ${moeda(base.atualizada ?? 0)}. Sem dotação inicial não há base para o percentual.`;
+      return textos.semDotacaoInicial(moeda(base.atualizada ?? 0));
     case "indisponivel":
-      return "Não há dotação informada para esta ação orçamentária.";
+      return textos.indisponivel;
     default:
       return "";
   }
@@ -521,8 +527,8 @@ function somarPor(
     .sort((a, b) => b.aprop - a.aprop);
 }
 
-export const porEixo = (registros: Registro[]) =>
-  somarPor(registros, (r) => r.eixo, nomeEixo);
+export const porEixo = (registros: Registro[], idioma: Idioma = "pt") =>
+  somarPor(registros, (r) => r.eixo, (k) => nomeEixo(k, idioma));
 
 /**
  * Quantas DOTAÇÕES cada eixo tem em cada exercício.
@@ -556,15 +562,15 @@ export function dotacoesPorEixoEAno(registros: Registro[]): {
   return { anos, porEixo };
 }
 
-export const porCategoria = (registros: Registro[]) =>
+export const porCategoria = (registros: Registro[], idioma: Idioma = "pt") =>
   somarPor(
     registros,
     (r) => String(r.categoria),
-    (k) => `Categoria ${k}`
+    (k) => dicionarioDe(idioma).comum.categoria(k)
   ).sort((a, b) => Number(a.chave) - Number(b.chave));
 
-export const porFuncao = (registros: Registro[]) =>
-  somarPor(registros, (r) => r.funcaoCodigo, nomeFuncao);
+export const porFuncao = (registros: Registro[], idioma: Idioma = "pt") =>
+  somarPor(registros, (r) => r.funcaoCodigo, (k) => nomeFuncao(k, idioma));
 
 /**
  * Maiores órgãos executores, somando todas as unidades de cada um.
@@ -637,7 +643,8 @@ export const anosDisponiveis = (registros: Registro[]): number[] =>
  */
 export function opcoesDeFiltro(
   registros: Registro[],
-  ano?: number | null
+  ano?: number | null,
+  idioma: Idioma = "pt"
 ): Opcoes {
   const anos = anosDisponiveis(registros);
   const doExercicio =
@@ -646,7 +653,7 @@ export function opcoesDeFiltro(
       : registros.filter((r) => r.ano === ano);
 
   const eixos = [...new Set(registros.map((r) => r.eixo))]
-    .map((e) => ({ valor: e, rotulo: nomeEixo(e) }))
+    .map((e) => ({ valor: e, rotulo: nomeEixo(e, idioma) }))
     .sort((a, b) => a.rotulo.localeCompare(b.rotulo, "pt-BR"));
   const categorias = [...new Set(registros.map((r) => r.categoria))].sort();
   /*

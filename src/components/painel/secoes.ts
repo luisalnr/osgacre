@@ -10,47 +10,18 @@ export type SecaoId = "visao" | "tabela" | "instrumentos" | "ods";
 
 export type Secao = {
   id: SecaoId;
-  /** Texto curto do menu. */
-  rotulo: string;
   icone: LucideIcon;
-  /** Título do banner — pode ser mais longo que o rótulo. */
-  titulo: string;
-  descricao: string;
 };
 
+/**
+ * Ordem e ícone de cada seção. Rótulo do menu, título e descrição do banner
+ * moram em `secoes` no dicionário de idiomas, pela mesma chave.
+ */
 export const SECOES: Secao[] = [
-  {
-    id: "visao",
-    rotulo: "Visão Geral",
-    icone: LayoutGrid,
-    titulo: "Visão Geral",
-    descricao:
-      "Totais do exercício e a distribuição do valor planejado do OSG por eixo temático, categoria, função orçamentária e unidade executora.",
-  },
-  {
-    id: "tabela",
-    rotulo: "Tabela Detalhada",
-    icone: Table2,
-    titulo: "Tabela Detalhada",
-    descricao:
-      "Uma linha por dotação, com a participação do OSG sobre a dotação do QDD. Abra a linha para ver as entregas apropriadas, a classificação orçamentária e as fontes de recurso. Exportável em XLSX e PDF.",
-  },
-  {
-    id: "instrumentos",
-    rotulo: "Instrumentos Legais",
-    icone: Scale,
-    titulo: "Instrumentos Legais",
-    descricao:
-      "Leis, decretos e instrumentos de planejamento que citam mulheres, gênero ou o próprio Orçamento Sensível ao Gênero, com link para o texto integral no legis.ac.gov.br.",
-  },
-  {
-    id: "ods",
-    rotulo: "ODS",
-    icone: Target,
-    titulo: "Objetivos de Desenvolvimento Sustentável",
-    descricao:
-      "Alinhamento do Orçamento Sensível ao Gênero à Agenda 2030, com a situação nacional de cada indicador e os eixos temáticos do OSG aos quais ele se relaciona.",
-  },
+  { id: "visao", icone: LayoutGrid },
+  { id: "tabela", icone: Table2 },
+  { id: "instrumentos", icone: Scale },
+  { id: "ods", icone: Target },
 ];
 
 export const SECAO_PADRAO: SecaoId = "visao";

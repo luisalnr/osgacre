@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
-import { HERO } from "@/lib/conteudo";
-import { moedaCurta, percentual } from "@/lib/formato";
+import { obterTraducao } from "@/lib/i18n/servidor";
 import { LARGURA_CONTEUDO } from "@/components/ui/primitivos";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +19,9 @@ type Props = {
  * chega pelo site institucional saia da primeira dobra sabendo a ordem de
  * grandeza do OSG, sem precisar abrir o painel.
  */
-export function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
+export async function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
+  const { t, fmt } = await obterTraducao();
+  const h = t.hero;
   return (
     <section className="relative overflow-hidden bg-verde-escuro pt-16">
       {/* Faixa decorativa: o degradê some atrás do conteúdo, sem competir com o texto. */}
@@ -41,13 +42,13 @@ export function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
       >
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.14em] text-white/90">
-            {HERO.chapeu}
+            {h.chapeu}
           </p>
           <h1 className="text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {HERO.titulo}
+            {h.titulo}
           </h1>
           <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-white/80 sm:text-lg">
-            {HERO.subtitulo}
+            {h.subtitulo}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -55,7 +56,7 @@ export function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
               href="/painel"
               className="inline-flex items-center gap-2 rounded-lg bg-amarelo px-5 py-3 text-sm font-semibold text-verde-escuro transition-opacity hover:opacity-90"
             >
-              Acessar painel interativo
+              {h.acessarPainel}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link
@@ -63,14 +64,14 @@ export function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
               className="inline-flex items-center gap-2 rounded-lg border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
             >
               <FileText className="size-4" aria-hidden />
-              Relatórios publicados
+              {h.relatoriosPublicados}
             </Link>
           </div>
 
           {exercicio ? (
             <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 border-t border-white/15 pt-6 sm:grid-cols-4">
-              <NumeroHero rotulo="Exercício" valor={String(exercicio)} />
-              <NumeroHero rotulo="Planejado" valor={moedaCurta(aprop)} />
+              <NumeroHero rotulo={t.comum.exercicio} valor={String(exercicio)} />
+              <NumeroHero rotulo={t.comum.planejado} valor={fmt.moedaCurta(aprop)} />
               {/*
                 No exercício corrente o liquidado é um acumulado parcial. A
                 primeira dobra do site é onde ele seria mais lido como número
@@ -78,14 +79,14 @@ export function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
                 com uma nota de rodapé que ninguém lê.
               */}
               <NumeroHero
-                rotulo="Liquidado"
-                valor={liq !== null ? moedaCurta(liq) : "—"}
-                nota={liq === null ? "Em apuração" : undefined}
+                rotulo={t.comum.liquidado}
+                valor={liq !== null ? fmt.moedaCurta(liq) : "—"}
+                nota={liq === null ? h.emApuracao : undefined}
               />
               <NumeroHero
-                rotulo="Dotações"
+                rotulo={t.comum.dotacoes}
                 valor={String(dotacoes)}
-                nota={execucao !== null ? `${percentual(execucao)} executado` : undefined}
+                nota={execucao !== null ? h.executado(fmt.percentual(execucao)) : undefined}
               />
             </dl>
           ) : null}
@@ -94,7 +95,7 @@ export function Hero({ exercicio, aprop, liq, execucao, dotacoes }: Props) {
         <div className="relative mx-auto hidden w-full max-w-md lg:block">
           <Image
             src="/ilustracoes/mulheres_sem_fundo.png"
-            alt="Ilustração de cinco mulheres de perfis diversos com as mãos unidas ao centro, entre folhagens"
+            alt={h.ilustracaoAlt}
             width={1254}
             height={1254}
             priority

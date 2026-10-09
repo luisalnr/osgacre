@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { lerLeis, lerQdd, lerRegistros } from "@/lib/dados";
+import { obterTraducao } from "@/lib/i18n/servidor";
 import type { DotacaoQdd } from "@/lib/types";
 import { Painel } from "@/components/painel/painel";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Painel interativo",
-  description:
-    "Filtre por exercício, eixo, categoria e órgão executor as dotações do Orçamento Sensível ao Gênero do Estado do Acre.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await obterTraducao();
+  return { title: t.meta.painelTitulo, description: t.meta.painelDescricao };
+}
 
 /**
  * O QDD tem o orçamento inteiro do estado (de 6 a 9 mil linhas por exercício), mas

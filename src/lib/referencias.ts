@@ -4,6 +4,13 @@ import {
   PROGRAMAS_TEMATICOS,
   SUBFUNCOES,
 } from "./tabelas";
+import { dicionarioDe, type Idioma } from "./i18n";
+import {
+  EIXO_PPA_EN,
+  FONTES_EN,
+  FUNCOES_EN,
+  SUBFUNCOES_EN,
+} from "./i18n/tabelas-en";
 
 /**
  * Tabelas de referência do OSG.
@@ -31,72 +38,30 @@ export type Eixo = {
   curto: string;
   /** Funções que a lei associa ao eixo. */
   funcoes: string[];
-  /** Códigos de função orçamentária que costumam cair neste eixo. */
   descricao: string;
 };
 
-export const EIXOS: Eixo[] = [
-  {
-    slug: "assistencia-social",
-    romano: "I",
-    nome: "Assistência Social e Direitos Humanos",
-    curto: "I · Assist. Social",
-    funcoes: ["assistência social", "direitos da cidadania"],
-    descricao:
-      "Proteção social, acolhimento e garantia de direitos — inclui a rede de enfrentamento à violência doméstica e as políticas de autonomia das mulheres.",
-  },
-  {
-    slug: "educacao",
-    romano: "II",
-    nome: "Educação",
-    curto: "II · Educação",
-    funcoes: ["educação", "cultura", "desporto", "lazer"],
-    descricao:
-      "Permanência e desempenho escolar de meninas e mulheres, formação técnica e superior, pesquisa, cultura, esporte e lazer.",
-  },
-  {
-    slug: "saude",
-    romano: "III",
-    nome: "Saúde",
-    curto: "III · Saúde",
-    funcoes: ["saúde", "habitação", "saneamento"],
-    descricao:
-      "Saúde da mulher em todo o ciclo de vida — atenção materno-infantil, saúde sexual e reprodutiva — além de moradia e saneamento.",
-  },
-  {
-    slug: "seguranca",
-    romano: "IV",
-    nome: "Segurança",
-    curto: "IV · Segurança",
-    funcoes: ["prevenção", "policiamento", "informação", "inteligência"],
-    descricao:
-      "Prevenção e resposta à violência de gênero: Patrulha Maria da Penha, delegacias especializadas, inteligência e capacitação das forças de segurança.",
-  },
-  {
-    slug: "economico",
-    romano: "V",
-    nome: "Econômico",
-    curto: "V · Econômico",
-    funcoes: [
-      "relações de trabalho",
-      "empregabilidade",
-      "fomento ao trabalho",
-      "proteção",
-      "benefícios ao trabalhador",
-    ],
-    descricao:
-      "Autonomia econômica: geração de renda, empreendedorismo, qualificação profissional e acesso ao mercado de trabalho.",
-  },
-  {
-    slug: "governanca",
-    romano: "VI",
-    nome: "Governança",
-    curto: "VI · Governança",
-    funcoes: ["participação", "liderança social"],
-    descricao:
-      "Participação social e ocupação de espaços de decisão — conselhos, conferências e fortalecimento institucional da política de gênero.",
-  },
+/**
+ * Os seis eixos, na ordem da lei. O texto (nome, rótulo curto, funções e
+ * descrição) mora no dicionário de idiomas — `pt.ts` é a fonte da verdade e
+ * `en.ts` a tradução —; aqui ficam a ordem e a numeração, que não mudam com o
+ * idioma. `EIXOS` é a versão em português, que é a que os parsers reconhecem.
+ */
+const ORDEM_EIXOS: { slug: EixoSlug; romano: string }[] = [
+  { slug: "assistencia-social", romano: "I" },
+  { slug: "educacao", romano: "II" },
+  { slug: "saude", romano: "III" },
+  { slug: "seguranca", romano: "IV" },
+  { slug: "economico", romano: "V" },
+  { slug: "governanca", romano: "VI" },
 ];
+
+export function eixosEm(idioma: Idioma): Eixo[] {
+  const textos = dicionarioDe(idioma).referencias.eixos;
+  return ORDEM_EIXOS.map((e) => ({ ...e, ...textos[e.slug] }));
+}
+
+export const EIXOS: Eixo[] = eixosEm("pt");
 
 export const EIXO_POR_SLUG = new Map(EIXOS.map((e) => [e.slug, e]));
 
@@ -110,32 +75,13 @@ export type Categoria = {
   descricao: string;
 };
 
-export const CATEGORIAS: Categoria[] = [
-  {
-    numero: 1,
-    titulo: "Dotações exclusivas",
-    regra: "100% do valor",
-    apropriacao: "100% do valor aprovado na LOA",
-    descricao:
-      "Dotações cujas entregas se destinam exclusivamente às mulheres. Como todo o gasto é direcionado ao público-alvo, a apropriação no OSG é integral.",
-  },
-  {
-    numero: 2,
-    titulo: "Dotações com entrega estratégica",
-    regra: "Discriminada pelo órgão",
-    apropriacao: "Discriminada pelo órgão",
-    descricao:
-      "Dotações genéricas, não exclusivas, que contêm entregas estratégicas para as mulheres previstas no PPA ou em outro instrumento de planejamento. O próprio órgão executor discrimina quanto do valor foi apropriado.",
-  },
-  {
-    numero: 3,
-    titulo: "Dotações de público misto",
-    regra: "50% do valor",
-    apropriacao: "50% do valor aprovado na LOA",
-    descricao:
-      "Dotações genéricas com entregas para mulheres em conjunto com outros grupos, sem previsão explícita. Apropria-se metade do valor, proporção equivalente à participação das mulheres na população.",
-  },
-];
+/** As três categorias; o texto vem do dicionário, como o dos eixos. */
+export function categoriasEm(idioma: Idioma): Categoria[] {
+  const textos = dicionarioDe(idioma).referencias.categorias;
+  return ([1, 2, 3] as const).map((numero) => ({ numero, ...textos[numero] }));
+}
+
+export const CATEGORIAS: Categoria[] = categoriasEm("pt");
 
 export const CATEGORIA_POR_NUMERO = new Map(CATEGORIAS.map((c) => [c.numero, c]));
 
@@ -351,8 +297,8 @@ export function normalizarEixo(bruto: string): EixoSlug | null {
   return EIXO_POR_CHAVE.get(chaveEixo(bruto)) ?? null;
 }
 
-export function nomeEixo(slug: string): string {
-  return EIXO_POR_SLUG.get(slug as EixoSlug)?.nome ?? slug;
+export function nomeEixo(slug: string, idioma: Idioma = "pt"): string {
+  return dicionarioDe(idioma).referencias.eixos[slug as EixoSlug]?.nome ?? slug;
 }
 
 /** Códigos de função vêm como "6" ou "06"; o canônico tem dois dígitos. */
@@ -362,9 +308,10 @@ export function normalizarFuncao(bruto: string | number): string {
   return digitos.padStart(2, "0").slice(-2);
 }
 
-export function nomeFuncao(codigo: string): string {
+export function nomeFuncao(codigo: string, idioma: Idioma = "pt"): string {
   const c = normalizarFuncao(codigo);
-  return FUNCOES[c] ? `${c} — ${FUNCOES[c]}` : c;
+  const nome = (idioma === "en" && FUNCOES_EN[c]) || FUNCOES[c];
+  return nome ? `${c} — ${nome}` : c;
 }
 
 export function nomePrograma(codigo: string): string {
@@ -385,8 +332,9 @@ export function nomePrograma(codigo: string): string {
  * Devolve string vazia quando não conhece o programa, para a coluna sair em
  * branco em vez de repetir o código sem significado.
  */
-export function eixoPpa(programaCodigo: string): string {
-  return EIXO_PPA_POR_PROGRAMA[String(programaCodigo).trim()] ?? "";
+export function eixoPpa(programaCodigo: string, idioma: Idioma = "pt"): string {
+  const eixo = EIXO_PPA_POR_PROGRAMA[String(programaCodigo).trim()] ?? "";
+  return (idioma === "en" && EIXO_PPA_EN[eixo]) || eixo;
 }
 
 /**
@@ -423,12 +371,14 @@ export const elementoDe = (contaDespesa: string) =>
  */
 function rotulador(
   tabela: Record<string, string>,
-  normalizar: (bruto: string) => string = (b) => b.trim()
+  normalizar: (bruto: string) => string = (b) => b.trim(),
+  tabelaEn: Record<string, string> = {}
 ) {
-  return (codigo: string | number): string => {
+  return (codigo: string | number, idioma: Idioma = "pt"): string => {
     const c = normalizar(String(codigo ?? ""));
     if (!c) return "";
-    return tabela[c] ? `${c} — ${tabela[c]}` : c;
+    const nome = (idioma === "en" && tabelaEn[c]) || tabela[c];
+    return nome ? `${c} — ${nome}` : c;
   };
 }
 
@@ -450,16 +400,19 @@ const digitos = (n: number) => (bruto: string) => {
  */
 function descritor(
   tabela: Record<string, string>,
-  normalizar: (bruto: string) => string = (b) => b.trim()
+  normalizar: (bruto: string) => string = (b) => b.trim(),
+  tabelaEn: Record<string, string> = {}
 ) {
-  return (codigo: string | number): string =>
-    tabela[normalizar(String(codigo ?? ""))] ?? "";
+  return (codigo: string | number, idioma: Idioma = "pt"): string => {
+    const c = normalizar(String(codigo ?? ""));
+    return (idioma === "en" && tabelaEn[c]) || tabela[c] || "";
+  };
 }
 
-export const nomeSubfuncao = rotulador(SUBFUNCOES, digitos(3));
-export const descricaoSubfuncao = descritor(SUBFUNCOES, digitos(3));
+export const nomeSubfuncao = rotulador(SUBFUNCOES, digitos(3), SUBFUNCOES_EN);
+export const descricaoSubfuncao = descritor(SUBFUNCOES, digitos(3), SUBFUNCOES_EN);
 
-export const descricaoFuncao = descritor(FUNCOES, normalizarFuncao);
+export const descricaoFuncao = descritor(FUNCOES, normalizarFuncao, FUNCOES_EN);
 
 /** Programa mora em duas tabelas: as do PPA e as temáticas. */
 export function descricaoPrograma(codigo: string | number): string {
@@ -475,5 +428,5 @@ export function descricaoPrograma(codigo: string | number): string {
  * Completar com zero à esquerda transformaria cada um deles em outro código, que
  * existe e significa outra coisa. Melhor exibir o código estranho como ele é.
  */
-export const nomeFonte = rotulador(FONTES);
-export const descricaoFonte = descritor(FONTES);
+export const nomeFonte = rotulador(FONTES, undefined, FONTES_EN);
+export const descricaoFonte = descritor(FONTES, undefined, FONTES_EN);

@@ -17,7 +17,7 @@ import {
   reconciliarFiltros,
 } from "@/lib/agregacoes";
 import { exportarPdf, exportarXlsx } from "@/lib/exportar";
-import { METODOLOGIA_PARTES, NOTA_EM_APURACAO } from "@/lib/conteudo";
+import { useIdioma } from "@/lib/i18n/contexto";
 import { emApuracao } from "@/lib/referencias";
 import {
   FILTROS_VAZIOS,
@@ -27,6 +27,7 @@ import {
 } from "@/lib/types";
 import type { Lei } from "@/lib/types";
 import { Botao, LARGURA_CONTEUDO } from "@/components/ui/primitivos";
+import { SeletorIdioma } from "@/components/ui/seletor-idioma";
 import { ListaInstrumentos } from "@/components/site/base-legal";
 import { cn } from "@/lib/utils";
 import { Sidebar } from "./sidebar";
@@ -66,6 +67,8 @@ export function Painel({
   leis: Lei[];
 }) {
   const parametros = useSearchParams();
+  const { idioma, t } = useIdioma();
+  const p = t.painel;
   /**
    * A seção ativa é estado de interface, não de dados: a URL só manda na
    * primeira renderização, para um link compartilhado abrir na aba certa.
@@ -82,6 +85,7 @@ export function Painel({
   });
   const [recolhida, setRecolhida] = useState(false);
   const secao = SECOES.find((s) => s.id === secaoId) ?? SECOES[0];
+  const textoSecao = t.secoes[secao.id];
   const IconeSecao = secao.icone;
   const comFiltros = usaFiltrosDeDotacao(secaoId);
   const podeExportar = permiteExportar(secaoId);
@@ -96,8 +100,8 @@ export function Painel({
     ano: anoPadraoDoPainel(anos),
   }));
   const opcoes = useMemo(
-    () => opcoesDeFiltro(registros, filtros.ano),
-    [registros, filtros.ano]
+    () => opcoesDeFiltro(registros, filtros.ano, idioma),
+    [registros, filtros.ano, idioma]
   );
   const [exportando, setExportando] = useState<"xlsx" | "pdf" | null>(null);
 
@@ -142,20 +146,7 @@ export function Painel({
     const nomes = r.orgaosRemovidos.map(
       (c) => opcoes.orgaos.find((o) => o.valor === c)?.rotulo ?? c
     );
-    const lista =
-      nomes.length <= 3
-        ? nomes.join(", ")
-        : `${nomes.slice(0, 3).join(", ")} e mais ${nomes.length - 3}`;
-    const oQue = nomes.length
-      ? lista
-      : `${r.unidadesRemovidas} unidade${r.unidadesRemovidas > 1 ? "s" : ""}`;
-    const complemento =
-      nomes.length && r.unidadesRemovidas
-        ? ` (e ${r.unidadesRemovidas} unidade${r.unidadesRemovidas > 1 ? "s" : ""})`
-        : "";
-    toast.info(
-      `${oQue}${complemento} sem dotações em ${novos.ano}. Saiu do filtro.`
-    );
+    toast.info(p.toastForaDoFiltro(nomes, r.unidadesRemovidas, novos.ano));
   };
 
   const filtrados = useMemo(() => filtrar(registros, filtros), [registros, filtros]);
@@ -182,26 +173,22 @@ export function Painel({
   // Estes dois estavam sendo chamados direto no JSX, e por isso refaziam a
   // varredura de `filtrados` a cada render — inclusive quando o que mudava era
   // a barra lateral recolhendo ou o botão de exportação entrando em "Gerando…".
-  const fatiasFuncao = useMemo(() => porFuncao(filtrados), [filtrados]);
+  const fatiasFuncao = useMemo(() => porFuncao(filtrados, idioma), [filtrados, idioma]);
   const fatiasOrgao = useMemo(() => porOrgao(filtrados, 10), [filtrados]);
 
   const exportar = async (formato: "xlsx" | "pdf") => {
     if (!filtrados.length) {
-      toast.error("Não há dados no recorte atual para exportar.");
+      toast.error(p.toastSemDados);
       return;
     }
     setExportando(formato);
     try {
       if (formato === "xlsx")
-        await exportarXlsx(filtrados, filtros, totais, indiceQdd);
-      else await exportarPdf(filtrados, filtros, totais);
-      toast.success(
-        `Arquivo ${formato.toUpperCase()} gerado com ${totais.dotacoes} dotações.`
-      );
+        await exportarXlsx(filtrados, filtros, totais, indiceQdd, idioma);
+      else await exportarPdf(filtrados, filtros, totais, idioma);
+      toast.success(p.toastGerado(formato.toUpperCase(), totais.dotacoes));
     } catch (e) {
-      toast.error(
-        e instanceof Error ? e.message : "Não consegui gerar o arquivo."
-      );
+      toast.error(e instanceof Error ? e.message : p.toastErro);
     } finally {
       setExportando(null);
     }
@@ -210,9 +197,9 @@ export function Painel({
   if (!registros.length) {
     return (
       <div className="mx-auto max-w-2xl px-5 py-24 text-center">
-        <h1 className="text-2xl font-semibold text-texto">Painel sem dados</h1>
+        <h1 className="text-2xl font-semibold text-texto">{p.semDadosTitulo}</h1>
         <p className="mt-3 text-sm leading-relaxed text-texto-2">
-          Ainda não há registros do OSG carregados. Importe a planilha em{" "}
+          {p.semDadosTexto}{" "}
           <Link href="/admin" className="text-lilas hover:underline">
             /admin
           </Link>
@@ -231,14 +218,18 @@ export function Painel({
       */}
       <header className="border-b border-borda bg-verde-escuro">
         <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
-          <div className="flex min-w-0 flex-1 items-center gap-4">
+          {/* Base de 28rem, e não `flex-1` puro: com base zero o título encolhia
+              até virar uma coluna de uma palavra por linha no celular, e os
+              botões ao lado saíam da tela. Com base, quando título e botões não
+              cabem lado a lado, os botões descem para a linha de baixo. */}
+          <div className="flex min-w-0 flex-[1_1_28rem] items-center gap-4">
             {/* Só a versão branca: esta faixa é verde-escura nos dois temas.
                 Mesma caixa do cabeçalho do site, na proporção 4,125:1 do
                 arquivo. */}
             <span className="relative block h-10 w-[165px] shrink-0">
               <Image
                 src="/logos/seplan-horizontal-branco.png"
-                alt="SEPLAN — Secretaria de Estado de Planejamento do Acre"
+                alt={t.comum.logoAlt}
                 fill
                 priority
                 sizes="165px"
@@ -247,32 +238,35 @@ export function Painel({
             </span>
             <span className="hidden h-8 w-px bg-white/25 sm:block" />
             <h1 className="min-w-0 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-              Painel do Orçamento Sensível ao Gênero
+              {p.titulo}
             </h1>
           </div>
-          {/* Só na Tabela Detalhada: é aquela tabela que os dois arquivos
-              reproduzem. Ao lado dos gráficos, os botões sugeririam que sairiam
-              os gráficos. */}
-          {podeExportar ? (
-            <div className="flex items-center gap-2">
-              <Botao
-                variante="secundario"
-                onClick={() => exportar("xlsx")}
-                disabled={exportando !== null}
-              >
-                <FileSpreadsheet className="size-4" aria-hidden />
-                {exportando === "xlsx" ? "Gerando…" : "XLSX"}
-              </Botao>
-              <Botao
-                variante="secundario"
-                onClick={() => exportar("pdf")}
-                disabled={exportando !== null}
-              >
-                <FileText className="size-4" aria-hidden />
-                {exportando === "pdf" ? "Gerando…" : "PDF"}
-              </Botao>
-            </div>
-          ) : null}
+          {/* O idioma vale para todas as seções. As exportações, só na Tabela
+              Detalhada: é aquela tabela que os dois arquivos reproduzem. Ao
+              lado dos gráficos, os botões sugeririam que sairiam os gráficos. */}
+          <div className="flex flex-wrap items-center gap-2">
+            <SeletorIdioma />
+            {podeExportar ? (
+              <>
+                <Botao
+                  variante="secundario"
+                  onClick={() => exportar("xlsx")}
+                  disabled={exportando !== null}
+                >
+                  <FileSpreadsheet className="size-4" aria-hidden />
+                  {exportando === "xlsx" ? p.gerando : "XLSX"}
+                </Botao>
+                <Botao
+                  variante="secundario"
+                  onClick={() => exportar("pdf")}
+                  disabled={exportando !== null}
+                >
+                  <FileText className="size-4" aria-hidden />
+                  {exportando === "pdf" ? p.gerando : "PDF"}
+                </Botao>
+              </>
+            ) : null}
+          </div>
         </div>
       </header>
 
@@ -310,14 +304,14 @@ export function Painel({
           </span>
           <div className="min-w-0">
             <h2 className="text-base font-semibold text-texto">
-              {secao.titulo}
+              {textoSecao.titulo}
             </h2>
             {/* Sem teto de largura: a descrição corre a largura inteira do
                 cartão e cabe em uma linha só no desktop. Nada de
                 `whitespace-nowrap` — em tela estreita ela precisa quebrar, sob
                 pena de empurrar rolagem lateral na página. */}
             <p className="mt-1 text-pretty text-sm leading-relaxed text-texto-2">
-              {secao.descricao}
+              {textoSecao.descricao}
             </p>
           </div>
         </section>
@@ -330,9 +324,9 @@ export function Painel({
             <Info className="mt-0.5 size-4 shrink-0 text-alerta" aria-hidden />
             <p className="text-pretty text-xs leading-relaxed text-texto-2">
               <span className="font-medium text-texto">
-                {NOTA_EM_APURACAO.titulo}:
+                {t.notaEmApuracao.titulo}:
               </span>{" "}
-              {NOTA_EM_APURACAO.texto}
+              {t.notaEmApuracao.texto}
             </p>
           </div>
         ) : null}
@@ -355,8 +349,8 @@ export function Painel({
 
             <div className="grid gap-4 lg:grid-cols-2">
               <BarrasSimples
-                titulo="Valor planejado por função orçamentária"
-                subtitulo="Classificação funcional da despesa, conforme a Portaria MOG nº 42/1999 adotada pelo MTO."
+                titulo={p.graficoFuncaoTitulo}
+                subtitulo={p.graficoFuncaoSubtitulo}
                 fatias={fatiasFuncao}
                 larguraRotulo={196}
               />
@@ -364,8 +358,8 @@ export function Painel({
                   rótulos são siglas de até oito caracteres, e a faixa larga
                   seria espaço morto tirado das barras. */}
               <BarrasSimples
-                titulo="Dez maiores órgãos executores"
-                subtitulo="Soma de todas as unidades de cada órgão, no recorte selecionado. O detalhe por unidade orçamentária está na tabela."
+                titulo={p.graficoOrgaoTitulo}
+                subtitulo={p.graficoOrgaoSubtitulo}
                 fatias={fatiasOrgao}
                 larguraRotulo={72}
               />
@@ -397,10 +391,10 @@ export function Painel({
                 id="nota-metodologica"
                 className="text-xs font-semibold uppercase tracking-[0.14em] text-texto-3"
               >
-                Nota metodológica
+                {p.notaMetodologica}
               </h2>
               <dl className="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-                {METODOLOGIA_PARTES.map((parte) => (
+                {t.metodologia.map((parte) => (
                   <div key={parte.titulo} className="border-t border-borda pt-3">
                     <dt className="text-sm font-semibold text-texto">
                       {parte.titulo}
@@ -414,8 +408,7 @@ export function Painel({
               <p className="mt-7 flex items-start gap-2 text-xs leading-relaxed text-texto-3">
                 <Download className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                 <span className="text-pretty">
-                  A exportação em XLSX e PDF sempre reproduz o recorte que
-                  estiver aplicado nesta tela. Fonte: DEPPO/SEPLAN.
+                  {p.notaExportacao}
                 </span>
               </p>
             </footer>

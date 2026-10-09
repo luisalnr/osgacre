@@ -30,14 +30,14 @@ import ods16 from "../../../ODS_Logos/16.png";
 import ods17 from "../../../ODS_Logos/17.png";
 import ods18 from "../../../ODS_Logos/18.png";
 import { corDoEixo } from "@/lib/cores";
+import { useIdioma } from "@/lib/i18n/contexto";
 import {
-  DADOS_ODS,
+  dadosOdsEm,
   ORDEM_STATUS_ODS,
-  ROTULO_STATUS_ODS,
   type IndicadorOds,
   type StatusIndicadorOds,
 } from "@/lib/ods";
-import { chave, EIXOS, type EixoSlug } from "@/lib/referencias";
+import { chave, eixosEm, type EixoSlug } from "@/lib/referencias";
 import { Card, Entrada } from "@/components/ui/primitivos";
 import { cn } from "@/lib/utils";
 
@@ -73,13 +73,15 @@ const LOGOS_ODS: Record<number, StaticImageData> = {
   18: ods18,
 };
 
-const inteiro = new Intl.NumberFormat("pt-BR");
-
 export function PainelOds() {
   const [objetivos, setObjetivos] = useState<number[]>([]);
   const [eixo, setEixo] = useState<EixoSlug | null>(null);
   const [status, setStatus] = useState<StatusIndicadorOds | null>(null);
   const [busca, setBusca] = useState("");
+  const { idioma, t, fmt } = useIdioma();
+  const o = t.ods;
+  const DADOS_ODS = useMemo(() => dadosOdsEm(idioma), [idioma]);
+  const eixos = useMemo(() => eixosEm(idioma), [idioma]);
 
   const todos = useMemo(
     () =>
@@ -91,7 +93,7 @@ export function PainelOds() {
           cor: objetivo.cor,
         }))
       ),
-    []
+    [DADOS_ODS]
   );
 
   const filtrados = useMemo(() => {
@@ -153,34 +155,34 @@ export function PainelOds() {
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Resumo
-          titulo="Indicadores mapeados"
-          valor={inteiro.format(filtrados.length)}
-          nota="Correspondem aos filtros"
+          titulo={o.resumo.mapeados}
+          valor={fmt.inteiro(filtrados.length)}
+          nota={o.resumo.mapeadosNota}
           icone={CheckCircle2}
         />
         <Resumo
-          titulo="ODS contemplados"
+          titulo={o.resumo.contemplados}
           valor={`${contemplados}/18`}
-          nota="Com ao menos um indicador"
+          nota={o.resumo.contempladosNota}
           icone={Target}
         />
         <Resumo
-          titulo="Indicadores produzidos"
-          valor={inteiro.format(produzidos)}
-          nota="Dados disponíveis no ODS Brasil"
+          titulo={o.resumo.produzidos}
+          valor={fmt.inteiro(produzidos)}
+          nota={o.resumo.produzidosNota}
           icone={Database}
         />
         <Resumo
-          titulo="Em análise ou sem dados"
-          valor={inteiro.format(pendentes)}
-          nota="Indicadores ainda não produzidos"
+          titulo={o.resumo.pendentes}
+          valor={fmt.inteiro(pendentes)}
+          nota={o.resumo.pendentesNota}
           icone={AlertTriangle}
         />
       </div>
 
       <Card className="p-4 sm:p-5">
         <div className="flex flex-col gap-4">
-          <FiltroLinha rotulo="Eixo">
+          <FiltroLinha rotulo={o.eixo}>
             <button
               type="button"
               onClick={() => setEixo(null)}
@@ -192,9 +194,9 @@ export function PainelOds() {
                   : "border-borda text-texto-2 hover:bg-superficie-2"
               )}
             >
-              Todos
+              {o.todos}
             </button>
-            {EIXOS.map((item) => {
+            {eixos.map((item) => {
               const ativo = eixo === item.slug;
               return (
                 <button
@@ -214,13 +216,13 @@ export function PainelOds() {
                     style={{ background: corDoEixo(item.slug) }}
                     aria-hidden
                   />
-                  Eixo {item.romano}
+                  {t.comum.eixo(item.romano)}
                 </button>
               );
             })}
           </FiltroLinha>
 
-          <FiltroLinha rotulo="Situação">
+          <FiltroLinha rotulo={o.situacao}>
             <button
               type="button"
               onClick={() => setStatus(null)}
@@ -232,7 +234,7 @@ export function PainelOds() {
                   : "border-borda text-texto-2 hover:bg-superficie-2"
               )}
             >
-              Todas
+              {o.todas}
             </button>
             {ORDEM_STATUS_ODS.map((valor) => {
               const ativo = status === valor;
@@ -250,7 +252,7 @@ export function PainelOds() {
                   )}
                 >
                   <span className={cn("size-2 rounded-full", COR_STATUS[valor])} />
-                  {ROTULO_STATUS_ODS[valor]}
+                  {o.status[valor]}
                 </button>
               );
             })}
@@ -264,8 +266,8 @@ export function PainelOds() {
             <Entrada
               value={busca}
               onChange={(evento) => setBusca(evento.target.value)}
-              placeholder="Buscar por ODS, código ou texto do indicador"
-              aria-label="Buscar indicador ODS"
+              placeholder={o.buscarPlaceholder}
+              aria-label={o.buscarAria}
               className="pl-9"
             />
           </div>
@@ -282,13 +284,13 @@ export function PainelOds() {
               type="button"
               onClick={() => alternarNumero(objetivo.numero)}
               aria-pressed={ativo}
-              aria-label={`ODS ${objetivo.numero}: ${objetivo.titulo}, ${objetivo.indicadores.length} indicadores mapeados`}
+              aria-label={o.objetivoAria(objetivo.numero, objetivo.titulo, objetivo.indicadores.length)}
               className={cn(
                 "relative aspect-square overflow-hidden rounded-card shadow-card transition-all focus-visible:ring-2 focus-visible:ring-lilas",
                 apagado && "opacity-35 grayscale",
                 ativo && "ring-4 ring-lilas ring-offset-2 ring-offset-fundo"
               )}
-              title={`ODS ${objetivo.numero}: ${objetivo.titulo}`}
+              title={o.objetivoTitulo(objetivo.numero, objetivo.titulo)}
             >
               <Image
                 src={LOGOS_ODS[objetivo.numero]}
@@ -306,8 +308,7 @@ export function PainelOds() {
       </div>
 
       <p className="text-center text-xs text-texto-3">
-        Selecione um ou mais objetivos para exibir os indicadores relacionados.
-        O número no canto de cada bloco indica quantos foram vinculados ao OSG.
+        {o.instrucao}
       </p>
 
       {objetivos.length
@@ -331,16 +332,16 @@ export function PainelOds() {
                       id={`ods-${objetivo.numero}`}
                       className="font-semibold text-texto"
                     >
-                      ODS {objetivo.numero} · {objetivo.titulo}
+                      {o.objetivoCabecalho(objetivo.numero, objetivo.titulo)}
                     </h3>
                     <p className="text-xs text-texto-3">
-                      {inteiro.format(indicadores.length)} indicadores no recorte
+                      {o.noRecorte(fmt.inteiro(indicadores.length))}
                     </p>
                   </div>
                 </header>
                 <ul className="grid gap-3 lg:grid-cols-2 2xl:grid-cols-3">
                   {indicadores.map((indicador) => (
-                    <Indicador key={indicador.codigo} indicador={indicador} />
+                    <Indicador key={indicador.codigo} indicador={indicador} eixos={eixos} />
                   ))}
                 </ul>
               </section>
@@ -350,37 +351,33 @@ export function PainelOds() {
 
       {objetivos.length && !filtrados.length ? (
         <Card className="border-dashed p-8 text-center text-sm text-texto-3">
-          Nenhum indicador corresponde aos filtros selecionados.
+          {o.nenhum}
         </Card>
       ) : null}
 
       <footer className="rounded-card border border-borda bg-superficie-2/50 p-4 text-xs leading-relaxed text-texto-3">
         <p>
-          <strong className="font-semibold text-texto-2">Critério do mapeamento.</strong>{" "}
-          Todos os 14 indicadores do ODS 5 foram vinculados. Nos demais objetivos,
-          o recorte parte dos indicadores sensíveis a gênero definidos pela ONU,
-          incorpora atualizações nacionais e o ODS 18 e os relaciona aos seis
-          eixos da Lei estadual nº 4.168/2023. Um indicador pode aparecer em mais
-          de um eixo.
+          <strong className="font-semibold text-texto-2">{o.criterioTitulo}</strong>{" "}
+          {o.criterioTexto}
         </p>
         <p className="mt-2">
-          Situação e redação consultadas em {formatarData(DADOS_ODS.consultadoEm)} no{" "}
+          {o.consultadas(formatarData(DADOS_ODS.consultadoEm))}{" "}
           <a
             href={DADOS_ODS.fontes.brasil}
             target="_blank"
             rel="noreferrer noopener"
             className="font-medium text-lilas hover:underline"
           >
-            portal ODS Brasil <ExternalLink className="inline size-3" aria-hidden />
+            {o.portal} <ExternalLink className="inline size-3" aria-hidden />
           </a>
-          . Referência de gênero: {" "}
+          . {o.referenciaGenero}{" "}
           <a
             href={DADOS_ODS.fontes.onuGenero}
             target="_blank"
             rel="noreferrer noopener"
             className="font-medium text-lilas hover:underline"
           >
-            quadro da Divisão de Estatística da ONU{" "}
+            {o.quadroOnu}{" "}
             <ExternalLink className="inline size-3" aria-hidden />
           </a>
           .
@@ -430,7 +427,14 @@ function FiltroLinha({
   );
 }
 
-function Indicador({ indicador }: { indicador: IndicadorOds }) {
+function Indicador({
+  indicador,
+  eixos,
+}: {
+  indicador: IndicadorOds;
+  eixos: ReturnType<typeof eixosEm>;
+}) {
+  const { t } = useIdioma();
   const temFicha = indicador.status === "produzido" && Boolean(indicador.url);
   return (
     <li>
@@ -443,17 +447,17 @@ function Indicador({ indicador }: { indicador: IndicadorOds }) {
               rel="noreferrer noopener"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-lilas hover:underline"
             >
-              Indicador {indicador.codigo}
+              {t.ods.indicador(indicador.codigo)}
               <ExternalLink className="size-3.5 shrink-0" aria-hidden />
             </a>
           ) : (
             <span className="text-sm font-semibold text-texto-2">
-              Indicador {indicador.codigo}
+              {t.ods.indicador(indicador.codigo)}
             </span>
           )}
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-superficie-2 px-2 py-1 text-[10px] font-medium text-texto-2">
             <span className={cn("size-2 rounded-full", COR_STATUS[indicador.status])} />
-            {ROTULO_STATUS_ODS[indicador.status]}
+            {t.ods.status[indicador.status]}
           </span>
         </div>
         <p className="mt-2 text-pretty text-sm leading-relaxed text-texto-2">
@@ -461,7 +465,7 @@ function Indicador({ indicador }: { indicador: IndicadorOds }) {
         </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {indicador.eixos.map((slug) => {
-            const eixo = EIXOS.find((item) => item.slug === slug);
+            const eixo = eixos.find((item) => item.slug === slug);
             if (!eixo) return null;
             return (
               <span
@@ -474,7 +478,7 @@ function Indicador({ indicador }: { indicador: IndicadorOds }) {
                   style={{ background: corDoEixo(slug) }}
                   aria-hidden
                 />
-                Eixo {eixo.romano} · {eixo.nome}
+                {t.comum.eixo(eixo.romano)} · {eixo.nome}
               </span>
             );
           })}

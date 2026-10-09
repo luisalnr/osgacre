@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Database, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { useIdioma } from "@/lib/i18n/contexto";
 import { SECOES, type SecaoId } from "./secoes";
 import { cn } from "@/lib/utils";
 
@@ -26,6 +27,8 @@ export function Sidebar({
   aoRecolher: () => void;
 }) {
   const Recolher = recolhida ? PanelLeftOpen : PanelLeftClose;
+  const { t } = useIdioma();
+  const b = t.barraLateral;
 
   return (
     <>
@@ -50,14 +53,14 @@ export function Sidebar({
           >
             {recolhida ? null : (
               <span className="text-xs font-semibold uppercase tracking-[0.14em] text-texto-3">
-                Navegação
+                {b.navegacao}
               </span>
             )}
             <button
               type="button"
               onClick={aoRecolher}
               aria-expanded={!recolhida}
-              aria-label={recolhida ? "Expandir menu" : "Recolher menu"}
+              aria-label={recolhida ? b.expandir : b.recolher}
               className="rounded-lg p-2 text-texto-3 transition-colors hover:bg-superficie-2 hover:text-texto"
             >
               <Recolher className="size-4" aria-hidden />
@@ -66,7 +69,7 @@ export function Sidebar({
 
           {/* As seções vêm primeiro: são o motivo da barra existir. Antes o
               link de saída ficava no topo e empurrava a navegação para baixo. */}
-          <nav aria-label="Seções do painel" className="flex flex-col gap-1">
+          <nav aria-label={b.secoesAria} className="flex flex-col gap-1">
             {SECOES.map((s) => {
               const Icone = s.icone;
               const atual = s.id === ativa;
@@ -76,7 +79,7 @@ export function Sidebar({
                   type="button"
                   onClick={() => aoTrocar(s.id)}
                   aria-current={atual ? "page" : undefined}
-                  title={recolhida ? s.rotulo : undefined}
+                  title={recolhida ? t.secoes[s.id].rotulo : undefined}
                   className={cn(
                     "flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors",
                     atual
@@ -86,7 +89,7 @@ export function Sidebar({
                   )}
                 >
                   <Icone className="size-4 shrink-0" aria-hidden />
-                  {recolhida ? null : s.rotulo}
+                  {recolhida ? null : t.secoes[s.id].rotulo}
                 </button>
               );
             })}
@@ -97,14 +100,14 @@ export function Sidebar({
 
           <Link
             href="/"
-            title={recolhida ? "Voltar ao site" : undefined}
+            title={recolhida ? b.voltar : undefined}
             className={cn(
               "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-texto-3 transition-colors hover:bg-superficie-2 hover:text-texto",
               recolhida && "justify-center px-0"
             )}
           >
             <ArrowLeft className="size-4 shrink-0" aria-hidden />
-            {recolhida ? null : "Voltar ao site"}
+            {recolhida ? null : b.voltar}
           </Link>
 
           {/*
@@ -146,24 +149,22 @@ export function Sidebar({
                   // do rodapé volta a valer sozinho.
                   "px-3 [@media(min-height:760px)]:mt-4"
             )}
-            title={recolhida ? "Fonte dos dados: COSG e DEPPO/SEPLAN" : undefined}
+            title={recolhida ? b.fonteDadosCompleta : undefined}
           >
             {recolhida ? (
               <>
                 <Database className="size-4 text-texto-3" aria-hidden />
-                <span className="sr-only">
-                  Fonte dos dados: COSG e DEPPO/SEPLAN
-                </span>
+                <span className="sr-only">{b.fonteDadosCompleta}</span>
               </>
             ) : (
               <div className="flex items-start gap-2.5">
                 <Database className="mt-0.5 size-4 shrink-0 text-texto-3" aria-hidden />
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-texto-3">
-                    Fonte dos dados
+                    {b.fonteDados}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed text-texto-2">
-                    COSG e DEPPO/SEPLAN
+                    {b.fonteDadosValor}
                   </p>
                 </div>
               </div>
@@ -174,7 +175,7 @@ export function Sidebar({
 
       {/* Fileira do celular e do tablet */}
       <nav
-        aria-label="Seções do painel"
+        aria-label={b.secoesAria}
         className="flex gap-1 overflow-x-auto border-b border-borda bg-superficie px-3 py-2 lg:hidden"
       >
         {SECOES.map((s) => {
@@ -194,7 +195,7 @@ export function Sidebar({
               )}
             >
               <Icone className="size-4" aria-hidden />
-              {s.rotulo}
+              {t.secoes[s.id].rotulo}
             </button>
           );
         })}

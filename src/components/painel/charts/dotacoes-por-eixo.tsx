@@ -14,8 +14,9 @@ import {
 } from "recharts";
 import { dotacoesPorEixoEAno } from "@/lib/agregacoes";
 import { MAX_EXERCICIOS_COMPARADOS, coresDeExercicio } from "@/lib/cores";
-import { percentual, sinal, variacao } from "@/lib/formato";
-import { EIXOS, nomeEixo } from "@/lib/referencias";
+import { sinal, variacao, type Formato } from "@/lib/formato";
+import { useIdioma } from "@/lib/i18n/contexto";
+import { eixosEm, nomeEixo } from "@/lib/referencias";
 import type { Registro } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { ChartCard, Legenda } from "../chart-card";
@@ -46,6 +47,8 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
   registros: Registro[];
 }) {
   const [mostrarVariacao, setMostrarVariacao] = useState(false);
+  const { idioma, t, fmt } = useIdioma();
+  const g = t.graficos.dotacoesPorEixo;
   const { anos, porEixo } = useMemo(
     () => dotacoesPorEixoEAno(registros),
     [registros]
@@ -64,7 +67,7 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
   // linha inteira, que ele não recebe.
   const dados = useMemo(
     () =>
-      EIXOS.map((e) => {
+      eixosEm(idioma).map((e) => {
         const contagens = porEixo.get(e.slug);
         const linha: Record<string, string | number> = {
           chave: e.slug,
@@ -75,7 +78,7 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
           linha[`a${ano}`] = atual;
 
           const anterior = i > 0 ? (contagens?.get(exibidos[i - 1]) ?? 0) : null;
-          const texto = textoVariacao(atual, anterior);
+          const texto = textoVariacao(atual, anterior, fmt);
           linha[`v${ano}`] = texto ?? "";
           // Barra zerada não ganha rótulo: um "0" solto em cada eixo vazio
           // sujava o gráfico sem informar nada.
@@ -87,18 +90,18 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
         });
         return linha;
       }),
-    [porEixo, exibidos, mostrarVariacao]
+    [porEixo, exibidos, mostrarVariacao, idioma, fmt]
   );
 
   if (exibidos.length < 2) {
     return (
       <ChartCard
-        titulo="Dotações por eixo entre exercícios"
-        subtitulo="Comparativo indisponível: há apenas um exercício carregado."
+        titulo={g.titulo}
+        subtitulo={g.subtituloIndisponivel}
         alturaMinima="min-h-[300px]"
       >
         <div className="flex h-full items-center justify-center text-sm text-texto-3">
-          É preciso mais de um exercício para comparar.
+          {g.precisaMaisDeUm}
         </div>
       </ChartCard>
     );
@@ -106,13 +109,8 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
 
   return (
     <ChartCard
-      titulo="Dotações por eixo entre exercícios"
-      subtitulo={
-        "Quantas dotações cada eixo reuniu em cada exercício. Ignora o filtro de exercício e mantém os demais." +
-        (omitidos > 0
-          ? ` Mostra os ${exibidos.length} exercícios mais recentes; ${omitidos === 1 ? "um exercício mais antigo ficou de fora" : `${omitidos} exercícios mais antigos ficaram de fora`}.`
-          : "")
-      }
+      titulo={g.titulo}
+      subtitulo={g.subtitulo + (omitidos > 0 ? g.omitidos(exibidos.length, omitidos) : "")}
       alturaMinima="min-h-[430px]"
       legenda={
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -126,11 +124,11 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
             type="button"
             role="switch"
             aria-checked={mostrarVariacao}
-            aria-label="Mostrar variação anual de dotações no gráfico"
+            aria-label={g.variacaoAria}
             onClick={() => setMostrarVariacao((valor) => !valor)}
             className="inline-flex items-center gap-2 text-xs font-medium text-texto-2 transition-colors hover:text-texto"
           >
-            Variação anual
+            {t.graficos.variacaoAnual}
             <span
               className={cn(
                 "flex h-5 w-10 shrink-0 rounded-full p-0.5 transition-colors",
@@ -209,14 +207,18 @@ export const GraficoDotacoesPorEixo = memo(function GraficoDotacoesPorEixo({
  * anterior não teve aumento percentual, teve estreia, e `variacao` devolve
  * `null` justamente aí.
  */
-function textoVariacao(atual: number, anterior: number | null): string | null {
+function textoVariacao(
+  atual: number,
+  anterior: number | null,
+  fmt: Formato
+): string | null {
   if (anterior === null) return null;
   const delta = atual - anterior;
   // "0%" em vez de "+0": diz "não mudou" sem parecer que o toggle não pegou.
   if (delta === 0) return "0%";
   const pct = variacao(atual, anterior);
   const absoluto = `${sinal(delta)}${delta}`;
-  return pct === null ? absoluto : `${absoluto} (${sinal(pct)}${percentual(pct, 0)})`;
+  return pct === null ? absoluto : `${absoluto} (${sinal(pct)}${fmt.percentual(pct, 0)})`;
 }
 
 /** Contagens são inteiros: nada de formatar como moeda aqui. */
@@ -233,13 +235,14 @@ function TooltipContagem({
   }[];
   mostrarVariacao?: boolean;
 }) {
+  const { idioma, t } = useIdioma();
   if (!active || !payload?.length) return null;
   const linha = payload[0]?.payload;
   const chave = linha?.chave;
   return (
     <div className="max-w-xs rounded-lg border border-borda bg-superficie p-3 shadow-card-alta">
       {typeof chave === "string" ? (
-        <p className="mb-2 text-xs font-semibold text-texto">{nomeEixo(chave)}</p>
+        <p className="mb-2 text-xs font-semibold text-texto">{nomeEixo(chave, idioma)}</p>
       ) : null}
       <ul className="space-y-1">
         {payload.map((p, i) => {
@@ -251,7 +254,7 @@ function TooltipContagem({
               <span className="text-texto-2">{p.name}</span>
               <span className="tabular font-medium text-texto">
                 {Number(p.value ?? 0)}{" "}
-                {Number(p.value) === 1 ? "dotação" : "dotações"}
+                {t.graficos.dotacoesPorEixo.dotacao(Number(p.value))}
                 {variacaoDoAno ? (
                   <span className="ml-1 font-normal text-texto-3">{variacaoDoAno}</span>
                 ) : null}

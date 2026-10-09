@@ -12,6 +12,7 @@ import {
   LARGURA_CONTEUDO,
 } from "@/components/ui/primitivos";
 import { cn } from "@/lib/utils";
+import { useIdioma } from "@/lib/i18n/contexto";
 import { MultiSelect } from "./multi-select";
 
 /**
@@ -37,6 +38,8 @@ export function BarraFiltros({
 }) {
   const [aberto, setAberto] = useState(false);
   const ativos = filtrosAtivos(filtros);
+  const { t } = useIdioma();
+  const f = t.filtros;
 
   const limpar = () =>
     aoMudar({
@@ -86,7 +89,7 @@ export function BarraFiltros({
       <div className={cn(LARGURA_CONTEUDO, "py-4")}>
         {/* Linha compacta do celular */}
         <div className="flex items-end gap-3 md:hidden">
-          <Campo rotulo="Exercício" className="w-32">
+          <Campo rotulo={t.comum.exercicio} className="w-32">
             <SeletorAno filtros={filtros} opcoes={opcoes} aoMudar={aoMudar} />
           </Campo>
           <Botao
@@ -96,7 +99,7 @@ export function BarraFiltros({
             className="flex-1"
           >
             <SlidersHorizontal className="size-4" aria-hidden />
-            Filtros
+            {f.filtros}
             {ativos ? (
               <span className="tabular rounded bg-lilas px-1.5 text-xs text-white">
                 {ativos}
@@ -116,22 +119,22 @@ export function BarraFiltros({
           )}
         >
           {/* w-36, não w-32: o ano precisa caber sem encostar na seta. */}
-          <Campo rotulo="Exercício" className="hidden md:flex xl:w-36">
+          <Campo rotulo={t.comum.exercicio} className="hidden md:flex xl:w-36">
             <SeletorAno filtros={filtros} opcoes={opcoes} aoMudar={aoMudar} />
           </Campo>
 
           <MultiSelect
-            rotulo="Eixo"
+            rotulo={f.eixo}
             opcoes={opcoes.eixos}
             selecionados={filtros.eixos}
             aoMudar={(eixos) => aoMudar({ ...filtros, eixos })}
           />
 
           <MultiSelect
-            rotulo="Categoria"
+            rotulo={f.categoria}
             opcoes={opcoes.categorias.map((c) => ({
               valor: String(c),
-              rotulo: `Categoria ${c}`,
+              rotulo: t.comum.categoria(c),
             }))}
             selecionados={filtros.categorias.map(String)}
             aoMudar={(cs) =>
@@ -140,14 +143,14 @@ export function BarraFiltros({
           />
 
           <MultiSelect
-            rotulo="Órgão"
+            rotulo={f.orgao}
             opcoes={opcoes.orgaos}
             selecionados={filtros.orgaos}
             aoMudar={mudarOrgaos}
           />
 
           <MultiSelect
-            rotulo="Unidade"
+            rotulo={f.unidade}
             opcoes={unidadesVisiveis.map((u) => ({
               valor: u.valor,
               rotulo: umOrgaoSo ? u.rotulo : u.rotuloComOrgao,
@@ -156,7 +159,7 @@ export function BarraFiltros({
             aoMudar={(unidades) => aoMudar({ ...filtros, unidades })}
           />
 
-          <Campo rotulo="Buscar">
+          <Campo rotulo={f.buscar}>
             <div className="relative">
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-texto-3"
@@ -165,7 +168,7 @@ export function BarraFiltros({
               <Entrada
                 value={filtros.busca}
                 onChange={(e) => aoMudar({ ...filtros, busca: e.target.value })}
-                placeholder="Dotação, entrega ou código"
+                placeholder={f.buscarPlaceholder}
                 className="pl-9"
               />
             </div>
@@ -173,7 +176,7 @@ export function BarraFiltros({
 
           <Botao variante="secundario" onClick={limpar} disabled={!ativos}>
             <X className="size-4" aria-hidden />
-            Limpar
+            {f.limpar}
             {ativos ? (
               <span className="tabular rounded bg-superficie-2 px-1.5 text-xs text-texto-2">
                 {ativos}
@@ -195,6 +198,7 @@ function SeletorAno({
   opcoes: Opcoes;
   aoMudar: (f: Filtros) => void;
 }) {
+  const { t } = useIdioma();
   /*
     Continua sendo um <select> nativo — é o controle certo para seleção única,
     e no celular abre a roda do sistema, que nenhum menu próprio iguala.
@@ -208,7 +212,7 @@ function SeletorAno({
         value={filtros.ano ?? ""}
         onChange={(e) => aoMudar({ ...filtros, ano: Number(e.target.value) || null })}
         className="h-10 w-full appearance-none rounded-lg border border-borda-forte bg-superficie pl-3 pr-9 text-sm text-texto"
-        aria-label="Exercício"
+        aria-label={t.comum.exercicio}
       >
         {opcoes.anos.map((a) => (
           <option key={a} value={a}>
