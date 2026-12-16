@@ -46,12 +46,17 @@ export async function Relatorios() {
                   do corpo do cartão — todas têm fundo claro e, sem ela, o pé
                   da arte se dissolve no `bg-superficie` no tema claro. */}
               <div className="relative aspect-[1/1.414] w-full overflow-hidden border-b border-borda bg-superficie-2">
+                {/* `sizes` pede no desktop o dobro dos ~325px exibidos, de
+                    propósito. Com o valor real, a tela comum recebia a versão de
+                    384px, que o navegador ainda reduzia: duas reduções quase
+                    iguais, e o texto da capa saía borrado. */}
                 {r.capa ? (
                   <Image
                     src={r.capa}
                     alt={rel.capaAlt(titulo)}
                     fill
-                    sizes="(min-width: 1280px) 325px, (min-width: 768px) 50vw, 100vw"
+                    quality={90}
+                    sizes="(min-width: 1280px) 650px, (min-width: 768px) 50vw, 100vw"
                     className="object-cover"
                   />
                 ) : (

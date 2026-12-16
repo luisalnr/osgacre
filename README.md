@@ -382,10 +382,10 @@ scripts/
   no idioma da tela. O `/admin` é só em português.
 - **Capa de um relatório novo**: o cartão de `#relatorios` mostra a primeira página do
   PDF, não um ícone. Rode `python scripts/capas-relatorios.py` (precisa de
-  `python -m pip install pymupdf`) — ele rasteriza a página 1 de cada PDF de
+  `python -m pip install pymupdf pillow`) — ele rasteriza a página 1 de cada PDF de
   `public/relatorios/` para `public/relatorios/capas/` — e aponte o campo `capa` do
-  registro para o arquivo gerado (PNG, ou JPEG quando o PNG passaria de 1,2 MB). O campo é
-  opcional: sem ele o cartão volta ao ícone genérico, o que é o sintoma de capa não gerada.
+  registro para o JPEG gerado. O campo é opcional: sem ele o cartão volta ao ícone
+  genérico, o que é o sintoma de capa não gerada.
 - **Colunas novas em `osg_registros`**: são quatro os lugares a tocar, e o quarto é fácil
   de esquecer — `schema.ts`, `types.ts`, `db/mappers.ts` (ida e volta) e o `set:` do
   `onConflictDoUpdate` em `src/app/api/registros/route.ts`, que enumera as colunas à mão.

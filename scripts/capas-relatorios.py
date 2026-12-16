@@ -1,7 +1,7 @@
 """
 Gera as capas dos cartões de `#relatorios` a partir da página 1 de cada PDF.
 
-    python -m pip install pymupdf
+    python -m pip install pymupdf pillow
     python scripts/capas-relatorios.py
 
 Lê `public/relatorios/*.pdf` e grava uma capa por PDF em `public/relatorios/capas/`,
@@ -9,12 +9,14 @@ com o mesmo nome em minúsculas e sem o prefixo `SEPLAN-`. Depois é preciso apo
 o campo `capa` do registro correspondente em `RELATORIOS` (`src/lib/conteudo.ts`)
 para o arquivo gerado — o cartão renderiza sem imagem enquanto isso não for feito.
 
-Os PDFs são A4 retrato (595x842 pt). A 150 DPI a capa sai com ~1240x1754 px, o
-dobro da largura em que o cartão a exibe na grade do site: sobra
-resolução para telas 2x sem estourar o peso do repositório. A capa sai em PNG; se
-ele passar de 1,2 MB, sai em JPEG q=90 — a arte das capas comprime bem, e o
-`next/image` serve WebP/AVIF derivado de qualquer um dos dois formatos. O script
-imprime o nome gravado: confira a extensão antes de apontar o campo `capa`.
+Os PDFs são A4 retrato (595x842 pt). A página é rasterizada a 400 DPI e reduzida
+com Lanczos para 1654 px de largura: reduzir de uma imagem maior preserva melhor os
+traços finos e os textos pequenos da arte do que rasterizar direto no tamanho final.
+1654 px cobrem com folga o cartão (~325 px) em telas 2x e 3x.
+
+A capa é gravada em JPEG q=95 sem subamostragem de cor. É a matriz, não o que o
+visitante baixa: o `next/image` deriva dela um WebP no tamanho da tela. Por isso
+vale guardar com pouca perda, já que a compressão de verdade acontece depois.
 """
 
 import os
@@ -22,19 +24,21 @@ import sys
 
 try:
     import pymupdf
+    from PIL import Image
 except ImportError:
-    sys.exit("Falta o PyMuPDF. Rode: python -m pip install pymupdf")
+    sys.exit("Falta dependência. Rode: python -m pip install pymupdf pillow")
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGEM = os.path.join(RAIZ, "public", "relatorios")
 DESTINO = os.path.join(ORIGEM, "capas")
 
-DPI = 150
-LIMITE_PNG = int(1.2 * 1024 * 1024)
+DPI = 400
+LARGURA = 1654
+QUALIDADE = 95
 
 
-def nome_da_capa(pdf: str, extensao: str) -> str:
-    return pdf.removesuffix(".pdf").removeprefix("SEPLAN-").lower() + extensao
+def nome_da_capa(pdf: str) -> str:
+    return pdf.removesuffix(".pdf").removeprefix("SEPLAN-").lower() + ".jpg"
 
 
 def main() -> None:
@@ -51,15 +55,14 @@ def main() -> None:
             # o arquivo.
             pix = doc[0].get_pixmap(matrix=matriz, alpha=False)
 
-        dados, extensao = pix.tobytes("png"), ".png"
-        if len(dados) > LIMITE_PNG:
-            dados, extensao = pix.tobytes("jpg", jpg_quality=90), ".jpg"
+        pagina = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        altura = round(pix.height * LARGURA / pix.width)
+        capa = pagina.resize((LARGURA, altura), Image.Resampling.LANCZOS)
 
-        capa = nome_da_capa(pdf, extensao)
-        with open(os.path.join(DESTINO, capa), "wb") as f:
-            f.write(dados)
-        mb = len(dados) / 1024 / 1024
-        print(f"{pdf} -> capas/{capa}  {pix.width}x{pix.height}  {mb:.2f} MB")
+        saida = os.path.join(DESTINO, nome_da_capa(pdf))
+        capa.save(saida, quality=QUALIDADE, subsampling=0, optimize=True)
+        mb = os.path.getsize(saida) / 1024 / 1024
+        print(f"{pdf} -> capas/{nome_da_capa(pdf)}  {LARGURA}x{altura}  {mb:.2f} MB")
 
 
 if __name__ == "__main__":
