@@ -141,8 +141,13 @@ export const en: Dicionario = {
     capaAlt: (titulo: string) => `Cover of ${titulo}`,
     abrirPdf: "Open PDF (in Portuguese)",
     notaFutura:
-      "The report with the OSG records planned for 2026 will be published here as soon as the data have been validated.",
+      "OSG execution in 2026 will be published in the next edition of the report, after the financial year closes.",
     itens: {
+      "osg-2026": {
+        titulo: "OSG Report 2026",
+        descricao:
+          "Budget execution in 2025, planned amount for 2026 and actions proposed for 2027, with analyses by category, thematic axis, budget function and implementing agency, plus the municipal ranking on the situation of women in Acre. Annex to the 2027 Annual Budget Bill (PLOA).",
+      },
       "osg-2025": {
         titulo: "OSG Report 2025",
         descricao:

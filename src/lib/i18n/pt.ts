@@ -146,13 +146,18 @@ export const pt = {
     capaAlt: (titulo: string) => `Capa do ${titulo}`,
     abrirPdf: "Abrir PDF",
     notaFutura:
-      "O relatório com os registros do OSG planejados para 2026 será publicado aqui assim que os dados forem validados.",
+      "A execução do OSG em 2026 será publicada na próxima edição do relatório, após o encerramento do exercício.",
     /**
      * Título e descrição de cada publicação, pela chave de `RELATORIOS`
      * (`conteudo.ts`). Os PDFs em si não são traduzidos: são os documentos
      * oficiais, publicados em português.
      */
     itens: {
+      "osg-2026": {
+        titulo: "Relatório OSG 2026",
+        descricao:
+          "Execução orçamentária de 2025, valor planejado para 2026 e ações previstas para 2027, com análises por categoria, eixo temático, função orçamentária e órgão executor, além do ranking municipal da mulher acreana. Anexo da PLOA 2027.",
+      },
       "osg-2025": {
         titulo: "Relatório OSG 2025",
         descricao:

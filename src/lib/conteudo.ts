@@ -15,7 +15,7 @@ export const NAVEGACAO = [
 
 export type Relatorio = {
   /** Chave do título e da descrição em `relatorios.itens` do dicionário. */
-  chave: "osg-2025" | "osg-2024" | "guia";
+  chave: "osg-2026" | "osg-2025" | "osg-2024" | "guia";
   /**
    * O PDF publicado. É o documento oficial, em português nos dois idiomas do
    * site: traduzir o arquivo seria publicar outro documento.
@@ -32,6 +32,13 @@ export type Relatorio = {
 };
 
 export const RELATORIOS: Relatorio[] = [
+  {
+    chave: "osg-2026",
+    arquivo: "/relatorios/SEPLAN-OSG-2026.pdf",
+    capa: "/relatorios/capas/osg-2026.jpg",
+    ano: "2026",
+    tipo: "Relatório",
+  },
   {
     chave: "osg-2025",
     arquivo: "/relatorios/SEPLAN-OSG-2025.pdf",

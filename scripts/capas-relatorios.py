@@ -4,16 +4,17 @@ Gera as capas dos cartões de `#relatorios` a partir da página 1 de cada PDF.
     python -m pip install pymupdf
     python scripts/capas-relatorios.py
 
-Lê `public/relatorios/*.pdf` e grava um PNG por PDF em `public/relatorios/capas/`,
+Lê `public/relatorios/*.pdf` e grava uma capa por PDF em `public/relatorios/capas/`,
 com o mesmo nome em minúsculas e sem o prefixo `SEPLAN-`. Depois é preciso apontar
 o campo `capa` do registro correspondente em `RELATORIOS` (`src/lib/conteudo.ts`)
 para o arquivo gerado — o cartão renderiza sem imagem enquanto isso não for feito.
 
 Os PDFs são A4 retrato (595x842 pt). A 150 DPI a capa sai com ~1240x1754 px, o
-dobro da largura em que o cartão a exibe na grade de três colunas: sobra
-resolução para telas 2x sem estourar o peso do repositório. Se algum PNG passar
-de ~1,2 MB, vale reencodar em JPEG q=90 — a arte das capas comprime bem, e o
-`next/image` serve WebP/AVIF derivado de qualquer um dos dois formatos.
+dobro da largura em que o cartão a exibe na grade do site: sobra
+resolução para telas 2x sem estourar o peso do repositório. A capa sai em PNG; se
+ele passar de 1,2 MB, sai em JPEG q=90 — a arte das capas comprime bem, e o
+`next/image` serve WebP/AVIF derivado de qualquer um dos dois formatos. O script
+imprime o nome gravado: confira a extensão antes de apontar o campo `capa`.
 """
 
 import os
@@ -29,10 +30,11 @@ ORIGEM = os.path.join(RAIZ, "public", "relatorios")
 DESTINO = os.path.join(ORIGEM, "capas")
 
 DPI = 150
+LIMITE_PNG = int(1.2 * 1024 * 1024)
 
 
-def nome_da_capa(pdf: str) -> str:
-    return pdf.removesuffix(".pdf").removeprefix("SEPLAN-").lower() + ".png"
+def nome_da_capa(pdf: str, extensao: str) -> str:
+    return pdf.removesuffix(".pdf").removeprefix("SEPLAN-").lower() + extensao
 
 
 def main() -> None:
@@ -49,10 +51,15 @@ def main() -> None:
             # o arquivo.
             pix = doc[0].get_pixmap(matrix=matriz, alpha=False)
 
-        saida = os.path.join(DESTINO, nome_da_capa(pdf))
-        pix.save(saida)
-        mb = os.path.getsize(saida) / 1024 / 1024
-        print(f"{pdf} -> capas/{nome_da_capa(pdf)}  {pix.width}x{pix.height}  {mb:.2f} MB")
+        dados, extensao = pix.tobytes("png"), ".png"
+        if len(dados) > LIMITE_PNG:
+            dados, extensao = pix.tobytes("jpg", jpg_quality=90), ".jpg"
+
+        capa = nome_da_capa(pdf, extensao)
+        with open(os.path.join(DESTINO, capa), "wb") as f:
+            f.write(dados)
+        mb = len(dados) / 1024 / 1024
+        print(f"{pdf} -> capas/{capa}  {pix.width}x{pix.height}  {mb:.2f} MB")
 
 
 if __name__ == "__main__":

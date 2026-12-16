@@ -18,10 +18,12 @@ export async function Relatorios() {
       {/* Teto próprio, mais estreito que a faixa de conteúdo. A capa é A4, então
           a altura do cartão é a largura vezes 1,414: na faixa cheia de 110rem cada
           cartão daria ~549px e a capa passaria de 770px de altura — uma tela por
-          publicação. Em 64rem o cartão fica com ~325px e a capa com ~460px, que é
-          cartaz de estante e não pôster. `gap-6` porque 16px entre duas artes
-          grandes fica apertado. */}
-      <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+          publicação. Em 86rem, com quatro colunas, o cartão fica com ~325px e a
+          capa com ~460px, que é cartaz de estante e não pôster. São quatro
+          publicações: 1, 2 ou 4 colunas, nunca 3, para não sobrar um cartão
+          sozinho na segunda linha. `gap-6` porque 16px entre duas artes grandes
+          fica apertado. */}
+      <div className="mx-auto grid max-w-[86rem] gap-6 md:grid-cols-2 xl:grid-cols-4">
         {RELATORIOS.map((r) => {
           const { titulo, descricao } = rel.itens[r.chave];
           return (
@@ -36,12 +38,12 @@ export async function Relatorios() {
             className="group block h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lilas"
           >
             {/* `p-0` porque a capa é full-bleed; `overflow-hidden` para ela
-                respeitar o `rounded-card`; `h-full` para os três cartões
+                respeitar o `rounded-card`; `h-full` para os cartões
                 fecharem na mesma altura mesmo com descrições desiguais. */}
             <Card className="flex h-full flex-col overflow-hidden p-0 transition-shadow group-hover:shadow-card-alta">
               {/* A caixa tem exatamente a proporção do A4 de origem, então o
                   `object-cover` não corta nada. A borda inferior separa a capa
-                  do corpo do cartão — as três têm fundo claro e, sem ela, o pé
+                  do corpo do cartão — todas têm fundo claro e, sem ela, o pé
                   da arte se dissolve no `bg-superficie` no tema claro. */}
               <div className="relative aspect-[1/1.414] w-full overflow-hidden border-b border-borda bg-superficie-2">
                 {r.capa ? (
@@ -49,7 +51,7 @@ export async function Relatorios() {
                     src={r.capa}
                     alt={rel.capaAlt(titulo)}
                     fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
+                    sizes="(min-width: 1280px) 325px, (min-width: 768px) 50vw, 100vw"
                     className="object-cover"
                   />
                 ) : (
@@ -63,7 +65,7 @@ export async function Relatorios() {
 
               <div className="flex flex-1 flex-col p-5">
                 {/* Sem etiqueta de tipo: a capa já diz se é relatório ou guia,
-                    com muito mais clareza do que o rótulo repetido em três
+                    com muito mais clareza do que o rótulo repetido em
                     cartões quase idênticos. `tipo` segue no dado para quem
                     precise filtrar. */}
                 <h3 className="text-base font-semibold text-texto">{titulo}</h3>
@@ -84,7 +86,7 @@ export async function Relatorios() {
         })}
       </div>
 
-      <p className="mx-auto mt-6 max-w-5xl text-sm text-texto-3">
+      <p className="mx-auto mt-6 max-w-[86rem] text-sm text-texto-3">
         {rel.notaFutura}
       </p>
     </Secao>
