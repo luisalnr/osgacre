@@ -58,6 +58,7 @@ export const pt = {
       eixos: "Eixos",
       baseLegal: "Base legal",
       relatorios: "Relatórios",
+      noticias: "Notícias",
     },
     paginaInicial: "Página inicial",
     acessarPainel: "Acessar painel",
@@ -174,6 +175,17 @@ export const pt = {
           "Fundamentação legal, conceitos, etapas de implantação, matriz de classificação de gastos e indicadores de monitoramento — material de referência para os órgãos executores.",
       },
     },
+  },
+
+  noticias: {
+    sobretitulo: "Agência de Notícias do Acre",
+    titulo: "Notícias sobre o OSG",
+    descricao:
+      "Histórico de matérias oficiais sobre o Orçamento Sensível ao Gênero publicadas na Agência de Notícias do Acre.",
+    lerMateria: "Ler matéria completa",
+    foto: (autoria: string) => `Foto: ${autoria}`,
+    anterior: "Notícias anteriores",
+    proxima: "Próximas notícias",
   },
 
   rodape: {

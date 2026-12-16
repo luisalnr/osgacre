@@ -17,6 +17,8 @@ export type Formato = {
   pontosPercentuais: (v: number, casas?: number) => string;
   /** Data curta, DD/MM/AAAA nos dois idiomas. */
   data: (d: Date) => string;
+  /** 29 de abr. de 2026 / 29 Apr 2026. Para datas sem hora (AAAA-MM-DD). */
+  dataAbreviada: (d: Date) => string;
   dataHora: (d: Date) => string;
 };
 
@@ -74,6 +76,15 @@ function montar(idioma: Idioma): Formato {
       return `${sinal(v)}${casasDecimais(v, casas)}${PONTOS[idioma]}`;
     },
     data: (d) => d.toLocaleDateString(locale),
+    // UTC porque `new Date("2026-04-29")` é meia-noite UTC, e no fuso do Acre
+    // isso ainda é dia 28.
+    dataAbreviada: (d) =>
+      d.toLocaleDateString(locale, {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }),
     dataHora: (d) => d.toLocaleString(locale),
   };
 }

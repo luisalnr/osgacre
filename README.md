@@ -316,6 +316,7 @@ _fontes/                  planilhas de origem (fora do git)
 public/
   data/                   seeds JSON da carga inicial
   relatorios/             PDFs publicados (OSG 2024, OSG 2025, OSG 2026, Guia)
+  noticias/               fotos das matérias do carrossel (geradas)
   ilustracoes/  logos/    identidade visual
 src/
   app/
@@ -386,6 +387,11 @@ scripts/
   `public/relatorios/` para `public/relatorios/capas/` — e aponte o campo `capa` do
   registro para o JPEG gerado. O campo é opcional: sem ele o cartão volta ao ícone
   genérico, o que é o sintoma de capa não gerada.
+- **Notícias**: o carrossel `#noticias` mostra as matérias da Agência de Notícias do Acre
+  com o OSG no título. Rode `python scripts/noticias-osg.py` (precisa de
+  `python -m pip install pillow`) quando sair matéria nova, confira o `git diff` e faça o
+  commit. Ele regrava `src/lib/noticias.json` e `public/noticias/`; não edite esses
+  arquivos à mão. Para forçar ou barrar uma matéria, use `INCLUIR` e `EXCLUIR` no script.
 - **Colunas novas em `osg_registros`**: são quatro os lugares a tocar, e o quarto é fácil
   de esquecer — `schema.ts`, `types.ts`, `db/mappers.ts` (ida e volta) e o `set:` do
   `onConflictDoUpdate` em `src/app/api/registros/route.ts`, que enumera as colunas à mão.

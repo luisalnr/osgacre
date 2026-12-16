@@ -53,6 +53,7 @@ export const en: Dicionario = {
       eixos: "Axes",
       baseLegal: "Legal basis",
       relatorios: "Reports",
+      noticias: "News",
     },
     paginaInicial: "Home page",
     acessarPainel: "Open dashboard",
@@ -164,6 +165,17 @@ export const en: Dicionario = {
           "Legal foundations, concepts, implementation stages, spending classification matrix and monitoring indicators — reference material for implementing agencies.",
       },
     },
+  },
+
+  noticias: {
+    sobretitulo: "Acre News Agency",
+    titulo: "News about the OSG",
+    descricao:
+      "Official news stories on the Gender-Responsive Budget published by the Acre News Agency (Agência de Notícias do Acre), in Portuguese.",
+    lerMateria: "Read the full story (in Portuguese)",
+    foto: (autoria: string) => `Photo: ${autoria}`,
+    anterior: "Previous stories",
+    proxima: "Next stories",
   },
 
   rodape: {

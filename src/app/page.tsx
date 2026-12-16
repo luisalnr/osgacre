@@ -4,6 +4,7 @@ import { BaseLegal } from "@/components/site/base-legal";
 import { Cabecalho } from "@/components/site/cabecalho";
 import { Eixos, type ValorEixo } from "@/components/site/eixos";
 import { Hero } from "@/components/site/hero";
+import { Noticias } from "@/components/site/noticias";
 import { Relatorios } from "@/components/site/relatorios";
 import { ChamadaPainel, Rodape } from "@/components/site/rodape";
 import { Sobre } from "@/components/site/sobre";
@@ -47,6 +48,7 @@ export default async function Pagina() {
         <Eixos exercicio={exercicio} valores={valoresPorEixo} />
         <BaseLegal leis={leis} />
         <Relatorios />
+        <Noticias />
         <ChamadaPainel />
       </main>
       <Rodape />

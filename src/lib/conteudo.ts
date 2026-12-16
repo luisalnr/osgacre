@@ -11,6 +11,7 @@ export const NAVEGACAO = [
   { chave: "eixos", href: "/#eixos" },
   { chave: "baseLegal", href: "/#base-legal" },
   { chave: "relatorios", href: "/#relatorios" },
+  { chave: "noticias", href: "/#noticias" },
 ] as const;
 
 export type Relatorio = {
