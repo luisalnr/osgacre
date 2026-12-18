@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Database, PanelLeftClose, PanelLeftOpen } from "lucide-react";
@@ -29,6 +30,19 @@ export function Sidebar({
   const Recolher = recolhida ? PanelLeftOpen : PanelLeftClose;
   const { t } = useIdioma();
   const b = t.barraLateral;
+  const fileira = useRef<HTMLElement>(null);
+
+  // No celular a fileira é mais larga que a tela: sem isto, quem abre o link de
+  // uma seção do meio vê o item ativo cortado. Mexe só no `scrollLeft`, porque
+  // `scrollIntoView` também rolaria a página na vertical.
+  useEffect(() => {
+    const nav = fileira.current;
+    const item = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !item) return;
+    const caixa = item.getBoundingClientRect();
+    const moldura = nav.getBoundingClientRect();
+    nav.scrollLeft += caixa.left - moldura.left - (moldura.width - caixa.width) / 2;
+  }, [ativa]);
 
   return (
     <>
@@ -175,6 +189,7 @@ export function Sidebar({
 
       {/* Fileira do celular e do tablet */}
       <nav
+        ref={fileira}
         aria-label={b.secoesAria}
         className="flex gap-1 overflow-x-auto border-b border-borda bg-superficie px-3 py-2 lg:hidden"
       >

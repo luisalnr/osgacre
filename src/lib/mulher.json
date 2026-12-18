@@ -1,0 +1,4657 @@
+{
+ "panorama": {
+  "populacao": {
+   "mulheres": 444,
+   "homens": 416
+  },
+  "domicilios": [
+   {
+    "ano": 2020,
+    "homens": 136,
+    "mulheres": 119
+   },
+   {
+    "ano": 2021,
+    "homens": 131,
+    "mulheres": 122
+   },
+   {
+    "ano": 2022,
+    "homens": 130,
+    "mulheres": 135
+   },
+   {
+    "ano": 2023,
+    "homens": 120,
+    "mulheres": 149
+   },
+   {
+    "ano": 2024,
+    "homens": 134,
+    "mulheres": 148
+   },
+   {
+    "ano": 2025,
+    "homens": 136,
+    "mulheres": 154
+   }
+  ],
+  "renda": [
+   {
+    "grupo": "mulheres",
+    "pct": 71.244
+   },
+   {
+    "grupo": "negras",
+    "pct": 72.998
+   },
+   {
+    "grupo": "naoNegras",
+    "pct": 63.575
+   },
+   {
+    "grupo": "homens",
+    "pct": 63.224
+   }
+  ],
+  "piramide": [
+   {
+    "grupo": "0 a 4 anos",
+    "mulheres": 35,
+    "homens": 33
+   },
+   {
+    "grupo": "5 a 9 anos",
+    "mulheres": 40,
+    "homens": 37
+   },
+   {
+    "grupo": "10 a 14 anos",
+    "mulheres": 37,
+    "homens": 40
+   },
+   {
+    "grupo": "15 a 19 anos",
+    "mulheres": 40,
+    "homens": 38
+   },
+   {
+    "grupo": "20 a 24 anos",
+    "mulheres": 43,
+    "homens": 38
+   },
+   {
+    "grupo": "25 a 29 anos",
+    "mulheres": 35,
+    "homens": 36
+   },
+   {
+    "grupo": "30 a 34 anos",
+    "mulheres": 39,
+    "homens": 30
+   },
+   {
+    "grupo": "35 a 39 anos",
+    "mulheres": 32,
+    "homens": 33
+   },
+   {
+    "grupo": "40 a 44 anos",
+    "mulheres": 30,
+    "homens": 27
+   },
+   {
+    "grupo": "45 a 49 anos",
+    "mulheres": 27,
+    "homens": 27
+   },
+   {
+    "grupo": "50 a 54 anos",
+    "mulheres": 24,
+    "homens": 21
+   },
+   {
+    "grupo": "55 a 59 anos",
+    "mulheres": 17,
+    "homens": 17
+   },
+   {
+    "grupo": "60 a 64 anos",
+    "mulheres": 15,
+    "homens": 13
+   },
+   {
+    "grupo": "65 a 69 anos",
+    "mulheres": 11,
+    "homens": 10
+   },
+   {
+    "grupo": "70 a 74 anos",
+    "mulheres": 8,
+    "homens": 6
+   },
+   {
+    "grupo": "75 a 79 anos",
+    "mulheres": 6,
+    "homens": 5
+   },
+   {
+    "grupo": "80 anos ou mais",
+    "mulheres": 5,
+    "homens": 5
+   }
+  ],
+  "analfabetismo": [
+   {
+    "grupo": "15 anos ou mais",
+    "mulheres": 8.4,
+    "homens": 9.6
+   },
+   {
+    "grupo": "18 anos ou mais",
+    "mulheres": 8.9,
+    "homens": 10.2
+   },
+   {
+    "grupo": "25 anos ou mais",
+    "mulheres": 10.9,
+    "homens": 12.1
+   },
+   {
+    "grupo": "40 anos ou mais",
+    "mulheres": 17.3,
+    "homens": 19.0
+   },
+   {
+    "grupo": "60 anos ou mais",
+    "mulheres": 29.2,
+    "homens": 33.7
+   }
+  ],
+  "anosEstudo": [
+   {
+    "grupo": "15 a 17 anos",
+    "mulheres": 9.3,
+    "homens": 9.1
+   },
+   {
+    "grupo": "18 a 24 anos",
+    "mulheres": 11.7,
+    "homens": 11.0
+   },
+   {
+    "grupo": "25 a 39 anos",
+    "mulheres": 11.5,
+    "homens": 10.8
+   },
+   {
+    "grupo": "40 a 59 anos",
+    "mulheres": 9.5,
+    "homens": 8.5
+   },
+   {
+    "grupo": "60 anos ou mais",
+    "mulheres": 6.2,
+    "homens": 5.0
+   }
+  ],
+  "escolarizacao": [
+   {
+    "grupo": "0 a 3 anos",
+    "mulheres": 19.0,
+    "homens": 17.2
+   },
+   {
+    "grupo": "4 a 5 anos",
+    "mulheres": 81.5,
+    "homens": 79.6
+   },
+   {
+    "grupo": "6 a 14 anos",
+    "mulheres": 99.0,
+    "homens": 98.6
+   },
+   {
+    "grupo": "15 a 17 anos",
+    "mulheres": 90.4,
+    "homens": 88.3
+   },
+   {
+    "grupo": "18 a 24 anos",
+    "mulheres": 32.7,
+    "homens": 26.6
+   }
+  ],
+  "escolaridade": [
+   {
+    "nivel": "semFundamental",
+    "pct": 29.866
+   },
+   {
+    "nivel": "fundamental",
+    "pct": 17.59
+   },
+   {
+    "nivel": "medio",
+    "pct": 35.105
+   },
+   {
+    "nivel": "superior",
+    "pct": 14.371
+   },
+   {
+    "nivel": "pos",
+    "pct": 3.068
+   }
+  ],
+  "trabalho": {
+   "vinculosMulheres": 127583,
+   "vinculosTotal": 266903,
+   "rendaMulheres": 3543.78,
+   "rendaHomens": 3602.49,
+   "ocupacoes": [
+    {
+     "cbo": "232115",
+     "vinculos": 9788,
+     "renda": 5264.12,
+     "mulheresPct": 67.55
+    },
+    {
+     "cbo": "411010",
+     "vinculos": 8460,
+     "renda": 3544.83,
+     "mulheresPct": 61.61
+    },
+    {
+     "cbo": "514320",
+     "vinculos": 8322,
+     "renda": 1698.37,
+     "mulheresPct": 71.4
+    },
+    {
+     "cbo": "521110",
+     "vinculos": 6006,
+     "renda": 1979.46,
+     "mulheresPct": 54.19
+    },
+    {
+     "cbo": "411005",
+     "vinculos": 4355,
+     "renda": 2127.28,
+     "mulheresPct": 59.77
+    },
+    {
+     "cbo": "513205",
+     "vinculos": 4335,
+     "renda": 1761.51,
+     "mulheresPct": 90.14
+    },
+    {
+     "cbo": "142105",
+     "vinculos": 3619,
+     "renda": 4838.51,
+     "mulheresPct": 51.66
+    },
+    {
+     "cbo": "421125",
+     "vinculos": 3438,
+     "renda": 1696.69,
+     "mulheresPct": 84.89
+    },
+    {
+     "cbo": "331205",
+     "vinculos": 3015,
+     "renda": 4769.56,
+     "mulheresPct": 77.69
+    },
+    {
+     "cbo": "410105",
+     "vinculos": 2779,
+     "renda": 3116.77,
+     "mulheresPct": 50.21
+    },
+    {
+     "cbo": "514225",
+     "vinculos": 2758,
+     "renda": 1949.37,
+     "mulheresPct": 57.32
+    },
+    {
+     "cbo": "231305",
+     "vinculos": 2739,
+     "renda": 4027.45,
+     "mulheresPct": 84.85
+    },
+    {
+     "cbo": "231210",
+     "vinculos": 2595,
+     "renda": 4336.02,
+     "mulheresPct": 76.5
+    },
+    {
+     "cbo": "422105",
+     "vinculos": 2277,
+     "renda": 1742.45,
+     "mulheresPct": 74.58
+    },
+    {
+     "cbo": "422310",
+     "vinculos": 2113,
+     "renda": 1324.07,
+     "mulheresPct": 68.65
+    }
+   ]
+  },
+  "feminicidioUf": [
+   {
+    "uf": "Acre",
+    "taxa": 3.2,
+    "casos": 14
+   },
+   {
+    "uf": "Rondônia",
+    "taxa": 2.9,
+    "casos": 25
+   },
+   {
+    "uf": "Mato Grosso",
+    "taxa": 2.7,
+    "casos": 53
+   },
+   {
+    "uf": "Tocantins",
+    "taxa": 2.3,
+    "casos": 18
+   },
+   {
+    "uf": "Amapá",
+    "taxa": 2.2,
+    "casos": 9
+   },
+   {
+    "uf": "Mato Grosso do Sul",
+    "taxa": 2.1,
+    "casos": 31
+   },
+   {
+    "uf": "Piauí",
+    "taxa": 2.1,
+    "casos": 37
+   },
+   {
+    "uf": "Roraima",
+    "taxa": 1.9,
+    "casos": 7
+   },
+   {
+    "uf": "Distrito Federal",
+    "taxa": 1.8,
+    "casos": 28
+   },
+   {
+    "uf": "Pernambuco",
+    "taxa": 1.8,
+    "casos": 88
+   },
+   {
+    "uf": "Alagoas",
+    "taxa": 1.7,
+    "casos": 29
+   },
+   {
+    "uf": "Paraíba",
+    "taxa": 1.7,
+    "casos": 36
+   },
+   {
+    "uf": "Espírito Santo",
+    "taxa": 1.6,
+    "casos": 34
+   },
+   {
+    "uf": "Minas Gerais",
+    "taxa": 1.6,
+    "casos": 176
+   },
+   {
+    "uf": "Goiás",
+    "taxa": 1.5,
+    "casos": 57
+   },
+   {
+    "uf": "Pará",
+    "taxa": 1.5,
+    "casos": 63
+   },
+   {
+    "uf": "Maranhão",
+    "taxa": 1.4,
+    "casos": 50
+   },
+   {
+    "uf": "Paraná",
+    "taxa": 1.4,
+    "casos": 87
+   },
+   {
+    "uf": "Rio Grande do Sul",
+    "taxa": 1.4,
+    "casos": 79
+   },
+   {
+    "uf": "Bahia",
+    "taxa": 1.3,
+    "casos": 102
+   },
+   {
+    "uf": "Santa Catarina",
+    "taxa": 1.3,
+    "casos": 52
+   },
+   {
+    "uf": "Sergipe",
+    "taxa": 1.3,
+    "casos": 15
+   },
+   {
+    "uf": "Rio Grande do Norte",
+    "taxa": 1.2,
+    "casos": 21
+   },
+   {
+    "uf": "Rio de Janeiro",
+    "taxa": 1.1,
+    "casos": 102
+   },
+   {
+    "uf": "São Paulo",
+    "taxa": 1.1,
+    "casos": 268
+   },
+   {
+    "uf": "Ceará",
+    "taxa": 1.0,
+    "casos": 47
+   },
+   {
+    "uf": "Amazonas",
+    "taxa": 0.9,
+    "casos": 20
+   }
+  ],
+  "feminicidioBrasil": {
+   "uf": "Brasil",
+   "taxa": 1.4,
+   "casos": 1548
+  },
+  "violencia": [
+   {
+    "indicador": "feminicidio",
+    "casosAcre": 14,
+    "acre": 3.2,
+    "brasil": 1.4,
+    "posicao": 1,
+    "ufs": 27
+   },
+   {
+    "indicador": "tentativa",
+    "casosAcre": 49,
+    "acre": 11.1,
+    "brasil": 3.5,
+    "posicao": 3,
+    "ufs": 27
+   },
+   {
+    "indicador": "estupro",
+    "casosAcre": 574,
+    "acre": 130.3,
+    "brasil": 65.5,
+    "posicao": 4,
+    "ufs": 27
+   },
+   {
+    "indicador": "vulneravel",
+    "casosAcre": 453,
+    "acre": 102.8,
+    "brasil": 45.6,
+    "posicao": 3,
+    "ufs": 26
+   },
+   {
+    "indicador": "tentativaHomicidio",
+    "casosAcre": 20,
+    "acre": 4.5,
+    "brasil": 4.7,
+    "posicao": 19,
+    "ufs": 27
+   },
+   {
+    "indicador": "homicidio",
+    "casosAcre": 5,
+    "acre": 1.1,
+    "brasil": 2.0,
+    "posicao": 23,
+    "ufs": 27
+   },
+   {
+    "indicador": "ligue180",
+    "casosAcre": 1956,
+    "acre": 443.9,
+    "brasil": 790.6,
+    "posicao": 26,
+    "ufs": 27
+   }
+  ]
+ },
+ "ranking": {
+  "pilares": [
+   {
+    "id": "trabalho",
+    "peso": 25
+   },
+   {
+    "id": "saude",
+    "peso": 25
+   },
+   {
+    "id": "seguranca",
+    "peso": 25
+   },
+   {
+    "id": "equidade",
+    "peso": 15
+   },
+   {
+    "id": "desenvolvimento",
+    "peso": 10
+   }
+  ],
+  "indicadores": [
+   {
+    "id": "remuneracao",
+    "pilar": "trabalho",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 3038.81,
+     "componentes": [
+      127583,
+      109403
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      930.229,
+      1544.707
+     ],
+     [
+      1935.883,
+      2259.235
+     ],
+     [
+      2472.996,
+      2894.392
+     ],
+     [
+      3252.865,
+      3375.313
+     ],
+     [
+      3757.368,
+      3810.853
+     ]
+    ]
+   },
+   {
+    "id": "razaoGenero",
+    "pilar": "trabalho",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 96.528,
+     "componentes": [
+      3038.81,
+      3148.12
+     ]
+    },
+    "formatos": [
+     "moeda",
+     "moeda"
+    ],
+    "classes": [
+     [
+      52.767,
+      52.767
+     ],
+     [
+      91.88,
+      101.795
+     ],
+     [
+      103.32,
+      113.038
+     ],
+     [
+      119.221,
+      122.132
+     ],
+     [
+      127.691,
+      130.458
+     ]
+    ]
+   },
+   {
+    "id": "coberturaFormal",
+    "pilar": "trabalho",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 30.766,
+     "componentes": [
+      127583,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      7.241,
+      11.315
+     ],
+     [
+      12.798,
+      16.902
+     ],
+     [
+      18.734,
+      22.307
+     ],
+     [
+      23.944,
+      27.115
+     ],
+     [
+      47.754,
+      47.754
+     ]
+    ]
+   },
+   {
+    "id": "superior",
+    "pilar": "trabalho",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 43.101,
+     "componentes": [
+      54989,
+      127583
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      27.542,
+      30.919
+     ],
+     [
+      32.341,
+      38.585
+     ],
+     [
+      41.139,
+      44.828
+     ],
+     [
+      46.704,
+      52.05
+     ],
+     [
+      55.172,
+      58.982
+     ]
+    ]
+   },
+   {
+    "id": "creche",
+    "pilar": "trabalho",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 20.86,
+     "componentes": [
+      11626,
+      55733
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      0.0,
+      6.53
+     ],
+     [
+      9.24,
+      16.15
+     ],
+     [
+      17.96,
+      22.87
+     ],
+     [
+      25.97,
+      34.75
+     ],
+     [
+      57.59,
+      57.59
+     ]
+    ]
+   },
+   {
+    "id": "mortalidade",
+    "pilar": "saude",
+    "peso": 5.0,
+    "favoravel": false,
+    "estado": {
+     "valor": 4.128,
+     "componentes": [
+      1712,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      1.35,
+      2.34
+     ],
+     [
+      3.08,
+      3.58
+     ],
+     [
+      3.82,
+      4.34
+     ],
+     [
+      4.44,
+      5.25
+     ],
+     [
+      5.8,
+      6.97
+     ]
+    ]
+   },
+   {
+    "id": "citopatologico",
+    "pilar": "saude",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 40.846,
+     "componentes": [
+      89809,
+      219872
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      7.837,
+      12.216
+     ],
+     [
+      20.355,
+      26.355
+     ],
+     [
+      29.25,
+      38.295
+     ],
+     [
+      42.328,
+      48.987
+     ],
+     [
+      52.669,
+      56.098
+     ]
+    ]
+   },
+   {
+    "id": "mamografia",
+    "pilar": "saude",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 25.264,
+     "componentes": [
+      16677,
+      66010
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      3.922,
+      8.206
+     ],
+     [
+      9.375,
+      12.327
+     ],
+     [
+      16.728,
+      21.454
+     ],
+     [
+      23.209,
+      26.481
+     ],
+     [
+      33.143,
+      33.143
+     ]
+    ]
+   },
+   {
+    "id": "hpv",
+    "pilar": "saude",
+    "peso": 5.0,
+    "favoravel": true,
+    "estado": {
+     "valor": 53.268,
+     "componentes": [
+      25231,
+      47366
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      32.12,
+      41.19
+     ],
+     [
+      43.51,
+      51.71
+     ],
+     [
+      54.72,
+      59.31
+     ],
+     [
+      60.97,
+      66.23
+     ],
+     [
+      95.42,
+      95.42
+     ]
+    ]
+   },
+   {
+    "id": "gravidez",
+    "pilar": "saude",
+    "peso": 5.0,
+    "favoravel": false,
+    "estado": {
+     "valor": 20.197,
+     "componentes": [
+      2646,
+      13101
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      14.204,
+      17.333
+     ],
+     [
+      18.974,
+      21.739
+     ],
+     [
+      23.708,
+      27.114
+     ],
+     [
+      28.571,
+      30.558
+     ],
+     [
+      37.234,
+      37.234
+     ]
+    ]
+   },
+   {
+    "id": "feminicidio",
+    "pilar": "seguranca",
+    "peso": 6.7,
+    "favoravel": false,
+    "estado": {
+     "valor": 15.192,
+     "componentes": [
+      14,
+      49,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      7.8,
+      14.0
+     ],
+     [
+      14.6,
+      20.2
+     ],
+     [
+      23.9,
+      30.3
+     ],
+     [
+      48.0,
+      49.9
+     ]
+    ]
+   },
+   {
+    "id": "parceiro",
+    "pilar": "seguranca",
+    "peso": 5.64,
+    "favoravel": false,
+    "estado": {
+     "valor": 0.994,
+     "componentes": [
+      412,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      0.12,
+      0.64
+     ],
+     [
+      0.75,
+      1.09
+     ],
+     [
+      1.23,
+      2.04
+     ],
+     [
+      3.06,
+      3.06
+     ],
+     [
+      5.17,
+      5.17
+     ]
+    ]
+   },
+   {
+    "id": "mariaPenha",
+    "pilar": "seguranca",
+    "peso": 4.57,
+    "favoravel": false,
+    "estado": {
+     "valor": 17.136,
+     "componentes": [
+      7106,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      7.551,
+      9.476
+     ],
+     [
+      10.0,
+      12.15
+     ],
+     [
+      14.13,
+      16.454
+     ],
+     [
+      16.888,
+      18.64
+     ],
+     [
+      20.549,
+      22.162
+     ]
+    ]
+   },
+   {
+    "id": "fisica",
+    "pilar": "seguranca",
+    "peso": 4.04,
+    "favoravel": false,
+    "estado": {
+     "valor": 1.633,
+     "componentes": [
+      677,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      0.559,
+      1.086
+     ],
+     [
+      1.151,
+      1.85
+     ],
+     [
+      2.548,
+      2.548
+     ],
+     [
+      3.169,
+      3.641
+     ],
+     [
+      4.716,
+      4.716
+     ]
+    ]
+   },
+   {
+    "id": "sexual",
+    "pilar": "seguranca",
+    "peso": 4.04,
+    "favoravel": false,
+    "estado": {
+     "valor": 0.805,
+     "componentes": [
+      334,
+      414686
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      0.322,
+      0.633
+     ],
+     [
+      0.754,
+      1.019
+     ],
+     [
+      1.29,
+      1.486
+     ],
+     [
+      1.887,
+      1.887
+     ],
+     [
+      3.369,
+      3.369
+     ]
+    ]
+   },
+   {
+    "id": "redeApoio",
+    "pilar": "equidade",
+    "peso": 7.5,
+    "favoravel": true,
+    "estado": null,
+    "formatos": [
+     "n",
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      17.0,
+      20.0
+     ],
+     [
+      25.0,
+      32.0
+     ],
+     [
+      35.0,
+      42.0
+     ],
+     [
+      46.0,
+      54.0
+     ],
+     [
+      90.0,
+      90.0
+     ]
+    ]
+   },
+   {
+    "id": "razaoRacial",
+    "pilar": "equidade",
+    "peso": 3.88,
+    "favoravel": true,
+    "estado": {
+     "valor": 64.158,
+     "componentes": [
+      2836.59,
+      4421.25
+     ]
+    },
+    "formatos": [
+     "moeda",
+     "moeda"
+    ],
+    "classes": [
+     [
+      58.649,
+      70.831
+     ],
+     [
+      72.21,
+      82.397
+     ],
+     [
+      91.347,
+      107.948
+     ],
+     [
+      119.052,
+      129.853
+     ],
+     [
+      153.577,
+      153.577
+     ]
+    ]
+   },
+   {
+    "id": "vereadoras",
+    "pilar": "equidade",
+    "peso": 3.62,
+    "favoravel": true,
+    "estado": {
+     "valor": 21.162,
+     "componentes": [
+      51,
+      241
+     ]
+    },
+    "formatos": [
+     "n",
+     "n"
+    ],
+    "classes": [
+     [
+      9.52,
+      15.38
+     ],
+     [
+      18.18,
+      23.08
+     ],
+     [
+      27.27,
+      30.77
+     ],
+     [
+      36.36,
+      36.36
+     ],
+     [
+      45.45,
+      45.45
+     ]
+    ]
+   },
+   {
+    "id": "ifdm",
+    "pilar": "desenvolvimento",
+    "peso": 10.0,
+    "favoravel": true,
+    "estado": null,
+    "formatos": [
+     "indice",
+     "indice",
+     "indice"
+    ],
+    "classes": [
+     [
+      0.181,
+      0.181
+     ],
+     [
+      0.27,
+      0.331
+     ],
+     [
+      0.355,
+      0.454
+     ],
+     [
+      0.469,
+      0.541
+     ],
+     [
+      0.673,
+      0.673
+     ]
+    ]
+   }
+  ],
+  "municipios": [
+   {
+    "nome": "Rio Branco",
+    "codigo": 1200401,
+    "regional": "Baixo Acre",
+    "posicao": 1,
+    "iqvm": 70.308,
+    "pilares": {
+     "trabalho": 65.73,
+     "saude": 73.575,
+     "seguranca": 71.426,
+     "equidade": 50.836,
+     "desenvolvimento": 100.0
+    },
+    "valores": {
+     "remuneracao": 3324.343,
+     "razaoGenero": 93.071,
+     "coberturaFormal": 47.754,
+     "superior": 44.503,
+     "creche": 22.87,
+     "mortalidade": 4.34,
+     "citopatologico": 47.91,
+     "mamografia": 33.143,
+     "hpv": 56.2,
+     "gravidez": 14.204,
+     "feminicidio": 9.6,
+     "parceiro": 0.82,
+     "mariaPenha": 18.426,
+     "fisica": 1.85,
+     "sexual": 0.633,
+     "redeApoio": 90.0,
+     "razaoRacial": 61.718,
+     "vereadoras": 9.52,
+     "ifdm": 0.673
+    },
+    "escores": {
+     "remuneracao": 83.1,
+     "razaoGenero": 51.9,
+     "coberturaFormal": 100.0,
+     "superior": 53.9,
+     "creche": 39.7,
+     "mortalidade": 46.8,
+     "citopatologico": 83.0,
+     "mamografia": 100.0,
+     "hpv": 38.0,
+     "gravidez": 100.0,
+     "feminicidio": 80.8,
+     "parceiro": 86.1,
+     "mariaPenha": 25.6,
+     "fisica": 68.9,
+     "sexual": 89.8,
+     "redeApoio": 100.0,
+     "razaoRacial": 3.2,
+     "vereadoras": 0.0,
+     "ifdm": 100.0
+    },
+    "feminicidios": 4,
+    "componentes": {
+     "remuneracao": [
+      89830,
+      77314
+     ],
+     "razaoGenero": [
+      3324.34,
+      3571.84
+     ],
+     "coberturaFormal": [
+      89830,
+      188108
+     ],
+     "superior": [
+      39977,
+      89830
+     ],
+     "creche": [
+      4614,
+      20178
+     ],
+     "mortalidade": [
+      816,
+      188108
+     ],
+     "citopatologico": [
+      51979,
+      108493
+     ],
+     "mamografia": [
+      11389,
+      34363
+     ],
+     "hpv": [
+      10062,
+      17904
+     ],
+     "gravidez": [
+      674,
+      4745
+     ],
+     "feminicidio": [
+      4,
+      14,
+      188108
+     ],
+     "parceiro": [
+      155,
+      188108
+     ],
+     "mariaPenha": [
+      3466,
+      188108
+     ],
+     "fisica": [
+      348,
+      188108
+     ],
+     "sexual": [
+      119,
+      188108
+     ],
+     "redeApoio": [
+      48,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      3081.79,
+      4993.39
+     ],
+     "vereadoras": [
+      2,
+      21
+     ],
+     "ifdm": [
+      0.6419,
+      0.584,
+      0.7937
+     ]
+    },
+    "servicos": [
+     "deam",
+     "casa_abrigo",
+     "ceam_niam",
+     "servico_violencia_sex",
+     "unidade_movel",
+     "casa_de_passagem",
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M840 424.4L840.3 425L837.6 425.6L838.9 428.2L836.3 432.4L838.2 433.5L836.3 434.8L834.1 434.6L834.3 436.8L820.8 436.8L820.1 439.5L818.9 440.4L813.8 440.7L808.2 446.3L809.9 448L807.9 450.7L805 449.4L803.9 449.9L801 447.2L798.2 447.5L796.7 448.8L792.9 448.2L787.8 449.8L786.1 448.7L778.8 450.9L776.5 450.7L775.3 452.6L770.8 454.7L769 453.5L769.3 451.4L760.8 449.4L760.5 448.6L765.3 446.4L765.8 442.9L762.5 440.1L757 439.5L757.5 434.1L754.6 433.7L752.4 432L751.7 426.8L752.9 423.9L752.5 422.5L750.2 422.8L749.3 424.3L749.6 426.9L747 428.7L746.5 431.6L744.5 432.9L741.9 432.6L741.5 434.5L738.3 435.7L736.9 434.7L733.1 437.6L729.7 439.4L727 439.1L723.4 442.4L721.7 442.4L720.4 443.9L720.9 445.6L717.6 447.2L716.1 450.2L659.8 450.2L657.4 450.2L657.4 451.9L654.6 452.5L652.8 452.1L651 454L647.6 454.4L644.1 457.4L644.1 459.4L638.5 461.9L633.8 462.2L631.2 464L628.3 460.9L631.2 452.6L635.4 447.3L654.2 436.6L661.2 434.2L672.6 419.8L693.3 405.8L704.6 392L719.2 381.7L722.9 375.3L719.4 362.9L718.4 353.1L722.1 336.7L727.4 330.6L730.9 329.2L731.8 333.7L734.1 333.8L743.6 340.7L744.2 338.8L746.5 338.7L749.5 335.2L751.8 335.6L754.8 334L756.7 334.7L755.6 336.8L755.4 342.1L753.5 343.2L751.6 345.7L753.7 348L753.4 350.5L754.4 351.1L756.1 354.8L751.8 375.8L753.3 373.7L755.3 373.5L757.3 371.1L760 370.2L760.5 368.2L763.6 367L768 367.6L772.7 369L775.4 372.6L777.1 372.9L792.7 391.9L795.1 388.2L797 388.7L800 387.5L802 384.6L806.1 381.8L807.3 382.3L809.5 380.2L813.2 379L816.7 376L817.2 376.9L820.3 377.1L826.9 375.6L831.8 375.4L833.3 377.6L836.6 379.3L837.2 376.8L836 374.3L836.3 370.9L837.5 369.4L837.5 366.3L841.2 364.5L841.4 367.3L848.3 361.4L853.8 368L851.7 370.5L853.2 372L852.8 374.7L856.3 374.4L857.9 376.9L860.5 378.4L864.4 377.4L867.7 378.7L866.7 376.6L868.9 375.4L868.9 372.9L870.7 373.2L870.3 374.8L872.4 376.9L875.6 376.6L877.7 377.9L879.6 381.5L879 384.3L883.8 387.1L882.4 390.1L881.8 394L882.8 395.4L881.2 399.7L880.1 400.7L877.7 400.1L876.7 401.8L874.2 403.4L873.1 405.2L870.4 406.7L866.4 403.8L862.7 405.5L861.5 408.3L858.1 411.2L848.9 412.2L844.1 412.1L841.9 410.4L838.6 409.3L836.7 413.8L838.8 416.1L838 419L840.1 423.1Z",
+    "rotulo": [
+     783.1,
+     419.4
+    ]
+   },
+   {
+    "nome": "Rodrigues Alves",
+    "codigo": 1200427,
+    "regional": "Juruá",
+    "posicao": 2,
+    "iqvm": 59.513,
+    "pilares": {
+     "trabalho": 73.295,
+     "saude": 40.373,
+     "seguranca": 89.251,
+     "equidade": 30.62,
+     "desenvolvimento": 41.9
+    },
+    "valores": {
+     "remuneracao": 2714.822,
+     "razaoGenero": 99.937,
+     "coberturaFormal": 24.99,
+     "superior": 58.982,
+     "creche": 57.59,
+     "mortalidade": 3.08,
+     "citopatologico": 26.355,
+     "mamografia": 7.294,
+     "hpv": 48.93,
+     "gravidez": 24.296,
+     "feminicidio": 14.0,
+     "parceiro": 0.56,
+     "mariaPenha": 7.551,
+     "fisica": 0.559,
+     "sexual": 0.559,
+     "redeApoio": 27.0,
+     "razaoRacial": 79.716,
+     "vereadoras": 36.36,
+     "ifdm": 0.387
+    },
+    "escores": {
+     "remuneracao": 62.0,
+     "razaoGenero": 60.7,
+     "coberturaFormal": 43.8,
+     "superior": 100.0,
+     "creche": 100.0,
+     "mortalidade": 69.2,
+     "citopatologico": 38.4,
+     "mamografia": 11.5,
+     "hpv": 26.6,
+     "gravidez": 56.2,
+     "feminicidio": 71.9,
+     "parceiro": 91.3,
+     "mariaPenha": 100.0,
+     "fisica": 100.0,
+     "sexual": 92.2,
+     "redeApoio": 13.7,
+     "razaoRacial": 22.2,
+     "vereadoras": 74.7,
+     "ifdm": 41.9
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      1787,
+      1583
+     ],
+     "razaoGenero": [
+      2714.82,
+      2716.54
+     ],
+     "coberturaFormal": [
+      1787,
+      7151
+     ],
+     "superior": [
+      1054,
+      1787
+     ],
+     "creche": [
+      656,
+      1139
+     ],
+     "mortalidade": [
+      22,
+      7151
+     ],
+     "citopatologico": [
+      880,
+      3339
+     ],
+     "mamografia": [
+      62,
+      850
+     ],
+     "hpv": [
+      617,
+      1261
+     ],
+     "gravidez": [
+      69,
+      284
+     ],
+     "feminicidio": [
+      0,
+      1,
+      7151
+     ],
+     "parceiro": [
+      4,
+      7151
+     ],
+     "mariaPenha": [
+      54,
+      7151
+     ],
+     "fisica": [
+      4,
+      7151
+     ],
+     "sexual": [
+      4,
+      7151
+     ],
+     "redeApoio": [
+      0,
+      22,
+      5
+     ],
+     "razaoRacial": [
+      2545.86,
+      3193.67
+     ],
+     "vereadoras": [
+      4,
+      11
+     ],
+     "ifdm": [
+      0.4443,
+      0.3644,
+      0.3522
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "cras"
+    ],
+    "d": "M48.6 130.3L49.8 127.6L49.4 125.1L46.3 122.5L42.7 123.2L41 118.2L39.8 116.7L36.4 116.7L35.5 117.9L33.1 115.6L32.5 111.6L29.8 109.1L29.9 108L32.2 107L30.3 103L31.8 102.6L33.7 104.6L38.9 104.6L41.7 100.7L41.2 97.5L41.9 93.2L40.3 90.6L42.9 86.4L62.4 83.3L65.9 85.7L66.9 85.7L70.1 89.1L72.7 90.5L77.1 89.2L78.6 87.8L81.5 87.2L83.7 88L84.9 85.4L86.4 84.9L88.1 82.6L90 82.8L88 85.7L93.2 89.1L92.6 91.6L100.3 93.6L110.7 84.5L129 76.7L131.4 77.6L137.5 78L141.5 79.8L146.2 76L153.5 77.3L162.4 79.3L169.6 84.3L170.8 84.3L181.4 80.2L181.7 77.9L183.2 78.4L182.5 84.6L183.6 87.4L185.3 88.1L185.3 92.2L183.3 92.5L184.4 95.9L183.4 97.7L181.7 97.5L181 99.5L177.6 98.2L176.8 101.1L174.5 100.6L170.5 102.9L172.1 104.1L164.5 106.4L164.2 108.1L158.7 108.9L156.8 110.5L154.4 109.8L152.2 111.2L145.3 113.1L140.9 115L138.5 113.5L136.4 114.2L133.3 113L128.5 113.4L127.8 114.5L124.1 114.8L122.3 113.6L118.8 113.1L119.2 110.5L122.1 106.1L120.6 107L116.9 107.2L116.5 108.1L113.5 108.6L110.9 108L105.6 110.2L102.3 114.2L100.8 113.8L98.1 115.8L94.1 120.6L90.4 121.7L88.1 120.2L82.9 121.1L80.9 123.2L80.2 126.3Z",
+    "rotulo": [
+     61.0,
+     107.8
+    ]
+   },
+   {
+    "nome": "Capixaba",
+    "codigo": 1200179,
+    "regional": "Baixo Acre",
+    "posicao": 3,
+    "iqvm": 58.49,
+    "pilares": {
+     "trabalho": 64.036,
+     "saude": 56.491,
+     "seguranca": 79.042,
+     "equidade": 24.373,
+     "desenvolvimento": 49.411
+    },
+    "valores": {
+     "remuneracao": 3757.368,
+     "razaoGenero": 129.58,
+     "coberturaFormal": 12.798,
+     "superior": 52.05,
+     "creche": 18.14,
+     "mortalidade": 4.44,
+     "citopatologico": 38.295,
+     "mamografia": 19.812,
+     "hpv": 62.78,
+     "gravidez": 20.765,
+     "feminicidio": 20.2,
+     "parceiro": 0.4,
+     "mariaPenha": 14.13,
+     "fisica": 0.606,
+     "sexual": 0.404,
+     "redeApoio": 27.0,
+     "razaoRacial": 119.052,
+     "vereadoras": 11.11,
+     "ifdm": 0.424
+    },
+    "escores": {
+     "remuneracao": 98.1,
+     "razaoGenero": 98.9,
+     "coberturaFormal": 13.7,
+     "superior": 78.0,
+     "creche": 31.5,
+     "mortalidade": 45.0,
+     "citopatologico": 63.1,
+     "mamografia": 54.4,
+     "hpv": 48.4,
+     "gravidez": 71.5,
+     "feminicidio": 59.5,
+     "parceiro": 94.5,
+     "mariaPenha": 55.0,
+     "fisica": 98.9,
+     "sexual": 97.3,
+     "redeApoio": 13.7,
+     "razaoRacial": 63.6,
+     "vereadoras": 4.4,
+     "ifdm": 49.4
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      634,
+      594
+     ],
+     "razaoGenero": [
+      3757.37,
+      2899.65
+     ],
+     "coberturaFormal": [
+      634,
+      4954
+     ],
+     "superior": [
+      330,
+      634
+     ],
+     "creche": [
+      121,
+      667
+     ],
+     "mortalidade": [
+      22,
+      4954
+     ],
+     "citopatologico": [
+      1006,
+      2627
+     ],
+     "mamografia": [
+      190,
+      959
+     ],
+     "hpv": [
+      361,
+      575
+     ],
+     "gravidez": [
+      38,
+      183
+     ],
+     "feminicidio": [
+      1,
+      0,
+      4954
+     ],
+     "parceiro": [
+      2,
+      4954
+     ],
+     "mariaPenha": [
+      70,
+      4954
+     ],
+     "fisica": [
+      3,
+      4954
+     ],
+     "sexual": [
+      2,
+      4954
+     ],
+     "redeApoio": [
+      0,
+      22,
+      5
+     ],
+     "razaoRacial": [
+      3847.18,
+      3231.52
+     ],
+     "vereadoras": [
+      1,
+      9
+     ],
+     "ifdm": [
+      0.3406,
+      0.5071,
+      0.4243
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "cras"
+    ],
+    "d": "M813.1 486.4L811.2 480.1L815.6 478.9L811.6 475.7L811 473L809.6 471.8L809.4 468.4L807.6 462.2L804.8 455.7L807.9 450.7L809.9 448L808.2 446.3L813.8 440.7L818.9 440.4L820.1 439.5L820.8 436.8L834.3 436.8L834.1 434.6L836.3 434.8L838.2 433.5L836.3 432.4L838.9 428.2L837.6 425.6L840.3 425L840 424.4L842.6 426.6L843.5 430.3L845.4 431.7L846.5 434.3L852 437.3L854.7 441.8L854.8 444.4L856 446.4L857.9 446.4L862.6 447.9L861.1 451.2L859.8 452.1L856.6 451.2L856 453.7L852.6 458L856.8 462.7L860.9 463.6L865 463.3L866.5 466.6L869.1 467.5L870.7 466.3L872.2 467.3L868.5 468.9L867.1 470.7L866.4 474.6L863 477L862.2 479.7L859.6 481.7L857.5 480.4L853.6 493.5L850.3 495.3L848.4 494.8L845.9 491.4L841.2 490.2L839.2 488.1L831.9 485.3L830.2 485.9L826.3 485.4L822.8 487.4L818.5 486.6L816.7 488.4Z",
+    "rotulo": [
+     830.4,
+     460.2
+    ]
+   },
+   {
+    "nome": "Cruzeiro do Sul",
+    "codigo": 1200203,
+    "regional": "Juruá",
+    "posicao": 4,
+    "iqvm": 57.413,
+    "pilares": {
+     "trabalho": 46.263,
+     "saude": 47.974,
+     "seguranca": 71.749,
+     "equidade": 59.422,
+     "desenvolvimento": 70.037
+    },
+    "valores": {
+     "remuneracao": 2203.609,
+     "razaoGenero": 98.654,
+     "coberturaFormal": 22.307,
+     "superior": 41.139,
+     "creche": 27.42,
+     "mortalidade": 3.95,
+     "citopatologico": 20.355,
+     "mamografia": 18.52,
+     "hpv": 51.71,
+     "gravidez": 18.974,
+     "feminicidio": 23.9,
+     "parceiro": 0.78,
+     "mariaPenha": 14.726,
+     "fisica": 1.151,
+     "sexual": 0.543,
+     "redeApoio": 90.0,
+     "razaoRacial": 81.469,
+     "vereadoras": 14.29,
+     "ifdm": 0.526
+    },
+    "escores": {
+     "remuneracao": 44.2,
+     "razaoGenero": 59.1,
+     "coberturaFormal": 37.2,
+     "superior": 43.2,
+     "creche": 47.6,
+     "mortalidade": 53.7,
+     "citopatologico": 25.9,
+     "mamografia": 50.0,
+     "hpv": 30.9,
+     "gravidez": 79.3,
+     "feminicidio": 52.1,
+     "parceiro": 86.9,
+     "mariaPenha": 50.9,
+     "fisica": 85.8,
+     "sexual": 92.7,
+     "redeApoio": 100.0,
+     "razaoRacial": 24.0,
+     "vereadoras": 13.3,
+     "ifdm": 70.0
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      10270,
+      8564
+     ],
+     "razaoGenero": [
+      2203.61,
+      2233.67
+     ],
+     "coberturaFormal": [
+      10270,
+      46040
+     ],
+     "superior": [
+      4225,
+      10270
+     ],
+     "creche": [
+      1762,
+      6427
+     ],
+     "mortalidade": [
+      182,
+      46040
+     ],
+     "citopatologico": [
+      4869,
+      23920
+     ],
+     "mamografia": [
+      1201,
+      6485
+     ],
+     "hpv": [
+      2698,
+      5218
+     ],
+     "gravidez": [
+      270,
+      1423
+     ],
+     "feminicidio": [
+      1,
+      10,
+      46040
+     ],
+     "parceiro": [
+      36,
+      46040
+     ],
+     "mariaPenha": [
+      678,
+      46040
+     ],
+     "fisica": [
+      53,
+      46040
+     ],
+     "sexual": [
+      25,
+      46040
+     ],
+     "redeApoio": [
+      40,
+      30,
+      20
+     ],
+     "razaoRacial": [
+      2106.68,
+      2585.87
+     ],
+     "vereadoras": [
+      2,
+      14
+     ],
+     "ifdm": [
+      0.5368,
+      0.5321,
+      0.508
+     ]
+    },
+    "servicos": [
+     "deam",
+     "casa_abrigo",
+     "ceam_niam",
+     "organismo_executivo",
+     "conselho_direitos",
+     "plano_municipal",
+     "creas",
+     "cras"
+    ],
+    "d": "M277.7 70.8L270.2 95.8L258.5 103.2L257.5 105.4L251.9 111.5L249.1 113.5L245.5 114.8L241.1 118.7L239.6 125L236.8 127.1L234.7 130.3L235.3 132L234.1 158L233.6 155.2L231.8 151.1L229 151.2L226.9 153.7L222.5 155.2L219.6 155.2L216.5 157.1L213.6 157L211.5 155.2L207.7 154L205.2 154.7L201.7 154.3L199.7 151.9L196.2 150L194.7 147.7L193.6 148L184.2 147.6L178.8 152.8L174.4 151.4L171.7 151.4L169.9 153.8L167.1 151.2L167.6 149.9L161.7 150.2L162.5 147.8L161.8 144.4L160.2 144.2L161.4 142.5L160.6 138.7L157.5 140.6L156.3 142.2L153.7 142.9L152.3 145.1L148.8 148L145 148.9L145 149.7L141.8 150L141.4 151.7L134.3 152.7L132.8 154.8L132.4 157.3L129.4 161L123.7 162.7L121.7 165.9L120.8 168.6L116.4 170.4L110.4 173.6L107 174.2L102 177.6L101 178.9L89.4 187.5L83.3 185.7L80.9 186.4L79.4 181.9L79.3 179.8L77.2 178.1L75.6 178.8L73.7 177.5L69 176L68.5 174.2L66 174.2L61.6 169.7L62.6 165.4L61.2 162.7L61.7 160.3L61.1 158.3L59.4 157.1L58.4 154.5L56.9 153.8L56 151.1L53.7 150.6L54.9 147.8L54.9 144.7L54.2 141.7L55 139L53.8 135.5L52.1 134L50.9 131.7L48.6 130.3L80.2 126.3L80.9 123.2L82.9 121.1L88.1 120.2L90.4 121.7L94.1 120.6L98.1 115.8L100.8 113.8L102.3 114.2L105.6 110.2L110.9 108L113.5 108.6L116.5 108.1L116.9 107.2L120.6 107L122.1 106.1L119.2 110.5L118.8 113.1L122.3 113.6L124.1 114.8L127.8 114.5L128.5 113.4L133.3 113L136.4 114.2L138.5 113.5L140.9 115L145.3 113.1L152.2 111.2L154.4 109.8L156.8 110.5L158.7 108.9L164.2 108.1L164.5 106.4L172.1 104.1L170.5 102.9L174.5 100.6L176.8 101.1L177.6 98.2L181 99.5L181.7 97.5L183.4 97.7L184.4 95.9L183.3 92.5L185.3 92.2L185.3 88.1L183.6 87.4L182.5 84.6L183.2 78.4L181.7 77.9L181.4 80.2L170.8 84.3L169.6 84.3L162.4 79.3L153.5 77.3L154.2 75.2L156.9 75.9L161 76L163.9 75.4L155.8 68.1L152.8 64.4L152.1 61.9L150.7 61.5L149.5 59.4L149.6 56.6L148 44.8L190.9 60.5Z",
+    "rotulo": [
+     217.2,
+     96.8
+    ]
+   },
+   {
+    "nome": "Brasiléia",
+    "codigo": 1200104,
+    "regional": "Alto Acre",
+    "posicao": 5,
+    "iqvm": 56.499,
+    "pilares": {
+     "trabalho": 38.842,
+     "saude": 63.303,
+     "seguranca": 72.837,
+     "equidade": 36.26,
+     "desenvolvimento": 73.143
+    },
+    "valores": {
+     "remuneracao": 2472.996,
+     "razaoGenero": 110.014,
+     "coberturaFormal": 19.964,
+     "superior": 27.789,
+     "creche": 20.03,
+     "mortalidade": 4.73,
+     "citopatologico": 48.987,
+     "mamografia": 19.816,
+     "hpv": 64.14,
+     "gravidez": 17.333,
+     "feminicidio": 7.8,
+     "parceiro": 1.09,
+     "mariaPenha": 18.544,
+     "fisica": 1.086,
+     "sexual": 0.854,
+     "redeApoio": 52.0,
+     "razaoRacial": 82.397,
+     "vereadoras": 18.18,
+     "ifdm": 0.541
+    },
+    "escores": {
+     "remuneracao": 53.6,
+     "razaoGenero": 73.7,
+     "coberturaFormal": 31.4,
+     "superior": 0.8,
+     "creche": 34.8,
+     "mortalidade": 39.9,
+     "citopatologico": 85.3,
+     "mamografia": 54.4,
+     "hpv": 50.6,
+     "gravidez": 86.4,
+     "feminicidio": 84.4,
+     "parceiro": 80.8,
+     "mariaPenha": 24.8,
+     "fisica": 87.3,
+     "sexual": 82.5,
+     "redeApoio": 47.9,
+     "razaoRacial": 25.0,
+     "vereadoras": 24.1,
+     "ifdm": 73.1
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      2573,
+      2416
+     ],
+     "razaoGenero": [
+      2473.0,
+      2247.9
+     ],
+     "coberturaFormal": [
+      2573,
+      12888
+     ],
+     "superior": [
+      715,
+      2573
+     ],
+     "creche": [
+      371,
+      1852
+     ],
+     "mortalidade": [
+      61,
+      12888
+     ],
+     "citopatologico": [
+      3432,
+      7006
+     ],
+     "mamografia": [
+      410,
+      2069
+     ],
+     "hpv": [
+      946,
+      1475
+     ],
+     "gravidez": [
+      78,
+      450
+     ],
+     "feminicidio": [
+      1,
+      0,
+      12888
+     ],
+     "parceiro": [
+      14,
+      12888
+     ],
+     "mariaPenha": [
+      239,
+      12888
+     ],
+     "fisica": [
+      14,
+      12888
+     ],
+     "sexual": [
+      11,
+      12888
+     ],
+     "redeApoio": [
+      10,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      2431.92,
+      2951.47
+     ],
+     "vereadoras": [
+      2,
+      11
+     ],
+     "ifdm": [
+      0.5168,
+      0.4975,
+      0.6083
+     ]
+    },
+    "servicos": [
+     "ceam_niam",
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M620.1 524.7L624.7 510.9L624.3 497.9L620.1 495.3L620.4 492.3L619.1 493.8L613.4 494.9L612.9 493.8L610 493.5L610 500.3L611.8 506.4L609.7 510.2L606.9 513.9L602.6 517.4L600.7 515.1L597.2 516.1L592 513.9L590.3 513.9L588.8 515.8L587.4 514.8L587.1 512.3L580.4 510.5L579.2 511.1L576.7 508.5L572 504.7L575 499.2L586.6 497.8L589.1 492.1L602.8 481.9L608.3 473.8L608.7 466.7L631.2 464L633.8 462.2L638.5 461.9L644.1 459.4L644.1 457.4L647.6 454.4L651 454L652.8 452.1L654.6 452.5L657.4 451.9L657.4 450.2L659.8 450.2L660.2 452.1L656.3 461.5L654.8 462.8L655.2 466.3L656.2 467.7L659.5 468L663.2 471.1L663.8 473.4L665.6 473.9L666.5 476.8L669.5 478.5L670.4 477.6L674.3 478.2L677.4 478L680.4 476.2L681.9 477.5L686.2 476.6L690.6 476.9L690.2 480.2L687.7 483.3L689 484.8L686.8 490.3L684.6 490.4L684.6 495.3L682.3 498.9L680.8 499.2L680.9 503.3L687.4 504L691.4 503.8L693.9 502.6L694.3 501.5L697.6 501.4L700.1 498.9L706.7 511.8L706.9 516.7L713.9 520.9L720.2 526.1L720.1 530.3L714.7 532.1L716 533.1L714.4 535L713.7 533L712.5 534.3L712.9 536.9L711.8 537.3L710.3 534.7L708.8 535.7L705 534.2L700.9 535.6L698.9 533.6L696.6 535.4L696.7 537L693.6 535.9L693.9 537.7L691.9 535.6L689.6 537.7L687.8 537.2L686.8 535.4L684.7 536.3L683.4 534.7L684.1 533.5L681.2 533.3L679.4 534.5L679.8 535.8L677.5 536L675.8 533.4L674.5 533.9L671.1 531.2L669.4 532.8L668 530.2L663.5 532.1L661.1 530.2L657.5 530.9L657.9 529.6L655.8 529.9L650.3 527.6L648.3 529L646.1 526.5L645.1 528.1L643.1 527.7L643.3 526.4L639.3 527.1L638.8 527.8L630.8 526.4L626 526.5L622.6 525L621.6 526.1Z",
+    "rotulo": [
+     651.5,
+     499.7
+    ]
+   },
+   {
+    "nome": "Plácido de Castro",
+    "codigo": 1200385,
+    "regional": "Baixo Acre",
+    "posicao": 6,
+    "iqvm": 55.638,
+    "pilares": {
+     "trabalho": 40.247,
+     "saude": 59.167,
+     "seguranca": 82.493,
+     "equidade": 30.806,
+     "desenvolvimento": 55.4
+    },
+    "valores": {
+     "remuneracao": 2182.585,
+     "razaoGenero": 96.736,
+     "coberturaFormal": 27.115,
+     "superior": 32.341,
+     "creche": 21.22,
+     "mortalidade": 4.72,
+     "citopatologico": 45.245,
+     "mamografia": 23.413,
+     "hpv": 59.31,
+     "gravidez": 21.429,
+     "feminicidio": 12.4,
+     "parceiro": 0.62,
+     "mariaPenha": 11.179,
+     "fisica": 1.366,
+     "sexual": 0.497,
+     "redeApoio": 42.0,
+     "razaoRacial": 65.102,
+     "vereadoras": 27.27,
+     "ifdm": 0.454
+    },
+    "escores": {
+     "remuneracao": 43.5,
+     "razaoGenero": 56.6,
+     "coberturaFormal": 49.1,
+     "superior": 15.3,
+     "creche": 36.8,
+     "mortalidade": 40.0,
+     "citopatologico": 77.5,
+     "mamografia": 66.7,
+     "hpv": 43.0,
+     "gravidez": 68.6,
+     "feminicidio": 75.2,
+     "parceiro": 90.1,
+     "mariaPenha": 75.2,
+     "fisica": 80.6,
+     "sexual": 94.2,
+     "redeApoio": 34.2,
+     "razaoRacial": 6.8,
+     "vereadoras": 49.4,
+     "ifdm": 55.4
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      2183,
+      2061
+     ],
+     "razaoGenero": [
+      2182.59,
+      2256.22
+     ],
+     "coberturaFormal": [
+      2183,
+      8051
+     ],
+     "superior": [
+      706,
+      2183
+     ],
+     "creche": [
+      219,
+      1032
+     ],
+     "mortalidade": [
+      38,
+      8051
+     ],
+     "citopatologico": [
+      1865,
+      4122
+     ],
+     "mamografia": [
+      332,
+      1418
+     ],
+     "hpv": [
+      618,
+      1042
+     ],
+     "gravidez": [
+      48,
+      224
+     ],
+     "feminicidio": [
+      0,
+      1,
+      8051
+     ],
+     "parceiro": [
+      5,
+      8051
+     ],
+     "mariaPenha": [
+      90,
+      8051
+     ],
+     "fisica": [
+      11,
+      8051
+     ],
+     "sexual": [
+      4,
+      8051
+     ],
+     "redeApoio": [
+      0,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      2007.63,
+      3083.83
+     ],
+     "vereadoras": [
+      3,
+      11
+     ],
+     "ifdm": [
+      0.4216,
+      0.3778,
+      0.5612
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M872.2 467.3L870.7 466.3L869.1 467.5L866.5 466.6L865 463.3L860.9 463.6L856.8 462.7L852.6 458L856 453.7L856.6 451.2L859.8 452.1L861.1 451.2L862.6 447.9L862.7 445.5L864.3 444.4L864.6 441.1L866.2 440.5L866.2 438.9L868 439.4L872.6 437L880.7 433.6L881.1 430.5L883.5 427.9L886.2 423.6L886.7 421.7L889.3 419.2L890.8 414.7L891 410.4L902.1 405.7L908.5 405.8L915.1 401.1L926.8 395.1L932.3 393.1L935.6 411.5L938.9 409.3L938.9 425.1L948.9 425L948.9 428.8L947.1 432.8L946 432.2L942.7 434.9L938.5 437L935.8 436L934.1 437.2L932.2 437.2L930.2 439.4L929.7 442.1L927.2 442.5L925.1 443.9L922.8 441.9L917.1 440.7L913.2 442.7L911.7 441.5L909.4 442.1L906.3 441.1L904.7 443.3L906.4 445L906.1 447.9L907 449.1L904.6 450L903.3 449L897.2 450.1L894 448.4L891.7 451L893 452.4L893.2 455.5L890.6 456.5L890 458.8L886 459.8L884.3 461.6L879.2 463.9L878.3 464.8L875.1 465.3Z",
+    "rotulo": [
+     919.3,
+     421.6
+    ]
+   },
+   {
+    "nome": "Porto Acre",
+    "codigo": 1200807,
+    "regional": "Baixo Acre",
+    "posicao": 7,
+    "iqvm": 55.577,
+    "pilares": {
+     "trabalho": 54.496,
+     "saude": 56.002,
+     "seguranca": 68.621,
+     "equidade": 40.33,
+     "desenvolvimento": 47.483
+    },
+    "valores": {
+     "remuneracao": 2871.088,
+     "razaoGenero": 129.527,
+     "coberturaFormal": 10.524,
+     "superior": 42.18,
+     "creche": 29.74,
+     "mortalidade": 4.74,
+     "citopatologico": 42.328,
+     "mamografia": 21.454,
+     "hpv": 58.44,
+     "gravidez": 21.739,
+     "feminicidio": 49.9,
+     "parceiro": 0.12,
+     "mariaPenha": 9.476,
+     "fisica": 0.873,
+     "sexual": 0.499,
+     "redeApoio": 46.0,
+     "razaoRacial": 129.853,
+     "vereadoras": 11.11,
+     "ifdm": 0.414
+    },
+    "escores": {
+     "remuneracao": 67.4,
+     "razaoGenero": 98.8,
+     "coberturaFormal": 8.1,
+     "superior": 46.6,
+     "creche": 51.6,
+     "mortalidade": 39.7,
+     "citopatologico": 71.5,
+     "mamografia": 60.0,
+     "hpv": 41.6,
+     "gravidez": 67.3,
+     "feminicidio": 0.0,
+     "parceiro": 100.0,
+     "mariaPenha": 86.8,
+     "fisica": 92.5,
+     "sexual": 94.2,
+     "redeApoio": 39.7,
+     "razaoRacial": 75.0,
+     "vereadoras": 4.4,
+     "ifdm": 47.5
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      844,
+      808
+     ],
+     "razaoGenero": [
+      2871.09,
+      2216.59
+     ],
+     "coberturaFormal": [
+      844,
+      8020
+     ],
+     "superior": [
+      356,
+      844
+     ],
+     "creche": [
+      326,
+      1096
+     ],
+     "mortalidade": [
+      38,
+      8020
+     ],
+     "citopatologico": [
+      1724,
+      4073
+     ],
+     "mamografia": [
+      301,
+      1403
+     ],
+     "hpv": [
+      644,
+      1102
+     ],
+     "gravidez": [
+      65,
+      299
+     ],
+     "feminicidio": [
+      1,
+      3,
+      8020
+     ],
+     "parceiro": [
+      1,
+      8020
+     ],
+     "mariaPenha": [
+      76,
+      8020
+     ],
+     "fisica": [
+      7,
+      8020
+     ],
+     "sexual": [
+      4,
+      8020
+     ],
+     "redeApoio": [
+      4,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      3017.62,
+      2323.88
+     ],
+     "vereadoras": [
+      1,
+      9
+     ],
+     "ifdm": [
+      0.3697,
+      0.4623,
+      0.4115
+     ]
+    },
+    "servicos": [
+     "servico_violencia_sex",
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M841.2 364.5L839.3 363L839.9 361.7L836.8 363.1L833.6 361.5L832.9 359.6L831.8 361.6L830.4 358.8L826.2 357.6L825.4 355.4L823.8 354.9L824.1 352.7L825.7 351.7L801.2 336.4L803.6 331.7L809.6 327.3L810.7 325.6L810.9 322.8L809.9 320.6L808.1 319.8L805.8 316.4L805.4 313.6L807.1 309.1L806.6 308.3L809.1 307L810.9 308.5L815.7 308.7L816.6 308.2L879 336.8L905 341.2L903.2 345.6L904.7 347.9L905 350.7L903.4 353.7L904 358.9L900.1 364.8L899.2 367.3L893.9 370.4L892.2 373.2L889.7 374.6L889.3 379.3L889.8 380.9L888 385.9L885.6 385.5L883.8 387.1L879 384.3L879.6 381.5L877.7 377.9L875.6 376.6L872.4 376.9L870.3 374.8L870.7 373.2L868.9 372.9L868.9 375.4L866.7 376.6L867.7 378.7L864.4 377.4L860.5 378.4L857.9 376.9L856.3 374.4L852.8 374.7L853.2 372L851.7 370.5L853.8 368L848.3 361.4L841.4 367.3Z",
+    "rotulo": [
+     842.9,
+     342.1
+    ]
+   },
+   {
+    "nome": "Assis Brasil",
+    "codigo": 1200054,
+    "regional": "Alto Acre",
+    "posicao": 8,
+    "iqvm": 52.015,
+    "pilares": {
+     "trabalho": 44.711,
+     "saude": 70.631,
+     "seguranca": 64.228,
+     "equidade": 35.441,
+     "desenvolvimento": 18.067
+    },
+    "valores": {
+     "remuneracao": 2655.514,
+     "razaoGenero": 91.88,
+     "coberturaFormal": 16.902,
+     "superior": 55.672,
+     "creche": 0.0,
+     "mortalidade": 5.8,
+     "citopatologico": 56.098,
+     "mamografia": 26.481,
+     "hpv": 95.42,
+     "gravidez": 24.537,
+     "feminicidio": 25.2,
+     "parceiro": 1.26,
+     "mariaPenha": 16.145,
+     "fisica": 1.261,
+     "sexual": 1.009,
+     "redeApoio": 50.0,
+     "razaoRacial": 74.454,
+     "vereadoras": 22.22,
+     "ifdm": 0.27
+    },
+    "escores": {
+     "remuneracao": 59.9,
+     "razaoGenero": 50.3,
+     "coberturaFormal": 23.8,
+     "superior": 89.5,
+     "creche": 0.0,
+     "mortalidade": 20.8,
+     "citopatologico": 100.0,
+     "mamografia": 77.2,
+     "hpv": 100.0,
+     "gravidez": 55.1,
+     "feminicidio": 49.5,
+     "parceiro": 77.4,
+     "mariaPenha": 41.2,
+     "fisica": 83.1,
+     "sexual": 77.4,
+     "redeApoio": 45.2,
+     "razaoRacial": 16.6,
+     "vereadoras": 35.3,
+     "ifdm": 18.1
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      670,
+      523
+     ],
+     "razaoGenero": [
+      2655.51,
+      2890.2
+     ],
+     "coberturaFormal": [
+      670,
+      3964
+     ],
+     "superior": [
+      373,
+      670
+     ],
+     "creche": [
+      0,
+      723
+     ],
+     "mortalidade": [
+      23,
+      3964
+     ],
+     "citopatologico": [
+      1058,
+      1886
+     ],
+     "mamografia": [
+      143,
+      540
+     ],
+     "hpv": [
+      583,
+      611
+     ],
+     "gravidez": [
+      53,
+      216
+     ],
+     "feminicidio": [
+      0,
+      1,
+      3964
+     ],
+     "parceiro": [
+      5,
+      3964
+     ],
+     "mariaPenha": [
+      64,
+      3964
+     ],
+     "fisica": [
+      5,
+      3964
+     ],
+     "sexual": [
+      4,
+      3964
+     ],
+     "redeApoio": [
+      0,
+      30,
+      20
+     ],
+     "razaoRacial": [
+      2530.82,
+      3399.18
+     ],
+     "vereadoras": [
+      2,
+      9
+     ],
+     "ifdm": [
+      0.1645,
+      0.2688,
+      0.3755
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "plano_municipal",
+     "creas",
+     "cras"
+    ],
+    "d": "M620.1 524.7L619.3 526.3L616.2 526.1L616 527.8L612.7 527.3L612.8 528.5L610.7 528.1L609.9 526.3L608.6 527L606.9 526L603.9 526.5L604.2 528L598.2 526.5L593.2 527.9L591.6 529L588.2 528.3L580.7 531.5L579.5 529.9L577.8 531.2L574.4 526.4L572.5 526.3L569 524.6L564.6 525.6L563.1 524.4L559.1 525.2L555.4 523.8L553.1 525.3L550.8 523.9L548 524.8L547.8 526.1L544.1 528.4L542.4 528.1L538 531.7L533.2 533L532.5 534L530.9 532.6L527 534.1L527.3 535.3L524.6 536.7L523.1 538.6L520.7 539.3L520 540.6L516.1 540.9L514.5 542.2L513 541.7L506 541.9L500.8 544.2L494.3 543.7L493.8 542.9L491.2 543.1L489.5 541.3L484.2 540L482.4 540.1L482.4 538.4L480.4 534.3L477.6 532.6L475.8 529.8L474.4 529.7L469.9 525.8L457.5 534.7L457.6 494.2L462.1 493.2L463 494L466.6 491.8L468.7 492.3L469.8 495.7L473.7 496.7L473.6 495.7L476.4 496.8L479 493.7L479.6 495.2L484.2 495.4L487.1 496.7L490 496.6L490.2 497.9L492.1 497.6L492.2 495.4L495.5 495.6L495.4 494.1L499.3 495.3L499.6 493.6L501.6 493.8L503.1 492.3L503.4 493.9L507.5 495.1L507.6 493.2L513 491.9L513.5 493.7L514.6 492.1L517.5 492.2L518.3 489.9L519.8 488.9L521.3 489.7L523.5 487.6L525.3 487.4L525.6 485.1L527 486.3L528 485.4L529 486.9L530.9 484.4L532.7 484.2L532.3 482.3L534.3 482.3L535.1 481L538.3 478.8L539.3 479.3L540.7 477.4L542.6 477.5L543.4 475.9L544.5 477.8L546.3 476.2L550.1 475L551.1 472.9L552.8 474.3L554.5 472.1L555.5 474L558.4 474.4L559.9 471.8L564.6 471.6L564.9 467.1L569.2 466.7L568.2 464L569.9 463.3L571 460.7L574.4 460.4L576.5 458.7L578.6 459.8L581.8 458.5L582.5 456.8L584.1 457.6L584.7 453.8L585.8 456L587.5 455.9L591.2 453.8L592 451.7L594.3 449.8L598 448.4L601.5 450.9L604.3 455.2L603.6 458.8L604.8 460.1L605.3 463.9L608.7 466.7L608.3 473.8L602.8 481.9L589.1 492.1L586.6 497.8L575 499.2L572 504.7L576.7 508.5L579.2 511.1L580.4 510.5L587.1 512.3L587.4 514.8L588.8 515.8L590.3 513.9L592 513.9L597.2 516.1L600.7 515.1L602.6 517.4L606.9 513.9L609.7 510.2L611.8 506.4L610 500.3L610 493.5L612.9 493.8L613.4 494.9L619.1 493.8L620.4 492.3L620.1 495.3L624.3 497.9L624.7 510.9Z",
+    "rotulo": [
+     504.1,
+     518.4
+    ]
+   },
+   {
+    "nome": "Epitaciolândia",
+    "codigo": 1200252,
+    "regional": "Alto Acre",
+    "posicao": 9,
+    "iqvm": 51.486,
+    "pilares": {
+     "trabalho": 16.158,
+     "saude": 66.607,
+     "seguranca": 77.433,
+     "equidade": 37.267,
+     "desenvolvimento": 58.465
+    },
+    "valores": {
+     "remuneracao": 930.229,
+     "razaoGenero": 52.767,
+     "coberturaFormal": 20.868,
+     "superior": 30.919,
+     "creche": 20.97,
+     "mortalidade": 5.25,
+     "citopatologico": 54.558,
+     "mamografia": 23.878,
+     "hpv": 63.49,
+     "gravidez": 17.021,
+     "feminicidio": 0.0,
+     "parceiro": 0.64,
+     "mariaPenha": 20.793,
+     "fisica": 1.501,
+     "sexual": 0.322,
+     "redeApoio": 54.0,
+     "razaoRacial": 58.649,
+     "vereadoras": 27.27,
+     "ifdm": 0.469
+    },
+    "escores": {
+     "remuneracao": 0.0,
+     "razaoGenero": 0.0,
+     "coberturaFormal": 33.6,
+     "superior": 10.7,
+     "creche": 36.4,
+     "mortalidade": 30.6,
+     "citopatologico": 96.8,
+     "mamografia": 68.3,
+     "hpv": 49.6,
+     "gravidez": 87.8,
+     "feminicidio": 100.0,
+     "parceiro": 89.7,
+     "mariaPenha": 9.4,
+     "fisica": 77.4,
+     "sexual": 100.0,
+     "redeApoio": 50.7,
+     "razaoRacial": 0.0,
+     "vereadoras": 49.4,
+     "ifdm": 58.5
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      1947,
+      996
+     ],
+     "razaoGenero": [
+      930.23,
+      1762.91
+     ],
+     "coberturaFormal": [
+      1947,
+      9330
+     ],
+     "superior": [
+      602,
+      1947
+     ],
+     "creche": [
+      267,
+      1273
+     ],
+     "mortalidade": [
+      49,
+      9330
+     ],
+     "citopatologico": [
+      2729,
+      5002
+     ],
+     "mamografia": [
+      367,
+      1537
+     ],
+     "hpv": [
+      687,
+      1082
+     ],
+     "gravidez": [
+      48,
+      282
+     ],
+     "feminicidio": [
+      0,
+      0,
+      9330
+     ],
+     "parceiro": [
+      6,
+      9330
+     ],
+     "mariaPenha": [
+      194,
+      9330
+     ],
+     "fisica": [
+      14,
+      9330
+     ],
+     "sexual": [
+      3,
+      9330
+     ],
+     "redeApoio": [
+      12,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      905.75,
+      1544.36
+     ],
+     "vereadoras": [
+      3,
+      11
+     ],
+     "ifdm": [
+      0.5073,
+      0.327,
+      0.5714
+     ]
+    },
+    "servicos": [
+     "ceam_niam",
+     "centro_integrado",
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M700.1 498.9L701.6 496.8L704.1 495.6L702.9 492.6L704.6 490.5L704 489.5L707 488.4L709.7 490L713.9 486L716.8 486.2L718.2 484.2L719.9 484.3L722.3 482.3L725.5 481.8L726.3 483.4L726 487.3L731.2 487.7L738.5 495.8L741.1 496.2L739.4 498.3L741.1 499.7L739.4 502.4L738 501.4L737.1 503.1L739.7 506.4L744.6 508.5L748.4 512.1L751.1 509.4L754.4 510.9L758.1 515L759 519.1L757.7 521.9L756.2 522.8L756 525.5L758.4 528.9L758.8 531.2L757.7 533.2L759.1 534.9L758.9 538.8L760.7 540.3L758.6 542.2L757 540.2L754.5 539.2L753 541.1L747.3 541.7L744.9 543.6L743 546.7L740.1 548.1L739.7 550.1L716.2 554.8L716.8 552.4L715.4 550.4L715.5 548.9L712.7 548.1L710.5 546.1L709.4 541.8L711.3 540L711.8 537.3L712.9 536.9L712.5 534.3L713.7 533L714.4 535L716 533.1L714.7 532.1L720.1 530.3L720.2 526.1L713.9 520.9L706.9 516.7L706.7 511.8Z",
+    "rotulo": [
+     738.0,
+     526.6
+    ]
+   },
+   {
+    "nome": "Xapuri",
+    "codigo": 1200708,
+    "regional": "Alto Acre",
+    "posicao": 10,
+    "iqvm": 51.188,
+    "pilares": {
+     "trabalho": 62.012,
+     "saude": 54.484,
+     "seguranca": 58.963,
+     "equidade": 21.348,
+     "desenvolvimento": 41.21
+    },
+    "valores": {
+     "remuneracao": 3345.067,
+     "razaoGenero": 127.691,
+     "coberturaFormal": 13.133,
+     "superior": 55.172,
+     "creche": 15.76,
+     "mortalidade": 3.96,
+     "citopatologico": 34.436,
+     "mamografia": 18.227,
+     "hpv": 57.62,
+     "gravidez": 20.076,
+     "feminicidio": 11.3,
+     "parceiro": 2.04,
+     "mariaPenha": 17.208,
+     "fisica": 3.283,
+     "sexual": 1.019,
+     "redeApoio": 27.0,
+     "razaoRacial": 107.948,
+     "vereadoras": 11.11,
+     "ifdm": 0.384
+    },
+    "escores": {
+     "remuneracao": 83.8,
+     "razaoGenero": 96.4,
+     "coberturaFormal": 14.5,
+     "superior": 87.9,
+     "creche": 27.4,
+     "mortalidade": 53.6,
+     "citopatologico": 55.1,
+     "mamografia": 49.0,
+     "hpv": 40.3,
+     "gravidez": 74.5,
+     "feminicidio": 77.4,
+     "parceiro": 62.0,
+     "mariaPenha": 33.9,
+     "fisica": 34.5,
+     "sexual": 77.1,
+     "redeApoio": 13.7,
+     "razaoRacial": 51.9,
+     "vereadoras": 4.4,
+     "ifdm": 41.2
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      1160,
+      1124
+     ],
+     "razaoGenero": [
+      3345.07,
+      2619.66
+     ],
+     "coberturaFormal": [
+      1160,
+      8833
+     ],
+     "superior": [
+      640,
+      1160
+     ],
+     "creche": [
+      197,
+      1250
+     ],
+     "mortalidade": [
+      35,
+      8833
+     ],
+     "citopatologico": [
+      1562,
+      4536
+     ],
+     "mamografia": [
+      255,
+      1399
+     ],
+     "hpv": [
+      590,
+      1024
+     ],
+     "gravidez": [
+      53,
+      264
+     ],
+     "feminicidio": [
+      0,
+      1,
+      8833
+     ],
+     "parceiro": [
+      18,
+      8833
+     ],
+     "mariaPenha": [
+      152,
+      8833
+     ],
+     "fisica": [
+      29,
+      8833
+     ],
+     "sexual": [
+      9,
+      8833
+     ],
+     "redeApoio": [
+      0,
+      22,
+      5
+     ],
+     "razaoRacial": [
+      3373.19,
+      3124.84
+     ],
+     "vereadoras": [
+      1,
+      9
+     ],
+     "ifdm": [
+      0.3405,
+      0.364,
+      0.4462
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "cras"
+    ],
+    "d": "M700.1 498.9L697.6 501.4L694.3 501.5L693.9 502.6L691.4 503.8L687.4 504L680.9 503.3L680.8 499.2L682.3 498.9L684.6 495.3L684.6 490.4L686.8 490.3L689 484.8L687.7 483.3L690.2 480.2L690.6 476.9L686.2 476.6L681.9 477.5L680.4 476.2L677.4 478L674.3 478.2L670.4 477.6L669.5 478.5L666.5 476.8L665.6 473.9L663.8 473.4L663.2 471.1L659.5 468L656.2 467.7L655.2 466.3L654.8 462.8L656.3 461.5L660.2 452.1L659.8 450.2L716.1 450.2L717.6 447.2L720.9 445.6L720.4 443.9L721.7 442.4L723.4 442.4L727 439.1L729.7 439.4L733.1 437.6L736.9 434.7L738.3 435.7L741.5 434.5L741.9 432.6L744.5 432.9L746.5 431.6L747 428.7L749.6 426.9L749.3 424.3L750.2 422.8L752.5 422.5L752.9 423.9L751.7 426.8L752.4 432L754.6 433.7L757.5 434.1L757 439.5L762.5 440.1L765.8 442.9L765.3 446.4L760.5 448.6L760.8 449.4L769.3 451.4L769 453.5L770.8 454.7L775.3 452.6L776.5 450.7L778.8 450.9L786.1 448.7L787.8 449.8L792.9 448.2L796.7 448.8L798.2 447.5L801 447.2L803.9 449.9L805 449.4L807.9 450.7L804.8 455.7L807.6 462.2L809.4 468.4L809.6 471.8L811 473L811.6 475.7L815.6 478.9L811.2 480.1L813.1 486.4L810.2 486.9L809.2 488.6L806 489.4L804.5 491.4L802.9 491.5L798.8 497.2L800.2 500.4L798.9 502.4L799.4 503.6L793.3 510L789.9 512.8L789.1 514.6L786.8 515.3L785.5 518.2L785.3 521.3L783 522.6L782.2 526.6L780.9 528.9L776.6 532L775.6 533.3L771.9 533.6L768.5 536.5L767.1 535.4L764.5 535.6L761.2 537.2L760.7 540.3L758.9 538.8L759.1 534.9L757.7 533.2L758.8 531.2L758.4 528.9L756 525.5L756.2 522.8L757.7 521.9L759 519.1L758.1 515L754.4 510.9L751.1 509.4L748.4 512.1L744.6 508.5L739.7 506.4L737.1 503.1L738 501.4L739.4 502.4L741.1 499.7L739.4 498.3L741.1 496.2L738.5 495.8L731.2 487.7L726 487.3L726.3 483.4L725.5 481.8L722.3 482.3L719.9 484.3L718.2 484.2L716.8 486.2L713.9 486L709.7 490L707 488.4L704 489.5L704.6 490.5L702.9 492.6L704.1 495.6L701.6 496.8Z",
+    "rotulo": [
+     770.9,
+     485.3
+    ]
+   },
+   {
+    "nome": "Marechal Thaumaturgo",
+    "codigo": 1200351,
+    "regional": "Juruá",
+    "posicao": 11,
+    "iqvm": 50.027,
+    "pilares": {
+     "trabalho": 44.305,
+     "saude": 39.359,
+     "seguranca": 81.789,
+     "equidade": 44.009,
+     "desenvolvimento": 20.625
+    },
+    "valores": {
+     "remuneracao": 1962.562,
+     "razaoGenero": 121.315,
+     "coberturaFormal": 13.911,
+     "superior": 44.828,
+     "creche": 14.98,
+     "mortalidade": 2.34,
+     "citopatologico": 33.98,
+     "mamografia": 5.337,
+     "hpv": 39.37,
+     "gravidez": 27.114,
+     "feminicidio": 12.3,
+     "parceiro": 0.86,
+     "mariaPenha": 8.487,
+     "fisica": 0.984,
+     "sexual": 1.353,
+     "redeApoio": 35.0,
+     "razaoRacial": 153.577,
+     "vereadoras": 18.18,
+     "ifdm": 0.282
+    },
+    "escores": {
+     "remuneracao": 35.8,
+     "razaoGenero": 88.2,
+     "coberturaFormal": 16.5,
+     "superior": 55.0,
+     "creche": 26.0,
+     "mortalidade": 82.4,
+     "citopatologico": 54.2,
+     "mamografia": 4.8,
+     "hpv": 11.5,
+     "gravidez": 43.9,
+     "feminicidio": 75.4,
+     "parceiro": 85.3,
+     "mariaPenha": 93.6,
+     "fisica": 89.8,
+     "sexual": 66.1,
+     "redeApoio": 24.7,
+     "razaoRacial": 100.0,
+     "vereadoras": 24.1,
+     "ifdm": 20.6
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      1131,
+      681
+     ],
+     "razaoGenero": [
+      1962.56,
+      1617.74
+     ],
+     "coberturaFormal": [
+      1131,
+      8130
+     ],
+     "superior": [
+      507,
+      1131
+     ],
+     "creche": [
+      242,
+      1616
+     ],
+     "mortalidade": [
+      19,
+      8130
+     ],
+     "citopatologico": [
+      1121,
+      3299
+     ],
+     "mamografia": [
+      38,
+      712
+     ],
+     "hpv": [
+      609,
+      1547
+     ],
+     "gravidez": [
+      93,
+      343
+     ],
+     "feminicidio": [
+      0,
+      1,
+      8130
+     ],
+     "parceiro": [
+      7,
+      8130
+     ],
+     "mariaPenha": [
+      69,
+      8130
+     ],
+     "fisica": [
+      8,
+      8130
+     ],
+     "sexual": [
+      11,
+      8130
+     ],
+     "redeApoio": [
+      0,
+      30,
+      5
+     ],
+     "razaoRacial": [
+      2086.8,
+      1358.8
+     ],
+     "vereadoras": [
+      2,
+      11
+     ],
+     "ifdm": [
+      0.1621,
+      0.3669,
+      0.3176
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "plano_municipal",
+     "cras"
+    ],
+    "d": "M117.1 228.2L119.2 226.3L122.1 225.5L126.1 227.2L132.7 225.7L135.8 226.1L140.6 224.6L145.2 226.7L151.2 224.8L154.2 224.6L154.5 222.7L157.7 222.8L160.1 221.7L165.1 222.1L168.3 220.6L169.9 219L170.9 214.7L172.6 216.9L175.5 217.4L176.8 219.2L179.7 221L180.5 226.4L184.6 228.7L188.3 228.6L193.4 227.3L197.9 228.4L202.9 229L205.7 227.2L209.8 226L210.6 227.1L213.5 225.4L219.1 227.6L219.5 229.2L221.6 229.6L229.1 226.9L235.4 221.7L241.2 218.5L250.7 220.1L253.3 236.1L259.7 241.5L264.3 246L263 250.6L265.4 252.1L266.4 255.7L266.3 260L264.5 263.6L266 269.2L263.2 279.3L260.9 281.1L261.1 283.8L264.3 286.9L264.1 289L262.8 289.2L257 300L256.6 302L253.9 303.5L248.4 313.9L245.4 313.1L240.1 316.8L236.4 320.8L234.6 324.8L232.7 324.8L233.2 326.7L230.4 327.5L229 329.6L224.1 329.6L220.9 328.1L217.9 327.5L214.8 325.3L213.3 325.8L205.1 326.7L203.3 325.6L199.9 327.3L198.5 325.3L194.1 323.4L192.3 323.6L185.8 320.9L183.2 320.6L180.2 321.3L177.5 319.2L175.8 320L175.2 318.6L173.5 318.8L172.5 316.3L105.7 316.3L108.2 313.7L109.2 309.2L113.2 307.9L115.6 303.9L117.1 302.7L120.8 301.5L119.4 298.5L121.6 296.3L122.7 293.3L126.9 290.7L128.4 292.3L131.5 290.8L135.1 285.9L133 285.5L132.3 284L133.3 282.8L139.3 279.9L140.9 277.4L142.1 273.7L141.9 269.9L142.6 269.2L141.5 263.2L140.3 261.2L142.7 259.3L142 257.5L139.1 256.8L138 255.3L135.2 248.7L133.3 247.7L128.6 248L126.9 246.9L124 240.6L123.9 238.1L121.7 237.3L119.3 234.3L119.3 231.1Z",
+    "rotulo": [
+     210.2,
+     277.0
+    ]
+   },
+   {
+    "nome": "Acrelândia",
+    "codigo": 1200013,
+    "regional": "Baixo Acre",
+    "posicao": 12,
+    "iqvm": 48.873,
+    "pilares": {
+     "trabalho": 40.467,
+     "saude": 70.333,
+     "seguranca": 51.768,
+     "equidade": 8.426,
+     "desenvolvimento": 69.671
+    },
+    "valores": {
+     "remuneracao": 2842.788,
+     "razaoGenero": 107.972,
+     "coberturaFormal": 11.315,
+     "superior": 33.462,
+     "creche": 20.73,
+     "mortalidade": 2.18,
+     "citopatologico": 33.106,
+     "mamografia": 23.209,
+     "hpv": 66.23,
+     "gravidez": 15.544,
+     "feminicidio": 14.6,
+     "parceiro": 3.06,
+     "mariaPenha": 18.64,
+     "fisica": 3.641,
+     "sexual": 0.582,
+     "redeApoio": 27.0,
+     "razaoRacial": 60.515,
+     "vereadoras": 11.11,
+     "ifdm": 0.524
+    },
+    "escores": {
+     "remuneracao": 66.4,
+     "razaoGenero": 71.1,
+     "coberturaFormal": 10.1,
+     "superior": 18.8,
+     "creche": 36.0,
+     "mortalidade": 85.2,
+     "citopatologico": 52.4,
+     "mamografia": 66.0,
+     "hpv": 53.9,
+     "gravidez": 94.2,
+     "feminicidio": 70.7,
+     "parceiro": 41.8,
+     "mariaPenha": 24.1,
+     "fisica": 25.9,
+     "sexual": 91.4,
+     "redeApoio": 13.7,
+     "razaoRacial": 2.0,
+     "vereadoras": 4.4,
+     "ifdm": 69.7
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      777,
+      740
+     ],
+     "razaoGenero": [
+      2842.79,
+      2632.89
+     ],
+     "coberturaFormal": [
+      777,
+      6867
+     ],
+     "superior": [
+      260,
+      777
+     ],
+     "creche": [
+      210,
+      1013
+     ],
+     "mortalidade": [
+      15,
+      6867
+     ],
+     "citopatologico": [
+      1167,
+      3525
+     ],
+     "mamografia": [
+      256,
+      1103
+     ],
+     "hpv": [
+      455,
+      687
+     ],
+     "gravidez": [
+      30,
+      193
+     ],
+     "feminicidio": [
+      0,
+      1,
+      6867
+     ],
+     "parceiro": [
+      21,
+      6867
+     ],
+     "mariaPenha": [
+      128,
+      6867
+     ],
+     "fisica": [
+      25,
+      6867
+     ],
+     "sexual": [
+      4,
+      6867
+     ],
+     "redeApoio": [
+      0,
+      22,
+      5
+     ],
+     "razaoRacial": [
+      2449.45,
+      4047.68
+     ],
+     "vereadoras": [
+      1,
+      9
+     ],
+     "ifdm": [
+      0.5172,
+      0.5217,
+      0.5326
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "cras"
+    ],
+    "d": "M932.3 393.1L937 391.3L935.3 387.5L924.1 357.3L923 356.6L923.7 354.9L926.1 353.9L929.4 354.3L930.9 352.6L999.9 383.2L998.9 384.9L1000 387.7L998.5 390.3L995.9 388.4L994.8 388.7L993.3 392.7L986.1 394.5L984.3 396.8L981.7 397L979.3 399.6L977.7 400.2L975.3 404.1L972 405.4L970.4 409.1L966.8 408.3L966.7 410.3L963 412.5L963.3 414.1L960.2 415.2L961.4 417.4L959.5 416.9L957.1 418.6L955.8 422.9L950.1 425.3L950.3 427.1L948.9 428.8L948.9 425L938.9 425.1L938.9 409.3L935.6 411.5Z",
+    "rotulo": [
+     958.3,
+     388.4
+    ]
+   },
+   {
+    "nome": "Senador Guiomard",
+    "codigo": 1200450,
+    "regional": "Baixo Acre",
+    "posicao": 13,
+    "iqvm": 48.476,
+    "pilares": {
+     "trabalho": 40.828,
+     "saude": 63.9,
+     "seguranca": 36.459,
+     "equidade": 44.26,
+     "desenvolvimento": 65.408
+    },
+    "valores": {
+     "remuneracao": 2160.183,
+     "razaoGenero": 101.157,
+     "coberturaFormal": 18.734,
+     "superior": 35.008,
+     "creche": 27.09,
+     "mortalidade": 4.71,
+     "citopatologico": 52.669,
+     "mamografia": 24.74,
+     "hpv": 60.97,
+     "gravidez": 21.212,
+     "feminicidio": 48.0,
+     "parceiro": 1.44,
+     "mariaPenha": 20.549,
+     "fisica": 3.169,
+     "sexual": 1.344,
+     "redeApoio": 32.0,
+     "razaoRacial": 94.795,
+     "vereadoras": 45.45,
+     "ifdm": 0.503
+    },
+    "escores": {
+     "remuneracao": 42.7,
+     "razaoGenero": 62.3,
+     "coberturaFormal": 28.4,
+     "superior": 23.7,
+     "creche": 47.0,
+     "mortalidade": 40.2,
+     "citopatologico": 92.9,
+     "mamografia": 71.2,
+     "hpv": 45.6,
+     "gravidez": 69.6,
+     "feminicidio": 3.8,
+     "parceiro": 73.9,
+     "mariaPenha": 11.0,
+     "fisica": 37.2,
+     "sexual": 66.4,
+     "redeApoio": 20.5,
+     "razaoRacial": 38.1,
+     "vereadoras": 100.0,
+     "ifdm": 65.4
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      1951,
+      1661
+     ],
+     "razaoGenero": [
+      2160.18,
+      2135.47
+     ],
+     "coberturaFormal": [
+      1951,
+      10414
+     ],
+     "superior": [
+      683,
+      1951
+     ],
+     "creche": [
+      344,
+      1270
+     ],
+     "mortalidade": [
+      49,
+      10414
+     ],
+     "citopatologico": [
+      2930,
+      5563
+     ],
+     "mamografia": [
+      475,
+      1920
+     ],
+     "hpv": [
+      789,
+      1294
+     ],
+     "gravidez": [
+      63,
+      297
+     ],
+     "feminicidio": [
+      1,
+      4,
+      10414
+     ],
+     "parceiro": [
+      15,
+      10414
+     ],
+     "mariaPenha": [
+      214,
+      10414
+     ],
+     "fisica": [
+      33,
+      10414
+     ],
+     "sexual": [
+      14,
+      10414
+     ],
+     "redeApoio": [
+      0,
+      12,
+      20
+     ],
+     "razaoRacial": [
+      1986.98,
+      2096.08
+     ],
+     "vereadoras": [
+      5,
+      11
+     ],
+     "ifdm": [
+      0.5227,
+      0.3907,
+      0.5951
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "creas",
+     "cras"
+    ],
+    "d": "M883.8 387.1L885.6 385.5L888 385.9L889.8 380.9L889.3 379.3L889.7 374.6L892.2 373.2L893.9 370.4L899.2 367.3L900.1 364.8L904 358.9L903.4 353.7L905 350.7L904.7 347.9L903.2 345.6L905 341.2L930.9 352.6L929.4 354.3L926.1 353.9L923.7 354.9L923 356.6L924.1 357.3L935.3 387.5L937 391.3L932.3 393.1L926.8 395.1L915.1 401.1L908.5 405.8L902.1 405.7L891 410.4L890.8 414.7L889.3 419.2L886.7 421.7L886.2 423.6L883.5 427.9L881.1 430.5L880.7 433.6L872.6 437L868 439.4L866.2 438.9L866.2 440.5L864.6 441.1L864.3 444.4L862.7 445.5L862.6 447.9L857.9 446.4L856 446.4L854.8 444.4L854.7 441.8L852 437.3L846.5 434.3L845.4 431.7L843.5 430.3L842.6 426.6L840 424.4L840.1 423.1L838 419L838.8 416.1L836.7 413.8L838.6 409.3L841.9 410.4L844.1 412.1L848.9 412.2L858.1 411.2L861.5 408.3L862.7 405.5L866.4 403.8L870.4 406.7L873.1 405.2L874.2 403.4L876.7 401.8L877.7 400.1L880.1 400.7L881.2 399.7L882.8 395.4L881.8 394L882.4 390.1Z",
+    "rotulo": [
+     912.5,
+     380.9
+    ]
+   },
+   {
+    "nome": "Bujari",
+    "codigo": 1200138,
+    "regional": "Baixo Acre",
+    "posicao": 14,
+    "iqvm": 46.075,
+    "pilares": {
+     "trabalho": 36.26,
+     "saude": 53.511,
+     "seguranca": 61.857,
+     "equidade": 22.919,
+     "desenvolvimento": 47.3
+    },
+    "valores": {
+     "remuneracao": 2150.427,
+     "razaoGenero": 101.795,
+     "coberturaFormal": 23.944,
+     "superior": 27.542,
+     "creche": 19.93,
+     "mortalidade": 3.22,
+     "citopatologico": 31.969,
+     "mamografia": 16.728,
+     "hpv": 54.72,
+     "gravidez": 20.814,
+     "feminicidio": 16.1,
+     "parceiro": 0.81,
+     "mariaPenha": 21.767,
+     "fisica": 1.451,
+     "sexual": 1.29,
+     "redeApoio": 25.0,
+     "razaoRacial": 91.347,
+     "vereadoras": 22.22,
+     "ifdm": 0.414
+    },
+    "escores": {
+     "remuneracao": 42.4,
+     "razaoGenero": 63.1,
+     "coberturaFormal": 41.2,
+     "superior": 0.0,
+     "creche": 34.6,
+     "mortalidade": 66.7,
+     "citopatologico": 50.0,
+     "mamografia": 43.8,
+     "hpv": 35.7,
+     "gravidez": 71.3,
+     "feminicidio": 67.7,
+     "parceiro": 86.3,
+     "mariaPenha": 2.7,
+     "fisica": 78.5,
+     "sexual": 68.2,
+     "redeApoio": 11.0,
+     "razaoRacial": 34.4,
+     "vereadoras": 35.3,
+     "ifdm": 47.3
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      1485,
+      1363
+     ],
+     "razaoGenero": [
+      2150.43,
+      2112.51
+     ],
+     "coberturaFormal": [
+      1485,
+      6202
+     ],
+     "superior": [
+      409,
+      1485
+     ],
+     "creche": [
+      179,
+      898
+     ],
+     "mortalidade": [
+      20,
+      6202
+     ],
+     "citopatologico": [
+      1047,
+      3275
+     ],
+     "mamografia": [
+      183,
+      1094
+     ],
+     "hpv": [
+      429,
+      784
+     ],
+     "gravidez": [
+      46,
+      221
+     ],
+     "feminicidio": [
+      1,
+      0,
+      6202
+     ],
+     "parceiro": [
+      5,
+      6202
+     ],
+     "mariaPenha": [
+      135,
+      6202
+     ],
+     "fisica": [
+      9,
+      6202
+     ],
+     "sexual": [
+      8,
+      6202
+     ],
+     "redeApoio": [
+      0,
+      20,
+      5
+     ],
+     "razaoRacial": [
+      2028.61,
+      2220.78
+     ],
+     "vereadoras": [
+      2,
+      9
+     ],
+     "ifdm": [
+      0.3507,
+      0.3269,
+      0.5632
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "plano_municipal",
+     "cras"
+    ],
+    "d": "M841.2 364.5L837.5 366.3L837.5 369.4L836.3 370.9L836 374.3L837.2 376.8L836.6 379.3L833.3 377.6L831.8 375.4L826.9 375.6L820.3 377.1L817.2 376.9L816.7 376L813.2 379L809.5 380.2L807.3 382.3L806.1 381.8L802 384.6L800 387.5L797 388.7L795.1 388.2L792.7 391.9L777.1 372.9L775.4 372.6L772.7 369L768 367.6L763.6 367L760.5 368.2L760 370.2L757.3 371.1L755.3 373.5L753.3 373.7L751.8 375.8L756.1 354.8L754.4 351.1L753.4 350.5L753.7 348L751.6 345.7L753.5 343.2L755.4 342.1L755.6 336.8L756.7 334.7L757.6 331.5L759.7 328.6L762.9 328.4L765.2 327.2L768.5 322.3L768.6 320.5L759 304.2L763.7 300.9L767.9 299.6L770.5 300.3L774.8 298.6L777.2 296.2L780 295.9L783.6 293.1L816.6 308.2L815.7 308.7L810.9 308.5L809.1 307L806.6 308.3L807.1 309.1L805.4 313.6L805.8 316.4L808.1 319.8L809.9 320.6L810.9 322.8L810.7 325.6L809.6 327.3L803.6 331.7L801.2 336.4L825.7 351.7L824.1 352.7L823.8 354.9L825.4 355.4L826.2 357.6L830.4 358.8L831.8 361.6L832.9 359.6L833.6 361.5L836.8 363.1L839.9 361.7L839.3 363Z",
+    "rotulo": [
+     779.7,
+     346.2
+    ]
+   },
+   {
+    "nome": "Manoel Urbano",
+    "codigo": 1200344,
+    "regional": "Purus",
+    "posicao": 15,
+    "iqvm": 45.749,
+    "pilares": {
+     "trabalho": 60.485,
+     "saude": 39.033,
+     "seguranca": 65.2,
+     "equidade": 13.468,
+     "desenvolvimento": 25.497
+    },
+    "valores": {
+     "remuneracao": 3810.853,
+     "razaoGenero": 119.221,
+     "coberturaFormal": 7.241,
+     "superior": 55.474,
+     "creche": 16.15,
+     "mortalidade": 4.23,
+     "citopatologico": 35.633,
+     "mamografia": 12.327,
+     "hpv": 46.32,
+     "gravidez": 28.571,
+     "feminicidio": 17.6,
+     "parceiro": 1.23,
+     "mariaPenha": 16.032,
+     "fisica": 1.586,
+     "sexual": 1.409,
+     "redeApoio": 20.0,
+     "razaoRacial": 69.226,
+     "vereadoras": 22.22,
+     "ifdm": 0.306
+    },
+    "escores": {
+     "remuneracao": 100.0,
+     "razaoGenero": 85.5,
+     "coberturaFormal": 0.0,
+     "superior": 88.8,
+     "creche": 28.0,
+     "mortalidade": 48.8,
+     "citopatologico": 57.6,
+     "mamografia": 28.8,
+     "hpv": 22.4,
+     "gravidez": 37.6,
+     "feminicidio": 64.7,
+     "parceiro": 78.0,
+     "mariaPenha": 42.0,
+     "fisica": 75.3,
+     "sexual": 64.3,
+     "redeApoio": 4.1,
+     "razaoRacial": 11.1,
+     "vereadoras": 35.3,
+     "ifdm": 25.5
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      411,
+      382
+     ],
+     "razaoGenero": [
+      3810.85,
+      3196.47
+     ],
+     "coberturaFormal": [
+      411,
+      5676
+     ],
+     "superior": [
+      228,
+      411
+     ],
+     "creche": [
+      167,
+      1034
+     ],
+     "mortalidade": [
+      24,
+      5676
+     ],
+     "citopatologico": [
+      945,
+      2652
+     ],
+     "mamografia": [
+      80,
+      649
+     ],
+     "hpv": [
+      315,
+      680
+     ],
+     "gravidez": [
+      74,
+      259
+     ],
+     "feminicidio": [
+      0,
+      1,
+      5676
+     ],
+     "parceiro": [
+      7,
+      5676
+     ],
+     "mariaPenha": [
+      91,
+      5676
+     ],
+     "fisica": [
+      9,
+      5676
+     ],
+     "sexual": [
+      8,
+      5676
+     ],
+     "redeApoio": [
+      0,
+      0,
+      20
+     ],
+     "razaoRacial": [
+      3628.23,
+      5241.11
+     ],
+     "vereadoras": [
+      2,
+      9
+     ],
+     "ifdm": [
+      0.3348,
+      0.1889,
+      0.3949
+     ]
+    },
+    "servicos": [
+     "creas",
+     "cras"
+    ],
+    "d": "M688.3 234.1L686.8 236.3L683.4 238L681.5 237.9L680.3 239.8L677.5 242L676.1 241.8L674.6 244L668.1 245.3L666.7 246.5L666.2 250.1L662.6 253.6L653.7 251.7L650.4 253.6L647.3 259.1L645.9 265.2L642.9 266L630.2 266.1L625.1 272.5L619 275.9L615.4 279.7L601.8 284.4L597.8 284.3L594.5 288.4L587 292.2L583.9 291.3L573.1 306.3L571.1 305.1L569.4 305.7L571.2 312L566.6 318.1L562.6 318L560.8 320.1L559.8 323.9L559.6 331.4L558.4 334.3L551.2 343.7L551.7 346.2L549.2 352.5L545.6 356.9L544.9 359.4L545 367.3L539 374.1L536.6 378.7L537.5 382.4L535.9 387.8L536.7 390.6L536.1 395.8L526.7 417.9L526.2 418.1L523.4 423.9L521.2 425.4L519.8 428.7L516.5 432.5L513.1 434.9L511 437.4L512.2 440.1L509.3 444.3L507.2 451.5L507.1 455.7L457.6 455.7L457.5 428.6L457.6 408.1L463 401L464.7 399.8L466.5 400.3L469.7 398.3L471.5 394.9L473.7 392.3L477.6 391.7L481.3 388.8L483.8 383.5L487.3 381.8L487.8 380L489.8 378.8L490.8 376.7L493.1 374.7L493.6 373L497.1 370.4L497 367.1L497.8 364L501.2 362.6L501.6 360.4L504.6 357.6L506.7 353.9L511.4 350.6L512.6 347.1L516.6 344.8L516 342.7L517.8 340.4L519.7 340.2L520.1 338L521.8 336.2L522.7 337.1L523.4 334.8L525 333.9L526.6 334.9L527.1 333.4L531.4 334.2L533.2 332L536.5 332.4L537.1 329.1L520.8 324.6L514.1 319.9L505 317.4L497 314.1L501.6 309.8L501.1 306.4L504.8 306.6L505.5 303.8L508 303.3L509.6 301L512.5 299.7L513.1 298.3L516.3 297L520.5 296.4L522 298.8L524.3 298.6L525.8 299.6L527.8 298.2L530.6 298.4L533.2 299.6L537 299L538.9 297.4L540.2 294.7L543.5 295.8L547.5 291.9L550 293.5L553.6 293.1L554.4 289.5L557.8 290.5L558.1 288.1L560.2 287.1L561.7 287.6L564.7 281.3L562.5 281.1L563.4 279.4L564.3 281L566.7 280L568.6 278.1L570.1 274.9L567.9 273.4L567.8 271.2L566.5 270.4L566.2 266.9L565 263.5L563.2 261.7L560.2 253.8L563.6 252L565.4 248.8L569.7 237.7L572.6 233.5L574 230.1L579.1 227.2L588.1 215.9L592.3 215.9L595.2 213.2L597.4 212.8L600 210.7L600.6 206.4L602.9 202.6L602.5 200.8L608.2 190.4L608.2 186.6L610 183.3L612.5 180.2L616.6 176.6L617.3 172.6Z",
+    "rotulo": [
+     629.1,
+     227.4
+    ]
+   },
+   {
+    "nome": "Porto Walter",
+    "codigo": 1200393,
+    "regional": "Juruá",
+    "posicao": 16,
+    "iqvm": 45.328,
+    "pilares": {
+     "trabalho": 45.221,
+     "saude": 42.46,
+     "seguranca": 69.733,
+     "equidade": 21.678,
+     "desenvolvimento": 27.223
+    },
+    "valores": {
+     "remuneracao": 1935.883,
+     "razaoGenero": 113.038,
+     "coberturaFormal": 20.772,
+     "superior": 38.585,
+     "creche": 25.97,
+     "mortalidade": 1.96,
+     "citopatologico": 30.347,
+     "mamografia": 9.375,
+     "hpv": 38.1,
+     "gravidez": 26.087,
+     "feminicidio": 19.6,
+     "parceiro": 1.76,
+     "mariaPenha": 12.15,
+     "fisica": 1.372,
+     "sexual": 0.98,
+     "redeApoio": 39.0,
+     "razaoRacial": 78.99,
+     "vereadoras": 11.11,
+     "ifdm": 0.315
+    },
+    "escores": {
+     "remuneracao": 34.9,
+     "razaoGenero": 77.6,
+     "coberturaFormal": 33.4,
+     "superior": 35.1,
+     "creche": 45.1,
+     "mortalidade": 89.1,
+     "citopatologico": 46.6,
+     "mamografia": 18.7,
+     "hpv": 9.4,
+     "gravidez": 48.4,
+     "feminicidio": 60.7,
+     "parceiro": 67.5,
+     "mariaPenha": 68.5,
+     "fisica": 80.5,
+     "sexual": 78.4,
+     "redeApoio": 30.1,
+     "razaoRacial": 21.4,
+     "vereadoras": 4.4,
+     "ifdm": 27.2
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      1060,
+      707
+     ],
+     "razaoGenero": [
+      1935.88,
+      1712.59
+     ],
+     "coberturaFormal": [
+      1060,
+      5103
+     ],
+     "superior": [
+      409,
+      1060
+     ],
+     "creche": [
+      275,
+      1059
+     ],
+     "mortalidade": [
+      10,
+      5103
+     ],
+     "citopatologico": [
+      630,
+      2076
+     ],
+     "mamografia": [
+      45,
+      480
+     ],
+     "hpv": [
+      264,
+      693
+     ],
+     "gravidez": [
+      66,
+      253
+     ],
+     "feminicidio": [
+      0,
+      1,
+      5103
+     ],
+     "parceiro": [
+      9,
+      5103
+     ],
+     "mariaPenha": [
+      62,
+      5103
+     ],
+     "fisica": [
+      7,
+      5103
+     ],
+     "sexual": [
+      5,
+      5103
+     ],
+     "redeApoio": [
+      4,
+      30,
+      5
+     ],
+     "razaoRacial": [
+      2087.82,
+      2643.15
+     ],
+     "vereadoras": [
+      1,
+      9
+     ],
+     "ifdm": [
+      0.2836,
+      0.4052,
+      0.2553
+     ]
+    },
+    "servicos": [
+     "servico_violencia_sex",
+     "organismo_executivo",
+     "conselho_direitos",
+     "plano_municipal",
+     "cras"
+    ],
+    "d": "M117.1 228.2L115.7 226.6L115.2 221.5L113.4 219.5L110.6 217.6L106.2 215.8L100.8 216.7L95.8 213.8L94.1 211.7L93.5 208.8L92 208.9L91.1 206.6L88.1 206.8L87.8 205L89.1 196.4L90 193.3L90 188.4L89.4 187.5L101 178.9L102 177.6L107 174.2L110.4 173.6L116.4 170.4L120.8 168.6L121.7 165.9L123.7 162.7L129.4 161L132.4 157.3L132.8 154.8L134.3 152.7L141.4 151.7L141.8 150L145 149.7L145 148.9L148.8 148L152.3 145.1L153.7 142.9L156.3 142.2L157.5 140.6L160.6 138.7L161.4 142.5L160.2 144.2L161.8 144.4L162.5 147.8L161.7 150.2L167.6 149.9L167.1 151.2L169.9 153.8L171.7 151.4L174.4 151.4L178.8 152.8L184.2 147.6L193.6 148L194.7 147.7L196.2 150L199.7 151.9L201.7 154.3L205.2 154.7L207.7 154L211.5 155.2L213.6 157L216.5 157.1L219.6 155.2L222.5 155.2L226.9 153.7L229 151.2L231.8 151.1L233.6 155.2L234.1 158L239.6 160.8L234.2 175.9L238.8 178.6L239.3 193.2L243 198.1L239 204.3L241.2 218.5L235.4 221.7L229.1 226.9L221.6 229.6L219.5 229.2L219.1 227.6L213.5 225.4L210.6 227.1L209.8 226L205.7 227.2L202.9 229L197.9 228.4L193.4 227.3L188.3 228.6L184.6 228.7L180.5 226.4L179.7 221L176.8 219.2L175.5 217.4L172.6 216.9L170.9 214.7L169.9 219L168.3 220.6L165.1 222.1L160.1 221.7L157.7 222.8L154.5 222.7L154.2 224.6L151.2 224.8L145.2 226.7L140.6 224.6L135.8 226.1L132.7 225.7L126.1 227.2L122.1 225.5L119.2 226.3Z",
+    "rotulo": [
+     200.1,
+     190.8
+    ]
+   },
+   {
+    "nome": "Mâncio Lima",
+    "codigo": 1200336,
+    "regional": "Juruá",
+    "posicao": 17,
+    "iqvm": 45.151,
+    "pilares": {
+     "trabalho": 57.286,
+     "saude": 28.617,
+     "seguranca": 63.612,
+     "equidade": 28.199,
+     "desenvolvimento": 35.424
+    },
+    "valores": {
+     "remuneracao": 3375.313,
+     "razaoGenero": 122.132,
+     "coberturaFormal": 7.346,
+     "superior": 43.786,
+     "creche": 34.75,
+     "mortalidade": 3.82,
+     "citopatologico": 7.837,
+     "mamografia": 8.206,
+     "hpv": 41.19,
+     "gravidez": 23.867,
+     "feminicidio": 10.6,
+     "parceiro": 1.38,
+     "mariaPenha": 16.454,
+     "fisica": 2.548,
+     "sexual": 1.486,
+     "redeApoio": 27.0,
+     "razaoRacial": 70.831,
+     "vereadoras": 36.36,
+     "ifdm": 0.355
+    },
+    "escores": {
+     "remuneracao": 84.9,
+     "razaoGenero": 89.3,
+     "coberturaFormal": 0.3,
+     "superior": 51.7,
+     "creche": 60.3,
+     "mortalidade": 56.0,
+     "citopatologico": 0.0,
+     "mamografia": 14.7,
+     "hpv": 14.3,
+     "gravidez": 58.0,
+     "feminicidio": 78.8,
+     "parceiro": 75.0,
+     "mariaPenha": 39.1,
+     "fisica": 52.2,
+     "sexual": 61.8,
+     "redeApoio": 13.7,
+     "razaoRacial": 12.8,
+     "vereadoras": 74.7,
+     "ifdm": 35.4
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      692,
+      666
+     ],
+     "razaoGenero": [
+      3375.31,
+      2763.65
+     ],
+     "coberturaFormal": [
+      692,
+      9420
+     ],
+     "superior": [
+      303,
+      692
+     ],
+     "creche": [
+      514,
+      1479
+     ],
+     "mortalidade": [
+      36,
+      9420
+     ],
+     "citopatologico": [
+      363,
+      4632
+     ],
+     "mamografia": [
+      102,
+      1243
+     ],
+     "hpv": [
+      472,
+      1146
+     ],
+     "gravidez": [
+      79,
+      331
+     ],
+     "feminicidio": [
+      1,
+      0,
+      9420
+     ],
+     "parceiro": [
+      13,
+      9420
+     ],
+     "mariaPenha": [
+      155,
+      9420
+     ],
+     "fisica": [
+      24,
+      9420
+     ],
+     "sexual": [
+      14,
+      9420
+     ],
+     "redeApoio": [
+      0,
+      22,
+      5
+     ],
+     "razaoRacial": [
+      3237.84,
+      4571.24
+     ],
+     "vereadoras": [
+      4,
+      11
+     ],
+     "ifdm": [
+      0.4413,
+      0.3468,
+      0.2772
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "cras"
+    ],
+    "d": "M148 44.8L149.6 56.6L149.5 59.4L150.7 61.5L152.1 61.9L152.8 64.4L155.8 68.1L163.9 75.4L161 76L156.9 75.9L154.2 75.2L153.5 77.3L146.2 76L141.5 79.8L137.5 78L131.4 77.6L129 76.7L110.7 84.5L100.3 93.6L92.6 91.6L93.2 89.1L88 85.7L90 82.8L88.1 82.6L86.4 84.9L84.9 85.4L83.7 88L81.5 87.2L78.6 87.8L77.1 89.2L72.7 90.5L70.1 89.1L66.9 85.7L65.9 85.7L62.4 83.3L42.9 86.4L40.3 90.6L34 85.5L27.7 84L22.9 83.3L19.5 77.4L16 76.9L14.3 74.7L14.2 72.1L11.1 70.5L6.5 66.9L3 62.6L1 62.5L0 58.3L5.8 57L9.7 48.6L8.6 46.7L8.2 43.1L6.6 40.9L3.2 34.1L4.3 32.1L6.5 34.4L8.1 33L11 36.6L15.5 37.2L17.7 35.3L18.8 32.3L23.5 30.7L26.7 31.9L30 30.2L30.8 32.4L33.1 31.9L37 29.8L39.5 26.4L39.6 25.3L37.3 21.4L37.6 16.8L36.2 15L33.4 13.5L31.9 11.8L31.4 8.6L28.9 4.6L26.6 2.5L25.6 0L109.7 30.8Z",
+    "rotulo": [
+     63.7,
+     49.7
+    ]
+   },
+   {
+    "nome": "Tarauacá",
+    "codigo": 1200609,
+    "regional": "Tarauacá/Envira",
+    "posicao": 18,
+    "iqvm": 44.816,
+    "pilares": {
+     "trabalho": 51.791,
+     "saude": 36.702,
+     "seguranca": 61.448,
+     "equidade": 34.189,
+     "desenvolvimento": 22.026
+    },
+    "valores": {
+     "remuneracao": 3252.865,
+     "razaoGenero": 130.458,
+     "coberturaFormal": 7.781,
+     "superior": 46.704,
+     "creche": 9.24,
+     "mortalidade": 3.58,
+     "citopatologico": 31.699,
+     "mamografia": 11.429,
+     "hpv": 44.19,
+     "gravidez": 30.558,
+     "feminicidio": 19.4,
+     "parceiro": 1.5,
+     "mariaPenha": 16.888,
+     "fisica": 1.065,
+     "sexual": 1.887,
+     "redeApoio": 52.0,
+     "razaoRacial": 81.699,
+     "vereadoras": 15.38,
+     "ifdm": 0.289
+    },
+    "escores": {
+     "remuneracao": 80.6,
+     "razaoGenero": 100.0,
+     "coberturaFormal": 1.3,
+     "superior": 60.9,
+     "creche": 16.0,
+     "mortalidade": 60.3,
+     "citopatologico": 49.4,
+     "mamografia": 25.7,
+     "hpv": 19.1,
+     "gravidez": 29.0,
+     "feminicidio": 61.1,
+     "parceiro": 72.7,
+     "mariaPenha": 36.1,
+     "fisica": 87.8,
+     "sexual": 48.6,
+     "redeApoio": 47.9,
+     "razaoRacial": 24.3,
+     "vereadoras": 16.3,
+     "ifdm": 22.0
+    },
+    "feminicidios": 2,
+    "componentes": {
+     "remuneracao": [
+      1608,
+      1473
+     ],
+     "razaoGenero": [
+      3252.87,
+      2493.43
+     ],
+     "coberturaFormal": [
+      1608,
+      20666
+     ],
+     "superior": [
+      751,
+      1608
+     ],
+     "creche": [
+      358,
+      3873
+     ],
+     "mortalidade": [
+      74,
+      20666
+     ],
+     "citopatologico": [
+      2923,
+      9221
+     ],
+     "mamografia": [
+      272,
+      2380
+     ],
+     "hpv": [
+      1240,
+      2806
+     ],
+     "gravidez": [
+      312,
+      1021
+     ],
+     "feminicidio": [
+      2,
+      2,
+      20666
+     ],
+     "parceiro": [
+      31,
+      20666
+     ],
+     "mariaPenha": [
+      349,
+      20666
+     ],
+     "fisica": [
+      22,
+      20666
+     ],
+     "sexual": [
+      39,
+      20666
+     ],
+     "redeApoio": [
+      10,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      3027.77,
+      3706.0
+     ],
+     "vereadoras": [
+      2,
+      13
+     ],
+     "ifdm": [
+      0.2429,
+      0.2623,
+      0.3622
+     ]
+    },
+    "servicos": [
+     "ceam_niam",
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M340.7 243.7L337.8 241.7L335.1 242.4L331 239.2L322.1 240.2L322.2 235L324.9 232.8L328.2 226L332.4 223.9L331.9 219.3L330.8 218.8L330 215.5L330.5 212L329.3 211.3L328.2 212.9L327.2 212L323 213.6L320.9 215.2L321.7 217.2L319.6 216.5L316.7 219.3L313.5 218.2L314.1 221L312 220.9L312.3 222.5L308.4 221.9L308.8 224.4L307 226.1L305.4 226L303.5 227.4L304.6 228.4L302.1 230.1L302.3 231.9L299.7 234.2L298.1 232.8L298.1 234.6L290.9 235.7L286.5 233.4L285 233.8L282.4 232.9L281.4 230.6L277.4 230.5L274.6 229.1L272.3 230.2L271.8 231.7L268.8 232.3L266.7 233.7L263.5 237.2L259.6 238.7L259.7 241.5L253.3 236.1L250.7 220.1L241.2 218.5L239 204.3L243 198.1L239.3 193.2L238.8 178.6L234.2 175.9L239.6 160.8L234.1 158L235.3 132L234.7 130.3L236.8 127.1L239.6 125L241.1 118.7L245.5 114.8L249.1 113.5L251.9 111.5L257.5 105.4L258.5 103.2L270.2 95.8L277.7 70.8L394.1 84.5L471.9 93.6L467.6 95.8L467.8 97.5L463.4 100.4L464.4 101.9L463.1 102.3L462.6 104.7L459.4 104.9L460.3 107.5L457.6 107.5L457.7 110L455.3 111.4L454 110.2L455.9 114.4L454 115.6L455.9 117.2L456 119.9L459.4 121.5L461.9 121.2L464.6 128L463.4 129.8L463.8 136.7L463.3 137.7L466.3 143.5L463.1 149.2L465.1 151L464.5 152.8L462.1 154.2L455.8 164.9L457 169L449.5 174.8L450.1 182.4L453.2 186.3L446.5 187.8L448.4 194.1L443.2 200.5L441.1 205.9L437.6 206.2L435.4 210.2L428.3 211L425.4 214.3L423.6 212.2L423.2 210.3L420.8 210.2L417.5 205.3L415.3 205.1L413.4 207.7L411 209.4L410.8 210.7L408.4 211.7L409.1 214L406 216.1L403.9 216.6L405 220.6L402.2 220.9L401.8 222.9L397.9 224.1L395.3 227.8L392.9 227.1L392.2 228.9L390.8 228.1L386 229.9L384.2 231.9L382.4 230.6L380.8 232.4L380.9 234L378.9 233.8L375.9 235L373.8 237L373.6 239.5L371.7 238.5L368.2 239L367.5 238L363.7 240.9L363.1 239.7L362.2 241.7L360.5 242.6L357.7 242.3L355.9 245L353.9 245.2L352.2 242.8L350.5 242.6L349 244.1L347.7 242.3L342.4 241.5Z",
+    "rotulo": [
+     368.4,
+     152.7
+    ]
+   },
+   {
+    "nome": "Sena Madureira",
+    "codigo": 1200500,
+    "regional": "Purus",
+    "posicao": 19,
+    "iqvm": 43.969,
+    "pilares": {
+     "trabalho": 37.925,
+     "saude": 48.715,
+     "seguranca": 68.117,
+     "equidade": 14.859,
+     "desenvolvimento": 30.512
+    },
+    "valores": {
+     "remuneracao": 2259.235,
+     "razaoGenero": 101.355,
+     "coberturaFormal": 20.021,
+     "superior": 35.191,
+     "creche": 14.44,
+     "mortalidade": 3.97,
+     "citopatologico": 45.508,
+     "mamografia": 11.365,
+     "hpv": 49.8,
+     "gravidez": 23.708,
+     "feminicidio": 15.1,
+     "parceiro": 0.75,
+     "mariaPenha": 22.162,
+     "fisica": 0.653,
+     "sexual": 0.754,
+     "redeApoio": 20.0,
+     "razaoRacial": 72.21,
+     "vereadoras": 23.08,
+     "ifdm": 0.331
+    },
+    "escores": {
+     "remuneracao": 46.1,
+     "razaoGenero": 62.5,
+     "coberturaFormal": 31.5,
+     "superior": 24.3,
+     "creche": 25.1,
+     "mortalidade": 53.4,
+     "citopatologico": 78.1,
+     "mamografia": 25.5,
+     "hpv": 27.9,
+     "gravidez": 58.7,
+     "feminicidio": 69.7,
+     "parceiro": 87.5,
+     "mariaPenha": 0.0,
+     "fisica": 97.7,
+     "sexual": 85.8,
+     "redeApoio": 4.1,
+     "razaoRacial": 14.3,
+     "vereadoras": 37.7,
+     "ifdm": 30.5
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      3984,
+      3435
+     ],
+     "razaoGenero": [
+      2259.24,
+      2229.02
+     ],
+     "coberturaFormal": [
+      3984,
+      19899
+     ],
+     "superior": [
+      1402,
+      3984
+     ],
+     "creche": [
+      411,
+      2846
+     ],
+     "mortalidade": [
+      79,
+      19899
+     ],
+     "citopatologico": [
+      4554,
+      10007
+     ],
+     "mamografia": [
+      313,
+      2754
+     ],
+     "hpv": [
+      1370,
+      2751
+     ],
+     "gravidez": [
+      156,
+      658
+     ],
+     "feminicidio": [
+      0,
+      3,
+      19899
+     ],
+     "parceiro": [
+      15,
+      19899
+     ],
+     "mariaPenha": [
+      441,
+      19899
+     ],
+     "fisica": [
+      13,
+      19899
+     ],
+     "sexual": [
+      15,
+      19899
+     ],
+     "redeApoio": [
+      0,
+      0,
+      20
+     ],
+     "razaoRacial": [
+      2150.22,
+      2977.72
+     ],
+     "vereadoras": [
+      3,
+      13
+     ],
+     "ifdm": [
+      0.2547,
+      0.267,
+      0.471
+     ]
+    },
+    "servicos": [
+     "creas",
+     "cras"
+    ],
+    "d": "M783.6 293.1L780 295.9L777.2 296.2L774.8 298.6L770.5 300.3L767.9 299.6L763.7 300.9L759 304.2L768.6 320.5L768.5 322.3L765.2 327.2L762.9 328.4L759.7 328.6L757.6 331.5L756.7 334.7L754.8 334L751.8 335.6L749.5 335.2L746.5 338.7L744.2 338.8L743.6 340.7L734.1 333.8L731.8 333.7L730.9 329.2L727.4 330.6L722.1 336.7L718.4 353.1L719.4 362.9L722.9 375.3L719.2 381.7L704.6 392L693.3 405.8L672.6 419.8L661.2 434.2L654.2 436.6L635.4 447.3L631.2 452.6L628.3 460.9L631.2 464L608.7 466.7L605.3 463.9L604.8 460.1L603.6 458.8L604.3 455.2L601.5 450.9L598 448.4L594.3 449.8L592 451.7L591.2 453.8L587.5 455.9L585.8 456L584.7 453.8L584.1 457.6L582.5 456.8L581.8 458.5L578.6 459.8L576.5 458.7L574.4 460.4L571 460.7L569.9 463.3L568.2 464L569.2 466.7L564.9 467.1L564.6 471.6L559.9 471.8L558.4 474.4L555.5 474L554.5 472.1L552.8 474.3L551.1 472.9L550.1 475L546.3 476.2L544.5 477.8L543.4 475.9L542.6 477.5L540.7 477.4L539.3 479.3L538.3 478.8L535.1 481L534.3 482.3L532.3 482.3L532.7 484.2L530.9 484.4L529 486.9L528 485.4L527 486.3L525.6 485.1L525.3 487.4L523.5 487.6L521.3 489.7L519.8 488.9L518.3 489.9L517.5 492.2L514.6 492.1L513.5 493.7L513 491.9L507.6 493.2L507.5 495.1L503.4 493.9L503.1 492.3L501.6 493.8L499.6 493.6L499.3 495.3L495.4 494.1L495.5 495.6L492.2 495.4L492.1 497.6L490.2 497.9L490 496.6L487.1 496.7L484.2 495.4L479.6 495.2L479 493.7L476.4 496.8L473.6 495.7L473.7 496.7L469.8 495.7L468.7 492.3L466.6 491.8L463 494L462.1 493.2L457.6 494.2L457.6 455.7L507.1 455.7L507.2 451.5L509.3 444.3L512.2 440.1L511 437.4L513.1 434.9L516.5 432.5L519.8 428.7L521.2 425.4L523.4 423.9L526.2 418.1L526.7 417.9L536.1 395.8L536.7 390.6L535.9 387.8L537.5 382.4L536.6 378.7L539 374.1L545 367.3L544.9 359.4L545.6 356.9L549.2 352.5L551.7 346.2L551.2 343.7L558.4 334.3L559.6 331.4L559.8 323.9L560.8 320.1L562.6 318L566.6 318.1L571.2 312L569.4 305.7L571.1 305.1L573.1 306.3L583.9 291.3L587 292.2L594.5 288.4L597.8 284.3L601.8 284.4L615.4 279.7L619 275.9L625.1 272.5L630.2 266.1L642.9 266L645.9 265.2L647.3 259.1L650.4 253.6L653.7 251.7L662.6 253.6L666.2 250.1L666.7 246.5L668.1 245.3L674.6 244L676.1 241.8L677.5 242L680.3 239.8L681.5 237.9L683.4 238L686.8 236.3L688.3 234.1L725.6 266.5Z",
+    "rotulo": [
+     634.3,
+     353.8
+    ]
+   },
+   {
+    "nome": "Feijó",
+    "codigo": 1200302,
+    "regional": "Tarauacá/Envira",
+    "posicao": 20,
+    "iqvm": 41.614,
+    "pilares": {
+     "trabalho": 33.543,
+     "saude": 37.78,
+     "seguranca": 64.049,
+     "equidade": 37.466,
+     "desenvolvimento": 21.518
+    },
+    "valores": {
+     "remuneracao": 2517.743,
+     "razaoGenero": 104.611,
+     "coberturaFormal": 9.752,
+     "superior": 36.45,
+     "creche": 6.53,
+     "mortalidade": 4.12,
+     "citopatologico": 30.801,
+     "mamografia": 11.286,
+     "hpv": 43.51,
+     "gravidez": 26.316,
+     "feminicidio": 29.0,
+     "parceiro": 0.99,
+     "mariaPenha": 17.483,
+     "fisica": 0.929,
+     "sexual": 0.813,
+     "redeApoio": 42.0,
+     "razaoRacial": 80.916,
+     "vereadoras": 30.77,
+     "ifdm": 0.287
+    },
+    "escores": {
+     "remuneracao": 55.1,
+     "razaoGenero": 66.7,
+     "coberturaFormal": 6.2,
+     "superior": 28.3,
+     "creche": 11.3,
+     "mortalidade": 50.7,
+     "citopatologico": 47.6,
+     "mamografia": 25.2,
+     "hpv": 18.0,
+     "gravidez": 47.4,
+     "feminicidio": 41.9,
+     "parceiro": 82.8,
+     "mariaPenha": 32.0,
+     "fisica": 91.1,
+     "sexual": 83.9,
+     "redeApoio": 34.2,
+     "razaoRacial": 23.5,
+     "vereadoras": 59.1,
+     "ifdm": 21.5
+    },
+    "feminicidios": 1,
+    "componentes": {
+     "remuneracao": [
+      1679,
+      1533
+     ],
+     "razaoGenero": [
+      2517.74,
+      2406.76
+     ],
+     "coberturaFormal": [
+      1679,
+      17217
+     ],
+     "superior": [
+      612,
+      1679
+     ],
+     "creche": [
+      199,
+      3049
+     ],
+     "mortalidade": [
+      71,
+      17217
+     ],
+     "citopatologico": [
+      2412,
+      7831
+     ],
+     "mamografia": [
+      237,
+      2100
+     ],
+     "hpv": [
+      1040,
+      2390
+     ],
+     "gravidez": [
+      205,
+      779
+     ],
+     "feminicidio": [
+      1,
+      4,
+      17217
+     ],
+     "parceiro": [
+      17,
+      17217
+     ],
+     "mariaPenha": [
+      301,
+      17217
+     ],
+     "fisica": [
+      16,
+      17217
+     ],
+     "sexual": [
+      14,
+      17217
+     ],
+     "redeApoio": [
+      0,
+      22,
+      20
+     ],
+     "razaoRacial": [
+      2496.16,
+      3084.87
+     ],
+     "vereadoras": [
+      4,
+      13
+     ],
+     "ifdm": [
+      0.1901,
+      0.2943,
+      0.3753
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "creas",
+     "cras"
+    ],
+    "d": "M617.3 172.6L616.6 176.6L612.5 180.2L610 183.3L608.2 186.6L608.2 190.4L602.5 200.8L602.9 202.6L600.6 206.4L600 210.7L597.4 212.8L595.2 213.2L592.3 215.9L588.1 215.9L579.1 227.2L574 230.1L572.6 233.5L569.7 237.7L565.4 248.8L563.6 252L560.2 253.8L537.5 255.4L529.6 256.1L515.6 255.2L498.5 254.7L492.3 257.3L487.2 262.2L482.5 271.5L480.4 274L474.1 274.4L470.2 278.7L464.2 289L456.7 296.8L456.4 301.8L455 302.7L456.1 311.5L447.7 310.8L442.1 316.8L437.2 317.7L434.5 321.4L425.6 321.4L419.3 329.5L412.7 333.4L411.9 340.3L399.9 348L395.3 356L394 361.5L392.3 362.9L393.9 366.8L392.4 371.9L395.5 373.5L392.2 376.8L388.7 376.9L383.9 380.1L382.8 381.8L381.4 385.9L379.7 388.7L378.1 390L377.4 392.6L375.2 393L372.6 392L370.9 394.2L369.3 394.2L364.3 396.1L362.9 396L360.1 393.4L358.2 394L354.8 397.2L245.8 397.2L245.7 395.1L248.2 393.7L249.1 391.8L248.5 388.9L246.9 388.4L246.6 386.4L251.2 380.4L249.6 378.7L248.9 374.5L247.8 373.6L249.7 370.3L249.5 369.3L255.3 364.6L265.5 361.9L265 365.1L269.1 363.4L271.4 358.2L276.7 357.9L279.9 359L281.1 354L286 351.5L285.9 349.5L288 347.3L292.6 345.3L292.1 342.6L294.1 340.9L296.6 337.1L296.3 332.5L298.4 331.2L297.1 329L298.4 328L298.6 326.1L300.7 325.8L306.2 321.4L307 318.5L308.2 317.6L307.7 311.8L306.7 311.3L306.8 308.5L309 304.9L308.8 302.9L310.7 301.9L311.8 297.9L310.7 297.2L315 293.8L319.1 289.8L318.8 288.2L322.3 285.9L321.2 284.1L322.2 282.4L321.1 279.1L324 277.1L324.2 273.3L322.9 270.8L324.9 269.9L325.3 267.6L324.2 265.8L327.1 259.1L326.3 258.1L328.5 257.1L328 254.9L329.7 252.4L331.2 252.3L331.7 250.5L333.3 250.9L334.4 247.2L336.9 247L338.9 244.6L340.1 245.4L340.7 243.7L342.4 241.5L347.7 242.3L349 244.1L350.5 242.6L352.2 242.8L353.9 245.2L355.9 245L357.7 242.3L360.5 242.6L362.2 241.7L363.1 239.7L363.7 240.9L367.5 238L368.2 239L371.7 238.5L373.6 239.5L373.8 237L375.9 235L378.9 233.8L380.9 234L380.8 232.4L382.4 230.6L384.2 231.9L386 229.9L390.8 228.1L392.2 228.9L392.9 227.1L395.3 227.8L397.9 224.1L401.8 222.9L402.2 220.9L405 220.6L403.9 216.6L406 216.1L409.1 214L408.4 211.7L410.8 210.7L411 209.4L413.4 207.7L415.3 205.1L417.5 205.3L420.8 210.2L423.2 210.3L423.6 212.2L425.4 214.3L428.3 211L435.4 210.2L437.6 206.2L441.1 205.9L443.2 200.5L448.4 194.1L446.5 187.8L453.2 186.3L450.1 182.4L449.5 174.8L457 169L455.8 164.9L462.1 154.2L464.5 152.8L465.1 151L463.1 149.2L466.3 143.5L463.3 137.7L463.8 136.7L463.4 129.8L464.6 128L461.9 121.2L459.4 121.5L456 119.9L455.9 117.2L454 115.6L455.9 114.4L454 110.2L455.3 111.4L457.7 110L457.6 107.5L460.3 107.5L459.4 104.9L462.6 104.7L463.1 102.3L464.4 101.9L463.4 100.4L467.8 97.5L467.6 95.8L471.9 93.6L534.4 100.9L568.8 130.6Z",
+    "rotulo": [
+     525.2,
+     182.9
+    ]
+   },
+   {
+    "nome": "Jordão",
+    "codigo": 1200328,
+    "regional": "Tarauacá/Envira",
+    "posicao": 21,
+    "iqvm": 35.963,
+    "pilares": {
+     "trabalho": 47.831,
+     "saude": 28.874,
+     "seguranca": 41.908,
+     "equidade": 26.095,
+     "desenvolvimento": 23.955
+    },
+    "valores": {
+     "remuneracao": 2894.392,
+     "razaoGenero": 106.598,
+     "coberturaFormal": 8.96,
+     "superior": 48.371,
+     "creche": 17.96,
+     "mortalidade": 1.35,
+     "citopatologico": 29.25,
+     "mamografia": 3.922,
+     "hpv": 32.12,
+     "gravidez": 37.234,
+     "feminicidio": 0.0,
+     "parceiro": 5.17,
+     "mariaPenha": 10.106,
+     "fisica": 4.716,
+     "sexual": 3.369,
+     "redeApoio": 27.0,
+     "razaoRacial": 97.975,
+     "vereadoras": 22.22,
+     "ifdm": 0.299
+    },
+    "escores": {
+     "remuneracao": 68.2,
+     "razaoGenero": 69.3,
+     "coberturaFormal": 4.2,
+     "superior": 66.3,
+     "creche": 31.2,
+     "mortalidade": 100.0,
+     "citopatologico": 44.4,
+     "mamografia": 0.0,
+     "hpv": 0.0,
+     "gravidez": 0.0,
+     "feminicidio": 100.0,
+     "parceiro": 0.0,
+     "mariaPenha": 82.5,
+     "fisica": 0.0,
+     "sexual": 0.0,
+     "redeApoio": 13.7,
+     "razaoRacial": 41.4,
+     "vereadoras": 35.3,
+     "ifdm": 24.0
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      399,
+      387
+     ],
+     "razaoGenero": [
+      2894.39,
+      2715.25
+     ],
+     "coberturaFormal": [
+      399,
+      4453
+     ],
+     "superior": [
+      193,
+      399
+     ],
+     "creche": [
+      194,
+      1080
+     ],
+     "mortalidade": [
+      6,
+      4453
+     ],
+     "citopatologico": [
+      468,
+      1600
+     ],
+     "mamografia": [
+      12,
+      306
+     ],
+     "hpv": [
+      230,
+      716
+     ],
+     "gravidez": [
+      70,
+      188
+     ],
+     "feminicidio": [
+      0,
+      0,
+      4453
+     ],
+     "parceiro": [
+      23,
+      4453
+     ],
+     "mariaPenha": [
+      45,
+      4453
+     ],
+     "fisica": [
+      21,
+      4453
+     ],
+     "sexual": [
+      15,
+      4453
+     ],
+     "redeApoio": [
+      0,
+      22,
+      5
+     ],
+     "razaoRacial": [
+      2905.18,
+      2965.23
+     ],
+     "vereadoras": [
+      2,
+      9
+     ],
+     "ifdm": [
+      0.2497,
+      0.3615,
+      0.2845
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "conselho_direitos",
+     "cras"
+    ],
+    "d": "M249.5 369.3L246.5 367.2L241.2 366.1L239 364.7L237.3 365L236.1 363.4L233.5 362.1L234.7 359.5L234.4 357.8L236.2 355L236.8 350L234.9 348.4L235.9 345.3L233.8 345L231 342.5L231.8 339.2L232 334.3L230.8 333.4L226.4 334.1L224.2 331.5L224.1 329.6L229 329.6L230.4 327.5L233.2 326.7L232.7 324.8L234.6 324.8L236.4 320.8L240.1 316.8L245.4 313.1L248.4 313.9L253.9 303.5L256.6 302L257 300L262.8 289.2L264.1 289L264.3 286.9L261.1 283.8L260.9 281.1L263.2 279.3L266 269.2L264.5 263.6L266.3 260L266.4 255.7L265.4 252.1L263 250.6L264.3 246L259.7 241.5L259.6 238.7L263.5 237.2L266.7 233.7L268.8 232.3L271.8 231.7L272.3 230.2L274.6 229.1L277.4 230.5L281.4 230.6L282.4 232.9L285 233.8L286.5 233.4L290.9 235.7L298.1 234.6L298.1 232.8L299.7 234.2L302.3 231.9L302.1 230.1L304.6 228.4L303.5 227.4L305.4 226L307 226.1L308.8 224.4L308.4 221.9L312.3 222.5L312 220.9L314.1 221L313.5 218.2L316.7 219.3L319.6 216.5L321.7 217.2L320.9 215.2L323 213.6L327.2 212L328.2 212.9L329.3 211.3L330.5 212L330 215.5L330.8 218.8L331.9 219.3L332.4 223.9L328.2 226L324.9 232.8L322.2 235L322.1 240.2L331 239.2L335.1 242.4L337.8 241.7L340.7 243.7L340.1 245.4L338.9 244.6L336.9 247L334.4 247.2L333.3 250.9L331.7 250.5L331.2 252.3L329.7 252.4L328 254.9L328.5 257.1L326.3 258.1L327.1 259.1L324.2 265.8L325.3 267.6L324.9 269.9L322.9 270.8L324.2 273.3L324 277.1L321.1 279.1L322.2 282.4L321.2 284.1L322.3 285.9L318.8 288.2L319.1 289.8L315 293.8L310.7 297.2L311.8 297.9L310.7 301.9L308.8 302.9L309 304.9L306.8 308.5L306.7 311.3L307.7 311.8L308.2 317.6L307 318.5L306.2 321.4L300.7 325.8L298.6 326.1L298.4 328L297.1 329L298.4 331.2L296.3 332.5L296.6 337.1L294.1 340.9L292.1 342.6L292.6 345.3L288 347.3L285.9 349.5L286 351.5L281.1 354L279.9 359L276.7 357.9L271.4 358.2L269.1 363.4L265 365.1L265.5 361.9L255.3 364.6Z",
+    "rotulo": [
+     294.7,
+     264.8
+    ]
+   },
+   {
+    "nome": "Santa Rosa do Purus",
+    "codigo": 1200435,
+    "regional": "Purus",
+    "posicao": 22,
+    "iqvm": 33.618,
+    "pilares": {
+     "trabalho": 35.591,
+     "saude": 10.934,
+     "seguranca": 75.435,
+     "equidade": 20.855,
+     "desenvolvimento": 0.0
+    },
+    "valores": {
+     "remuneracao": 1544.707,
+     "razaoGenero": 103.32,
+     "coberturaFormal": 15.394,
+     "superior": 50.0,
+     "creche": 0.0,
+     "mortalidade": 6.97,
+     "citopatologico": 12.216,
+     "mamografia": 5.691,
+     "hpv": 36.68,
+     "gravidez": 29.787,
+     "feminicidio": 30.3,
+     "parceiro": 0.91,
+     "mariaPenha": 10.0,
+     "fisica": 0.606,
+     "sexual": 0.606,
+     "redeApoio": 17.0,
+     "razaoRacial": 103.88,
+     "vereadoras": 22.22,
+     "ifdm": 0.181
+    },
+    "escores": {
+     "remuneracao": 21.3,
+     "razaoGenero": 65.1,
+     "coberturaFormal": 20.1,
+     "superior": 71.4,
+     "creche": 0.0,
+     "mortalidade": 0.0,
+     "citopatologico": 9.1,
+     "mamografia": 6.1,
+     "hpv": 7.2,
+     "gravidez": 32.3,
+     "feminicidio": 39.3,
+     "parceiro": 84.4,
+     "mariaPenha": 83.2,
+     "fisica": 98.9,
+     "sexual": 90.7,
+     "redeApoio": 0.0,
+     "razaoRacial": 47.6,
+     "vereadoras": 35.3,
+     "ifdm": 0.0
+    },
+    "feminicidios": 0,
+    "componentes": {
+     "remuneracao": [
+      508,
+      392
+     ],
+     "razaoGenero": [
+      1544.71,
+      1495.07
+     ],
+     "coberturaFormal": [
+      508,
+      3300
+     ],
+     "superior": [
+      254,
+      508
+     ],
+     "creche": [
+      0,
+      879
+     ],
+     "mortalidade": [
+      23,
+      3300
+     ],
+     "citopatologico": [
+      145,
+      1187
+     ],
+     "mamografia": [
+      14,
+      246
+     ],
+     "hpv": [
+      212,
+      578
+     ],
+     "gravidez": [
+      56,
+      188
+     ],
+     "feminicidio": [
+      0,
+      1,
+      3300
+     ],
+     "parceiro": [
+      3,
+      3300
+     ],
+     "mariaPenha": [
+      33,
+      3300
+     ],
+     "fisica": [
+      2,
+      3300
+     ],
+     "sexual": [
+      2,
+      3300
+     ],
+     "redeApoio": [
+      0,
+      12,
+      5
+     ],
+     "razaoRacial": [
+      1553.97,
+      1495.93
+     ],
+     "vereadoras": [
+      2,
+      9
+     ],
+     "ifdm": [
+      0.0675,
+      0.1291,
+      0.3452
+     ]
+    },
+    "servicos": [
+     "organismo_executivo",
+     "cras"
+    ],
+    "d": "M457.6 408.1L457.6 374.1L457.3 372.4L458.7 370.3L461.6 370.2L462.2 367.8L463.5 366.6L466.2 368.2L468.9 365.3L470.6 358.1L469.7 357.5L468.2 353.2L466.8 351.6L464.9 351.5L462.4 347.8L460.7 343.1L462.4 340.9L462.3 338.8L460.4 337.1L461.6 335.1L462.1 337.6L463.6 337.2L466.2 338.7L466.8 337.7L464.5 336.1L465.4 332.7L466.4 333.8L468.5 333.5L468 330.1L469.6 328.4L471.4 329L472.3 325.9L470.8 324.6L471.1 322.4L473.5 323.3L472.4 321.5L474.7 320.2L474.7 318L473.2 317.8L470.1 319.4L467.6 318.4L467.4 319.4L464.5 319.1L462 321.1L461 320.4L460.9 322.9L459.1 322.5L458.8 324L456 325.7L455.5 328.7L453.7 328.3L453.2 330L450.4 332.5L447.8 333.3L444.5 335.8L443.3 337.7L441.6 336.5L439.9 336.9L439 339.3L438.9 343L437.7 342.3L433.3 348.1L431.5 347.6L423.9 351.1L422.3 354.3L421.1 354.6L420.2 357.1L416.2 361.7L412.5 361.7L410 363.6L407 369.1L406.4 372.2L399.3 371.9L398.1 373.1L395.5 373.5L392.4 371.9L393.9 366.8L392.3 362.9L394 361.5L395.3 356L399.9 348L411.9 340.3L412.7 333.4L419.3 329.5L425.6 321.4L434.5 321.4L437.2 317.7L442.1 316.8L447.7 310.8L456.1 311.5L455 302.7L456.4 301.8L456.7 296.8L464.2 289L470.2 278.7L474.1 274.4L480.4 274L482.5 271.5L487.2 262.2L492.3 257.3L498.5 254.7L515.6 255.2L529.6 256.1L537.5 255.4L560.2 253.8L563.2 261.7L565 263.5L566.2 266.9L566.5 270.4L567.8 271.2L567.9 273.4L570.1 274.9L568.6 278.1L566.7 280L564.3 281L563.4 279.4L562.5 281.1L564.7 281.3L561.7 287.6L560.2 287.1L558.1 288.1L557.8 290.5L554.4 289.5L553.6 293.1L550 293.5L547.5 291.9L543.5 295.8L540.2 294.7L538.9 297.4L537 299L533.2 299.6L530.6 298.4L527.8 298.2L525.8 299.6L524.3 298.6L522 298.8L520.5 296.4L516.3 297L513.1 298.3L512.5 299.7L509.6 301L508 303.3L505.5 303.8L504.8 306.6L501.1 306.4L501.6 309.8L497 314.1L505 317.4L514.1 319.9L520.8 324.6L537.1 329.1L536.5 332.4L533.2 332L531.4 334.2L527.1 333.4L526.6 334.9L525 333.9L523.4 334.8L522.7 337.1L521.8 336.2L520.1 338L519.7 340.2L517.8 340.4L516 342.7L516.6 344.8L512.6 347.1L511.4 350.6L506.7 353.9L504.6 357.6L501.6 360.4L501.2 362.6L497.8 364L497 367.1L497.1 370.4L493.6 373L493.1 374.7L490.8 376.7L489.8 378.8L487.8 380L487.3 381.8L483.8 383.5L481.3 388.8L477.6 391.7L473.7 392.3L471.5 394.9L469.7 398.3L466.5 400.3L464.7 399.8L463 401Z",
+    "rotulo": [
+     504.6,
+     277.4
+    ]
+   }
+  ],
+  "mapa": [
+   1000,
+   555
+  ],
+  "rede": [
+   {
+    "bloco": "especializada",
+    "itens": [
+     {
+      "id": "deam",
+      "pontos": 15
+     },
+     {
+      "id": "casa_abrigo",
+      "pontos": 15
+     },
+     {
+      "id": "ceam_niam",
+      "pontos": 10
+     },
+     {
+      "id": "servico_violencia_sex",
+      "pontos": 4
+     },
+     {
+      "id": "centro_integrado",
+      "pontos": 2
+     },
+     {
+      "id": "unidade_movel",
+      "pontos": 2
+     },
+     {
+      "id": "casa_de_passagem",
+      "pontos": 2
+     }
+    ]
+   },
+   {
+    "bloco": "institucional",
+    "itens": [
+     {
+      "id": "organismo_executivo",
+      "pontos": 12
+     },
+     {
+      "id": "conselho_direitos",
+      "pontos": 10
+     },
+     {
+      "id": "plano_municipal",
+      "pontos": 8
+     }
+    ]
+   },
+   {
+    "bloco": "socioassistencial",
+    "itens": [
+     {
+      "id": "creas",
+      "pontos": 15
+     },
+     {
+      "id": "cras",
+      "pontos": 5
+     }
+    ]
+   }
+  ]
+ }
+}

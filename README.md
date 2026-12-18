@@ -387,6 +387,14 @@ scripts/
   `public/relatorios/` para `public/relatorios/capas/` — e aponte o campo `capa` do
   registro para o JPEG gerado. O campo é opcional: sem ele o cartão volta ao ícone
   genérico, o que é o sintoma de capa não gerada.
+- **Panorama e Ranking**: a aba `mulher` do painel mostra os capítulos 2 e 6 do Relatório
+  OSG 2026 e, na vista `indicadores`, os dados desagregados do índice, com download em
+  Excel (`mulher/planilha.ts`). Os números moram em `src/lib/mulher.json`, gerado por
+  `scripts/build-mulher.py` a partir da pasta `dados_panorama_e_ranking` (fora do git; o
+  comando está no topo do script). Não edite o JSON à mão. O script refaz o índice com os
+  19 indicadores e para com erro se algum município divergir da planilha oficial; faz o mesmo com cada
+  indicador, a partir dos números de origem. Os
+  textos e os nomes dos indicadores ficam em `mulher`, em `i18n/pt.ts` e `en.ts`.
 - **Notícias**: o carrossel `#noticias` mostra as matérias da Agência de Notícias do Acre
   com o OSG no título. Rode `python scripts/noticias-osg.py` (precisa de
   `python -m pip install pillow`) quando sair matéria nova, confira o `git diff` e faça o

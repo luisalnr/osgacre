@@ -978,7 +978,7 @@ function creditos(pessoas: typeof EQUIPE_DEPPO.tecnica, t: Dicionario): string {
   return pessoas.map((p) => `${p.nome} (${t.rodape.cargos[p.cargo]})`).join(", ");
 }
 
-function baixar(blob: Blob, nome: string) {
+export function baixar(blob: Blob, nome: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;

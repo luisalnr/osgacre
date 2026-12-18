@@ -13,6 +13,8 @@ export type Formato = {
   moedaCurta: (v: number) => string;
   inteiro: (v: number) => string;
   percentual: (v: number, casas?: number) => string;
+  /** Número puro com casas fixas: taxas, notas e médias. */
+  decimal: (v: number, casas?: number) => string;
   /** Diferença entre dois percentuais: é ponto percentual, não porcentagem. */
   pontosPercentuais: (v: number, casas?: number) => string;
   /** Data curta, DD/MM/AAAA nos dois idiomas. */
@@ -71,6 +73,7 @@ function montar(idioma: Idioma): Formato {
       if (!Number.isFinite(v)) return "—";
       return `${casasDecimais(v, casas)}%`;
     },
+    decimal: (v, casas = 1) => (Number.isFinite(v) ? casasDecimais(v, casas) : "—"),
     pontosPercentuais(v, casas = 1) {
       if (!Number.isFinite(v)) return "—";
       return `${sinal(v)}${casasDecimais(v, casas)}${PONTOS[idioma]}`;

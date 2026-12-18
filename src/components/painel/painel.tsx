@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -48,6 +49,17 @@ import { GraficoDotacoesPorEixo } from "./charts/dotacoes-por-eixo";
 import { GraficoEvolucao } from "./charts/evolucao";
 import { GraficoPorCategoria } from "./charts/por-categoria";
 import { GraficoPorEixo } from "./charts/por-eixo";
+
+// Só baixa quando a aba é aberta: a malha do mapa e os dados dos 22 municípios
+// não servem a nenhuma outra seção.
+const PainelMulher = dynamic(
+  () => import("./mulher").then((modulo) => modulo.PainelMulher),
+  {
+    loading: () => (
+      <div className="h-[70vh] animate-pulse rounded-card bg-superficie-2" aria-hidden />
+    ),
+  }
+);
 
 function anoPadraoDoPainel(anos: number[]): number | null {
   // O painel abre no exercício fechado mais recente, sem esconder os anos em
@@ -113,6 +125,8 @@ export function Painel({
     // Voltar segue saindo do painel em vez de desfazer a troca de aba.
     const novos = new URLSearchParams(window.location.search);
     novos.set("aba", id);
+    // `vista` só existe na aba Panorama e Ranking.
+    novos.delete("vista");
     window.history.replaceState(
       null,
       "",
@@ -370,6 +384,8 @@ export function Painel({
             <GraficoDotacoesPorEixo registros={semAno} />
           </>
         ) : null}
+
+        {secaoId === "mulher" ? <PainelMulher /> : null}
 
         {secaoId === "instrumentos" ? <ListaInstrumentos leis={leis} /> : null}
 

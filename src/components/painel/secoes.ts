@@ -1,4 +1,4 @@
-import { LayoutGrid, Scale, Table2, Target, type LucideIcon } from "lucide-react";
+import { LayoutGrid, Scale, Table2, Target, Venus, type LucideIcon } from "lucide-react";
 
 /**
  * As seções do painel.
@@ -6,7 +6,7 @@ import { LayoutGrid, Scale, Table2, Target, type LucideIcon } from "lucide-react
  * A mesma lista alimenta a barra lateral e o banner do topo, para o rótulo do
  * menu e o título da tela nunca dizerem coisas diferentes.
  */
-export type SecaoId = "visao" | "tabela" | "instrumentos" | "ods";
+export type SecaoId = "visao" | "tabela" | "mulher" | "instrumentos" | "ods";
 
 export type Secao = {
   id: SecaoId;
@@ -20,6 +20,7 @@ export type Secao = {
 export const SECOES: Secao[] = [
   { id: "visao", icone: LayoutGrid },
   { id: "tabela", icone: Table2 },
+  { id: "mulher", icone: Venus },
   { id: "instrumentos", icone: Scale },
   { id: "ods", icone: Target },
 ];

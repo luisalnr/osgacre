@@ -63,6 +63,16 @@
   --exercicio-2: #12875e;
   --exercicio-3: #0b6647;
 
+  /*
+    Faixas de desempenho do ranking municipal, da crítica à alta. Escala
+    divergente vermelho-amarelo-azul, a mesma do Relatório OSG 2026.
+  */
+  --faixa-1: #b2182b;
+  --faixa-2: #e8767a;
+  --faixa-3: #f5d866;
+  --faixa-4: #4d9bd0;
+  --faixa-5: #174f94;
+
   --grade: #e6e8e2;
   --eixo: #b9bfb3;
 
@@ -113,6 +123,11 @@
     --exercicio-2: #188e6a;
     --exercicio-3: #2fc48f;
 
+    /* Só as pontas clareiam: no escuro elas sumiam na superfície. */
+    --faixa-1: #d0364a;
+    --faixa-4: #7cc0ea;
+    --faixa-5: #3f7fd0;
+
     --grade: #2b2c29;
     --eixo: #4d4f49;
 
@@ -157,6 +172,11 @@
   --exercicio-1: #11694b;
   --exercicio-2: #188e6a;
   --exercicio-3: #2fc48f;
+
+  /* Só as pontas clareiam: no escuro elas sumiam na superfície. */
+  --faixa-1: #d0364a;
+  --faixa-4: #7cc0ea;
+  --faixa-5: #3f7fd0;
 
   --grade: #2b2c29;
   --eixo: #4d4f49;

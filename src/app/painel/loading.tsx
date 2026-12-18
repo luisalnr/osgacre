@@ -47,7 +47,7 @@ export default async function CarregandoPainel() {
         <aside className="hidden shrink-0 border-r border-borda bg-superficie p-3 lg:block lg:h-dvh lg:w-[260px]">
           <Bloco className="mb-4 ml-3 mt-2 h-3 w-24" />
           <div className="flex flex-col gap-2">
-            {[0, 1, 2, 3].map((i) => (
+            {[0, 1, 2, 3, 4].map((i) => (
               <Bloco key={i} className="h-10 w-full rounded-lg" />
             ))}
           </div>
